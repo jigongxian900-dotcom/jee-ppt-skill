@@ -1,0 +1,377 @@
+{
+  "schema": "slide-master/v1",
+  "title": "夜读提案｜曲面分栏与文字层级",
+  "size": [
+    1600,
+    900
+  ],
+  "sources": {
+    "concept": {
+      "state": "synthetic",
+      "description": "概念提案，全部金额和方案为虚构测试。",
+      "budget_unit": "万元",
+      "budget": [
+        42,
+        12,
+        6
+      ],
+      "pilot_total": 60,
+      "rollout_total": 480,
+      "pilot_sites": 1,
+      "rollout_sites": 8,
+      "weeks": 8
+    }
+  },
+  "pages": [
+    {
+      "id": "proposal-curve",
+      "title": "先验证复访，再谈全城铺开",
+      "background": "#EDE8DC",
+      "source_ids": [
+        "concept"
+      ],
+      "notes": "全部为虚构测试，不构成真实投资建议。预算42+12+6=60万元；试点1点8周，对比铺开8点480万元，范围不同不能称节省。背景曲线用于分栏与视线引导，不编码数量。三个预算段长度分别70%、20%、10%，原生形状可编辑但不与Excel联动。",
+      "components": [
+        {
+          "id": "composition",
+          "type": "primitives",
+          "ops": [
+            {
+              "kind": "path",
+              "commands": [
+                [
+                  "M",
+                  1010,
+                  0
+                ],
+                [
+                  "C",
+                  960,
+                  170,
+                  925,
+                  260,
+                  940,
+                  380
+                ],
+                [
+                  "C",
+                  965,
+                  560,
+                  880,
+                  730,
+                  820,
+                  900
+                ],
+                [
+                  "L",
+                  1600,
+                  900
+                ],
+                [
+                  "L",
+                  1600,
+                  0
+                ],
+                [
+                  "Z"
+                ]
+              ],
+              "fill": "#492D3D",
+              "color": "#492D3D",
+              "width": 0,
+              "id": "proposal-0"
+            },
+            {
+              "kind": "text",
+              "text": "城市夜读计划  /  概念提案",
+              "x": 76,
+              "y": 62,
+              "w": 750,
+              "h": 39.0,
+              "size": 26,
+              "color": "#492D3D",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-1"
+            },
+            {
+              "kind": "text",
+              "text": "先验证复访，\n再谈全城铺开。",
+              "x": 72,
+              "y": 150,
+              "w": 790,
+              "h": 216,
+              "size": 72,
+              "color": "#282D2C",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "id": "proposal-2"
+            },
+            {
+              "kind": "text",
+              "text": "1个场地 · 8周试运营",
+              "x": 76,
+              "y": 430,
+              "w": 700,
+              "h": 54.0,
+              "size": 36,
+              "color": "#282D2C",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "id": "proposal-3"
+            },
+            {
+              "kind": "text",
+              "text": "先看人们是否持续回来，\n暂不签长期租约。",
+              "x": 78,
+              "y": 492,
+              "w": 690,
+              "h": 96,
+              "size": 28,
+              "color": "#282D2C",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-4"
+            },
+            {
+              "kind": "text",
+              "text": "另案：8点同时铺开",
+              "x": 78,
+              "y": 680,
+              "w": 620,
+              "h": 42.0,
+              "size": 28,
+              "color": "#492D3D",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-5"
+            },
+            {
+              "kind": "text",
+              "text": "480",
+              "x": 76,
+              "y": 727,
+              "w": 260,
+              "h": 108.0,
+              "size": 72,
+              "color": "#492D3D",
+              "bold": false,
+              "font": "Aptos Display",
+              "id": "proposal-6"
+            },
+            {
+              "kind": "text",
+              "text": "万元",
+              "x": 215,
+              "y": 765,
+              "w": 140,
+              "h": 45.0,
+              "size": 30,
+              "color": "#492D3D",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-7"
+            },
+            {
+              "kind": "text",
+              "text": "两案规模不同，差额不代表节省。",
+              "x": 78,
+              "y": 591,
+              "w": 750,
+              "h": 42.0,
+              "size": 28,
+              "color": "#282D2C",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-8"
+            },
+            {
+              "kind": "text",
+              "text": "试点预算上限 · 示例",
+              "x": 1050,
+              "y": 116,
+              "w": 490,
+              "h": 42.0,
+              "size": 28,
+              "color": "#EDE8DC",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-9"
+            },
+            {
+              "kind": "text",
+              "text": "60",
+              "x": 1035,
+              "y": 174,
+              "w": 450,
+              "h": 258.0,
+              "size": 172,
+              "color": "#EDE8DC",
+              "bold": false,
+              "font": "Aptos Display",
+              "id": "proposal-10"
+            },
+            {
+              "kind": "text",
+              "text": "万元",
+              "x": 1235,
+              "y": 311,
+              "w": 130,
+              "h": 51.0,
+              "size": 34,
+              "color": "#EDE8DC",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-11"
+            },
+            {
+              "kind": "text",
+              "text": "把投入用在验证需求上",
+              "x": 1050,
+              "y": 433,
+              "w": 500,
+              "h": 42.0,
+              "size": 28,
+              "color": "#EDE8DC",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "id": "proposal-12"
+            },
+            {
+              "kind": "rect",
+              "x": 1050,
+              "y": 500,
+              "w": 343,
+              "h": 26,
+              "color": "#BB8E61",
+              "id": "proposal-13"
+            },
+            {
+              "kind": "rect",
+              "x": 1393,
+              "y": 500,
+              "w": 98,
+              "h": 26,
+              "color": "#9FAF9D",
+              "id": "proposal-14"
+            },
+            {
+              "kind": "rect",
+              "x": 1491,
+              "y": 500,
+              "w": 49,
+              "h": 26,
+              "color": "#F2EEE5",
+              "id": "proposal-15"
+            },
+            {
+              "kind": "rect",
+              "x": 1050,
+              "y": 591,
+              "w": 10,
+              "h": 10,
+              "color": "#BB8E61",
+              "id": "proposal-16"
+            },
+            {
+              "kind": "text",
+              "text": "42",
+              "x": 1080,
+              "y": 573,
+              "w": 100,
+              "h": 67.5,
+              "size": 45,
+              "color": "#EDE8DC",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "id": "proposal-17"
+            },
+            {
+              "kind": "text",
+              "text": "万元  场地运营",
+              "x": 1197,
+              "y": 585,
+              "w": 350,
+              "h": 40.5,
+              "size": 27,
+              "color": "#EDE8DC",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-18"
+            },
+            {
+              "kind": "rect",
+              "x": 1050,
+              "y": 679,
+              "w": 10,
+              "h": 10,
+              "color": "#9FAF9D",
+              "id": "proposal-19"
+            },
+            {
+              "kind": "text",
+              "text": "12",
+              "x": 1080,
+              "y": 661,
+              "w": 100,
+              "h": 67.5,
+              "size": 45,
+              "color": "#EDE8DC",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "id": "proposal-20"
+            },
+            {
+              "kind": "text",
+              "text": "万元  内容招募",
+              "x": 1197,
+              "y": 673,
+              "w": 350,
+              "h": 40.5,
+              "size": 27,
+              "color": "#EDE8DC",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-21"
+            },
+            {
+              "kind": "rect",
+              "x": 1050,
+              "y": 767,
+              "w": 10,
+              "h": 10,
+              "color": "#F2EEE5",
+              "id": "proposal-22"
+            },
+            {
+              "kind": "text",
+              "text": "6",
+              "x": 1080,
+              "y": 749,
+              "w": 100,
+              "h": 67.5,
+              "size": 45,
+              "color": "#EDE8DC",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "id": "proposal-23"
+            },
+            {
+              "kind": "text",
+              "text": "万元  退出预备",
+              "x": 1197,
+              "y": 761,
+              "w": 350,
+              "h": 40.5,
+              "size": 27,
+              "color": "#EDE8DC",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "id": "proposal-24"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

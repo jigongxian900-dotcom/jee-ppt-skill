@@ -1,0 +1,1223 @@
+{
+  "schema": "slide-master/v1",
+  "title": "自进化与按场景配色｜五张独立示例",
+  "size": [
+    1600,
+    900
+  ],
+  "learning_context": {
+    "task_id": "T-20261109-SLIDE-MASTER-TOP-TIER/self-evolution-20261110",
+    "scenario": "scoped_color_and_learning",
+    "tags": [
+      "color",
+      "learning",
+      "claim",
+      "evidence"
+    ]
+  },
+  "design": {
+    "typography": {
+      "claim": {
+        "size": 51,
+        "font": "Microsoft YaHei",
+        "color": "#1A1A1A",
+        "bold": true,
+        "line_height": 1.25
+      },
+      "body": {
+        "size": 28,
+        "font": "Microsoft YaHei",
+        "color": "#1A1A1A",
+        "line_height": 1.4
+      },
+      "caption": {
+        "size": 24,
+        "font": "Microsoft YaHei",
+        "color": "#595959",
+        "line_height": 1.3
+      }
+    }
+  },
+  "sources": {
+    "mechanism": {
+      "state": "verified",
+      "description": "本技能实际实现的状态转换与证据条件",
+      "validation_min_contexts": 2,
+      "technical_acceptance": "separate",
+      "reader_acceptance": "separate",
+      "user_aesthetic_acceptance": "not_recorded"
+    },
+    "palette_notes": {
+      "state": "illustrative",
+      "description": "用户提供的红色配色举例及红蓝艺术参考，按场景使用，不作为全局硬禁令",
+      "profiles": [
+        "crimson",
+        "wine",
+        "brick",
+        "red_blue_editorial"
+      ]
+    },
+    "learning_state": {
+      "state": "verified",
+      "description": "当前正式学习台账的状态计数，非审美评分",
+      "revision": 17,
+      "counts": {
+        "candidate": 3,
+        "validated": 0,
+        "adopted": 1,
+        "retired": 1
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "learning-cycle",
+      "title": "一次成功先留候选。复验通过，再进入常用方法。",
+      "background": "#FDF2F4",
+      "source_ids": [
+        "mechanism",
+        "palette_notes"
+      ],
+      "design": {
+        "typography": {
+          "claim": {
+            "color": "#540814"
+          }
+        }
+      },
+      "color_contract": {
+        "profile": "crimson",
+        "mode": "light",
+        "page_role": "evidence",
+        "accent_regions": [
+          [
+            465,
+            64,
+            58,
+            7
+          ]
+        ]
+      },
+      "components": [
+        {
+          "id": "left-anchor",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "theme-field",
+              "kind": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 385,
+              "h": 900,
+              "color": "#C1122F"
+            },
+            {
+              "id": "gold-mark",
+              "kind": "rect",
+              "x": 465,
+              "y": 64,
+              "w": 58,
+              "h": 7,
+              "color": "#A58755"
+            },
+            {
+              "id": "side-brand",
+              "kind": "text",
+              "text": "SLIDE\nMASTER",
+              "x": 53,
+              "y": 64,
+              "w": 290,
+              "h": 120,
+              "size": 41,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Aptos Display",
+              "text_role": "title"
+            },
+            {
+              "id": "side-section",
+              "kind": "text",
+              "text": "01 / 机制总览",
+              "x": 54,
+              "y": 273,
+              "w": 280,
+              "h": 50.32,
+              "size": 34,
+              "color": "#FFF8F4",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "title"
+            },
+            {
+              "id": "side-profile",
+              "kind": "text",
+              "text": "正红浅粉",
+              "x": 54,
+              "y": 663,
+              "w": 290,
+              "h": 38.48,
+              "size": 26,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "side-primary",
+              "kind": "text",
+              "text": "主题 #C1122F",
+              "x": 54,
+              "y": 720,
+              "w": 290,
+              "h": 35.519999999999996,
+              "size": 24,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "side-bg",
+              "kind": "text",
+              "text": "浅底 #FDF2F4",
+              "x": 54,
+              "y": 766,
+              "w": 290,
+              "h": 35.519999999999996,
+              "size": 24,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            }
+          ]
+        },
+        {
+          "id": "heading",
+          "type": "text_group",
+          "box": [
+            465,
+            104,
+            1065,
+            245
+          ],
+          "items": [
+            {
+              "id": "kicker",
+              "role": "caption",
+              "text": "自进化 / 从反馈到采用",
+              "gap_after": 23,
+              "style": {}
+            },
+            {
+              "id": "main-claim",
+              "role": "claim",
+              "text": "一次成功先留候选。\n复验通过，再进入常用方法。",
+              "gap_after": 0,
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "cycle-stages",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "step-01",
+              "kind": "text",
+              "text": "01",
+              "x": 465,
+              "y": 399,
+              "w": 220,
+              "h": 71.03999999999999,
+              "size": 48,
+              "color": "#C1122F",
+              "bold": false,
+              "font": "Aptos Display",
+              "text_role": "number"
+            },
+            {
+              "id": "stage-01",
+              "kind": "text",
+              "text": "记录",
+              "x": 465,
+              "y": 478,
+              "w": 230,
+              "h": 45.88,
+              "size": 31,
+              "color": "#540814",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "detail-01",
+              "kind": "text",
+              "text": "来源、观察\n适用与避用条件",
+              "x": 465,
+              "y": 540,
+              "w": 235,
+              "h": 92,
+              "size": 25,
+              "color": "#1A1A1A",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "step-02",
+              "kind": "text",
+              "text": "02",
+              "x": 735,
+              "y": 399,
+              "w": 220,
+              "h": 71.03999999999999,
+              "size": 48,
+              "color": "#C1122F",
+              "bold": false,
+              "font": "Aptos Display",
+              "text_role": "number"
+            },
+            {
+              "id": "stage-02",
+              "kind": "text",
+              "text": "候选",
+              "x": 735,
+              "y": 478,
+              "w": 230,
+              "h": 45.88,
+              "size": 31,
+              "color": "#540814",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "detail-02",
+              "kind": "text",
+              "text": "单例与外部案例\n先不当成通用规则",
+              "x": 735,
+              "y": 540,
+              "w": 235,
+              "h": 92,
+              "size": 25,
+              "color": "#1A1A1A",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "step-03",
+              "kind": "text",
+              "text": "03",
+              "x": 1005,
+              "y": 399,
+              "w": 220,
+              "h": 71.03999999999999,
+              "size": 48,
+              "color": "#C1122F",
+              "bold": false,
+              "font": "Aptos Display",
+              "text_role": "number"
+            },
+            {
+              "id": "stage-03",
+              "kind": "text",
+              "text": "复验",
+              "x": 1005,
+              "y": 478,
+              "w": 230,
+              "h": 45.88,
+              "size": 31,
+              "color": "#540814",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "detail-03",
+              "kind": "text",
+              "text": "不同内容与场景\n重新看实际成品",
+              "x": 1005,
+              "y": 540,
+              "w": 235,
+              "h": 92,
+              "size": 25,
+              "color": "#1A1A1A",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "step-04",
+              "kind": "text",
+              "text": "04",
+              "x": 1275,
+              "y": 399,
+              "w": 220,
+              "h": 71.03999999999999,
+              "size": 48,
+              "color": "#C1122F",
+              "bold": false,
+              "font": "Aptos Display",
+              "text_role": "number"
+            },
+            {
+              "id": "stage-04",
+              "kind": "text",
+              "text": "采用",
+              "x": 1275,
+              "y": 478,
+              "w": 230,
+              "h": 45.88,
+              "size": 31,
+              "color": "#540814",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "detail-04",
+              "kind": "text",
+              "text": "保留证据与版本\n失效时停止推荐",
+              "x": 1275,
+              "y": 540,
+              "w": 235,
+              "h": 92,
+              "size": 25,
+              "color": "#1A1A1A",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "rule-line",
+              "kind": "rect",
+              "x": 465,
+              "y": 695,
+              "w": 1060,
+              "h": 2,
+              "color": "#F26E84"
+            },
+            {
+              "id": "validation-rule",
+              "kind": "text",
+              "text": "至少两种内容与场景，且实际渲染和独立复核均通过。",
+              "x": 465,
+              "y": 743,
+              "w": 1060,
+              "h": 41.44,
+              "size": 28,
+              "color": "#1A1A1A",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "acceptance-rule",
+              "kind": "text",
+              "text": "技术通过、独立评阅、用户审美接受分别记录。",
+              "x": 465,
+              "y": 801,
+              "w": 1060,
+              "h": 37.0,
+              "size": 25,
+              "color": "#595959",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            }
+          ]
+        }
+      ],
+      "notes": "机制声明对应self_evolution.py，运行结果与用户接受分开。"
+    },
+    {
+      "id": "direct-evidence",
+      "title": "53.3%的判断，把32和60一起呈现。",
+      "background": "#F5EDEF",
+      "source_ids": [
+        "mechanism",
+        "palette_notes"
+      ],
+      "design": {
+        "typography": {
+          "claim": {
+            "color": "#49131F"
+          }
+        }
+      },
+      "color_contract": {
+        "profile": "wine",
+        "mode": "light",
+        "page_role": "evidence",
+        "accent_regions": [
+          [
+            465,
+            64,
+            58,
+            7
+          ]
+        ]
+      },
+      "components": [
+        {
+          "id": "left-anchor",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "theme-field",
+              "kind": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 385,
+              "h": 900,
+              "color": "#6E1C2E"
+            },
+            {
+              "id": "gold-mark",
+              "kind": "rect",
+              "x": 465,
+              "y": 64,
+              "w": 58,
+              "h": 7,
+              "color": "#A58755"
+            },
+            {
+              "id": "side-brand",
+              "kind": "text",
+              "text": "SLIDE\nMASTER",
+              "x": 53,
+              "y": 64,
+              "w": 290,
+              "h": 120,
+              "size": 41,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Aptos Display",
+              "text_role": "title"
+            },
+            {
+              "id": "side-section",
+              "kind": "text",
+              "text": "02 / 学到什么",
+              "x": 54,
+              "y": 273,
+              "w": 280,
+              "h": 50.32,
+              "size": 34,
+              "color": "#FFF8F4",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "title"
+            },
+            {
+              "id": "side-profile",
+              "kind": "text",
+              "text": "酒红粉白",
+              "x": 54,
+              "y": 663,
+              "w": 290,
+              "h": 38.48,
+              "size": 26,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "side-primary",
+              "kind": "text",
+              "text": "主题 #6E1C2E",
+              "x": 54,
+              "y": 720,
+              "w": 290,
+              "h": 35.519999999999996,
+              "size": 24,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "side-bg",
+              "kind": "text",
+              "text": "浅底 #F5EDEF",
+              "x": 54,
+              "y": 766,
+              "w": 290,
+              "h": 35.519999999999996,
+              "size": 24,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            }
+          ]
+        },
+        {
+          "id": "heading",
+          "type": "text_group",
+          "box": [
+            465,
+            104,
+            1065,
+            245
+          ],
+          "items": [
+            {
+              "id": "kicker",
+              "role": "caption",
+              "text": "一次真实复盘 / 合成订阅案例",
+              "gap_after": 23,
+              "style": {}
+            },
+            {
+              "id": "main-claim",
+              "role": "claim",
+              "text": "53.3%的判断，\n把32和60一起呈现。",
+              "gap_after": 0,
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "case-takeaway",
+          "type": "text_group",
+          "box": [
+            465,
+            354,
+            1060,
+            110
+          ],
+          "items": [
+            {
+              "id": "takeaway",
+              "role": "body",
+              "text": "小团队差额32万元 / 总差额60万元 = 53.3%",
+              "gap_after": 0,
+              "style": {
+                "bold": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gap-bridge",
+          "type": "chart",
+          "at": [
+            445,
+            450
+          ],
+          "spec": {
+            "kind": "waterfall",
+            "title": "三类客户贡献的收入差额（万元）",
+            "size": [
+              1100,
+              365
+            ],
+            "data": {
+              "start": 32,
+              "start_label": "小团队",
+              "changes": [
+                {
+                  "name": "中团队",
+                  "value": 18,
+                  "color": "#AF2C49"
+                },
+                {
+                  "name": "大客户",
+                  "value": 10,
+                  "color": "#DF8196"
+                }
+              ],
+              "end": 60,
+              "end_label": "总差额",
+              "unit": ""
+            },
+            "palette": {
+              "primary": "#6E1C2E",
+              "dark": "#49131F"
+            },
+            "typography": {
+              "title": {
+                "size": 25,
+                "color": "#1A1A1A"
+              },
+              "axis": {
+                "size": 20,
+                "color": "#595959"
+              },
+              "label": {
+                "size": 24,
+                "color": "#1A1A1A"
+              },
+              "value": {
+                "size": 25,
+                "color": "#1A1A1A",
+                "bold": true
+              }
+            }
+          }
+        }
+      ],
+      "notes": "合成数据。原学习案例是标题与图的支撑关系，不是业务业绩声明。"
+    },
+    {
+      "id": "case-observation",
+      "title": "学案例的机制，也记它哪里没做好。",
+      "background": "#FCF2ED",
+      "source_ids": [
+        "mechanism",
+        "palette_notes"
+      ],
+      "design": {
+        "typography": {
+          "claim": {
+            "color": "#481914"
+          }
+        }
+      },
+      "color_contract": {
+        "profile": "brick",
+        "mode": "light",
+        "page_role": "evidence",
+        "accent_regions": [
+          [
+            465,
+            64,
+            58,
+            7
+          ]
+        ]
+      },
+      "components": [
+        {
+          "id": "left-anchor",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "theme-field",
+              "kind": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 385,
+              "h": 900,
+              "color": "#A63A2E"
+            },
+            {
+              "id": "gold-mark",
+              "kind": "rect",
+              "x": 465,
+              "y": 64,
+              "w": 58,
+              "h": 7,
+              "color": "#A58755"
+            },
+            {
+              "id": "side-brand",
+              "kind": "text",
+              "text": "SLIDE\nMASTER",
+              "x": 53,
+              "y": 64,
+              "w": 290,
+              "h": 120,
+              "size": 41,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Aptos Display",
+              "text_role": "title"
+            },
+            {
+              "id": "side-section",
+              "kind": "text",
+              "text": "03 / 学优秀案例",
+              "x": 54,
+              "y": 273,
+              "w": 280,
+              "h": 50.32,
+              "size": 34,
+              "color": "#FFF8F4",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "title"
+            },
+            {
+              "id": "side-profile",
+              "kind": "text",
+              "text": "砖红米粉",
+              "x": 54,
+              "y": 663,
+              "w": 290,
+              "h": 38.48,
+              "size": 26,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "side-primary",
+              "kind": "text",
+              "text": "主题 #A63A2E",
+              "x": 54,
+              "y": 720,
+              "w": 290,
+              "h": 35.519999999999996,
+              "size": 24,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "side-bg",
+              "kind": "text",
+              "text": "浅底 #FCF2ED",
+              "x": 54,
+              "y": 766,
+              "w": 290,
+              "h": 35.519999999999996,
+              "size": 24,
+              "color": "#FFF8F4",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            }
+          ]
+        },
+        {
+          "id": "heading",
+          "type": "text_group",
+          "box": [
+            465,
+            104,
+            1065,
+            245
+          ],
+          "items": [
+            {
+              "id": "kicker",
+              "role": "caption",
+              "text": "Linnya案例研究 / 实看两套作品的9页",
+              "gap_after": 23,
+              "style": {}
+            },
+            {
+              "id": "main-claim",
+              "role": "claim",
+              "text": "学案例的机制，\n也记它哪里没做好。",
+              "gap_after": 0,
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "useful-observation",
+          "type": "text_group",
+          "box": [
+            465,
+            395,
+            1045,
+            215
+          ],
+          "items": [
+            {
+              "id": "keep-label",
+              "role": "body",
+              "text": "可迁移的机制",
+              "gap_after": 18,
+              "style": {
+                "bold": true,
+                "color": "#481914"
+              }
+            },
+            {
+              "id": "keep-body",
+              "role": "body",
+              "text": "字体、语义色和材料保持身份；\n页内构图跟着当前证据变化。",
+              "gap_after": 0,
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "separation",
+          "type": "contour",
+          "box": [
+            465,
+            643,
+            1060,
+            3
+          ],
+          "spec": {
+            "kind": "bracket",
+            "role": "group",
+            "purpose": "区分有效机制与反例记录",
+            "color": "#DD8C83",
+            "width": 2
+          }
+        },
+        {
+          "id": "failure-observation",
+          "type": "text_group",
+          "box": [
+            465,
+            680,
+            1045,
+            180
+          ],
+          "items": [
+            {
+              "id": "failure-label",
+              "role": "body",
+              "text": "反例也入库",
+              "gap_after": 14,
+              "style": {
+                "bold": true,
+                "color": "#481914"
+              }
+            },
+            {
+              "id": "failure-body",
+              "role": "body",
+              "text": "行首标点、页底挤压，都要进入回看清单。\n照片与艺术品只作研究，不直接复制。",
+              "gap_after": 0,
+              "style": {
+                "size": 26
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "来源https://linnya.com/slides，《观看的发明》1/2/4/8/13与《中国工商业储能投研》1/2/12/19；本页为原创方法示例，没有复用其图像。"
+    },
+    {
+      "id": "reversible-learning",
+      "title": "采用的经验，也会失效",
+      "background": "#49131F",
+      "source_ids": [
+        "mechanism",
+        "learning_state"
+      ],
+      "design": {
+        "typography": {
+          "claim": {
+            "color": "#FFF8F4",
+            "font": "华文中宋",
+            "bold": false,
+            "size": 70
+          },
+          "body": {
+            "color": "#FFF8F4"
+          },
+          "caption": {
+            "color": "#FFF8F4"
+          }
+        }
+      },
+      "color_contract": {
+        "profile": "wine",
+        "mode": "dark",
+        "page_role": "conclusion",
+        "accent_regions": [
+          [
+            80,
+            72,
+            72,
+            8
+          ]
+        ]
+      },
+      "components": [
+        {
+          "id": "gold-accent",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "gold-key",
+              "kind": "rect",
+              "x": 80,
+              "y": 72,
+              "w": 72,
+              "h": 8,
+              "color": "#A58755"
+            }
+          ]
+        },
+        {
+          "id": "dark-heading",
+          "type": "text_group",
+          "box": [
+            80,
+            123,
+            1430,
+            260
+          ],
+          "items": [
+            {
+              "id": "dark-kicker",
+              "role": "caption",
+              "text": "自进化 / 结论页 · 深色节奏示例",
+              "gap_after": 28,
+              "style": {}
+            },
+            {
+              "id": "dark-claim",
+              "role": "claim",
+              "text": "采用的经验，也会失效。",
+              "gap_after": 0,
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "guardrails",
+          "type": "text_group",
+          "box": [
+            80,
+            419,
+            1430,
+            245
+          ],
+          "items": [
+            {
+              "id": "guardrail-1",
+              "role": "body",
+              "text": "证据文件改变，或出现未解决的主要问题：先停止推荐。",
+              "gap_after": 26,
+              "style": {}
+            },
+            {
+              "id": "guardrail-2",
+              "role": "body",
+              "text": "修订后重新验证；需要时恢复上一版知识状态。",
+              "gap_after": 26,
+              "style": {}
+            },
+            {
+              "id": "guardrail-3",
+              "role": "body",
+              "text": "回退保留历史，不覆盖旧事件。",
+              "gap_after": 0,
+              "style": {}
+            }
+          ]
+        },
+        {
+          "id": "learning-counts",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "active-count",
+              "kind": "text",
+              "text": "1 条采用",
+              "x": 80,
+              "y": 752,
+              "w": 405,
+              "h": 62.16,
+              "size": 42,
+              "color": "#FFF8F4",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "number"
+            },
+            {
+              "id": "candidate-count",
+              "kind": "text",
+              "text": "3 条候选",
+              "x": 585,
+              "y": 752,
+              "w": 405,
+              "h": 62.16,
+              "size": 42,
+              "color": "#FFF8F4",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "number"
+            },
+            {
+              "id": "historical-count",
+              "kind": "text",
+              "text": "1 条历史停用",
+              "x": 1090,
+              "y": 752,
+              "w": 440,
+              "h": 62.16,
+              "size": 42,
+              "color": "#FFF8F4",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "number"
+            }
+          ]
+        }
+      ],
+      "notes": "本例深色页占红金示例4页中的1页。候选、采用与停用计数来自当前正式学习台账；演练回退在隔离副本完成。"
+    },
+    {
+      "id": "red-blue-editorial",
+      "title": "RED BLUE：艺术与对照的独立示例",
+      "background": "#F5F0E8",
+      "source_ids": [
+        "palette_notes"
+      ],
+      "color_contract": {
+        "profile": "red_blue_editorial",
+        "mode": "light",
+        "page_role": "editorial",
+        "accent_enabled": false
+      },
+      "components": [
+        {
+          "id": "editorial-art",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "editorial-kicker",
+              "kind": "text",
+              "text": "艺术与编辑对照 / 红蓝示例",
+              "x": 75,
+              "y": 65,
+              "w": 690,
+              "h": 38.48,
+              "size": 26,
+              "color": "#1A1A1A",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "red-word",
+              "kind": "text",
+              "text": "RED",
+              "x": 75,
+              "y": 156,
+              "w": 680,
+              "h": 200,
+              "size": 146,
+              "color": "#C9141E",
+              "bold": false,
+              "font": "Georgia",
+              "text_role": "title"
+            },
+            {
+              "id": "blue-word",
+              "kind": "text",
+              "text": "BLUE",
+              "x": 75,
+              "y": 347,
+              "w": 680,
+              "h": 200,
+              "size": 146,
+              "color": "#0D47A1",
+              "bold": false,
+              "font": "Georgia",
+              "text_role": "title"
+            },
+            {
+              "id": "editorial-principle",
+              "kind": "text",
+              "text": "红蓝可用于表达两组信息的对照。",
+              "x": 78,
+              "y": 625,
+              "w": 680,
+              "h": 42.92,
+              "size": 29,
+              "color": "#1A1A1A",
+              "bold": true,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "editorial-support",
+              "kind": "text",
+              "text": "先明确主次与含义，\n再分配面积和明暗。",
+              "x": 78,
+              "y": 697,
+              "w": 660,
+              "h": 110,
+              "size": 28,
+              "color": "#1A1A1A",
+              "bold": false,
+              "font": "Microsoft YaHei",
+              "text_role": "body"
+            },
+            {
+              "id": "blue-field",
+              "kind": "rect",
+              "x": 820,
+              "y": 127,
+              "w": 710,
+              "h": 695,
+              "color": "#0D47A1"
+            },
+            {
+              "id": "red-sweep",
+              "kind": "path",
+              "commands": [
+                [
+                  "M",
+                  820,
+                  127
+                ],
+                [
+                  "L",
+                  1530,
+                  127
+                ],
+                [
+                  "L",
+                  1530,
+                  290
+                ],
+                [
+                  "C",
+                  1370,
+                  345,
+                  1140,
+                  575,
+                  820,
+                  700
+                ],
+                [
+                  "Z"
+                ]
+              ],
+              "color": "#C9141E",
+              "fill": "#C9141E",
+              "width": 0,
+              "semantic_role": "compare",
+              "purpose": "两个相邻色相的艺术对照，非数据编码"
+            },
+            {
+              "id": "neutral-seam",
+              "kind": "path",
+              "commands": [
+                [
+                  "M",
+                  820,
+                  700
+                ],
+                [
+                  "C",
+                  1140,
+                  575,
+                  1370,
+                  345,
+                  1530,
+                  290
+                ]
+              ],
+              "color": "#E9DEC3",
+              "fill": null,
+              "width": 18
+            }
+          ]
+        }
+      ],
+      "notes": "用户同时提供红金建议与红蓝艺术图。本例保留两种场景，不把红蓝全局禁用。图形为原创原生矢量，没有复制附件画面。"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "slide-master/v1",
+  "title": "AURA 01 / integrated launch cover",
+  "size": [
+    1600,
+    900
+  ],
+  "sources": {
+    "concept": {
+      "state": "synthetic",
+      "description": "Original fictional car concept. Same ImageGen hero as earlier proof. No performance claims."
+    }
+  },
+  "pages": [
+    {
+      "id": "aura-cover",
+      "title": "AURA 01｜向远处，自有从容",
+      "background": "#0C192A",
+      "source_ids": [
+        "concept"
+      ],
+      "components": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "assets/hero.png",
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 900,
+          "alt": "AI-generated fictional teal SUV at dawn"
+        },
+        {
+          "id": "typography",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "category",
+              "kind": "text",
+              "text": "E L E C T R I C   G R A N D   T O U R E R",
+              "x": 80,
+              "y": 58,
+              "w": 850,
+              "h": 35,
+              "size": 17,
+              "font": "Bahnschrift",
+              "color": "#BACDD4",
+              "bold": false
+            },
+            {
+              "id": "brand",
+              "kind": "text",
+              "text": "AURA",
+              "x": 74,
+              "y": 105,
+              "w": 370,
+              "h": 145,
+              "size": 114,
+              "font": "Bahnschrift",
+              "color": "#F1F3EF",
+              "bold": false
+            },
+            {
+              "id": "model",
+              "kind": "text",
+              "text": "01",
+              "x": 456,
+              "y": 105,
+              "w": 160,
+              "h": 145,
+              "size": 114,
+              "font": "Bahnschrift Light",
+              "color": "#D6B99B",
+              "bold": false
+            },
+            {
+              "id": "brand-separator",
+              "kind": "path",
+              "points": [
+                [
+                  425,
+                  128
+                ],
+                [
+                  425,
+                  219
+                ]
+              ],
+              "color": "#6F8792",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "slogan",
+              "kind": "text",
+              "text": "向远处，自有从容",
+              "x": 80,
+              "y": 256,
+              "w": 760,
+              "h": 64,
+              "size": 43,
+              "font": "DengXian Light",
+              "color": "#E6EAE8",
+              "bold": false
+            },
+            {
+              "id": "accent",
+              "kind": "path",
+              "points": [
+                [
+                  82,
+                  346
+                ],
+                [
+                  118,
+                  346
+                ]
+              ],
+              "color": "#D6B99B",
+              "width": 2,
+              "fill": null
+            },
+            {
+              "id": "product-category",
+              "kind": "text",
+              "text": "纯电旅行 SUV",
+              "x": 134,
+              "y": 331,
+              "w": 420,
+              "h": 40,
+              "size": 23,
+              "font": "DengXian",
+              "color": "#D2DDE0",
+              "bold": false
+            },
+            {
+              "id": "concept",
+              "kind": "text",
+              "text": "虚构产品  /  AI 概念视觉  /  非量产承诺",
+              "x": 82,
+              "y": 391,
+              "w": 600,
+              "h": 34,
+              "size": 17,
+              "font": "DengXian",
+              "color": "#BECED5",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "slide-master/project-v1",
+  "project_id": "sample-project",
+  "task_mode": "full_deck",
+  "owner": "Owner",
+  "content": {
+    "freeze_id": "content-freeze-001",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "approved": true,
+    "approved_by": "Owner",
+    "record_id": "content-approval-001",
+    "approved_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "design": {
+    "version": "design-v1",
+    "visual_family_id": "family-boardroom-001",
+    "approved": true,
+    "approved_by": "Owner",
+    "record_id": "design-approval-001",
+    "approved_version": "design-v1",
+    "calibration": {
+      "profile": "compact",
+      "sample_count": 6,
+      "sample_types": ["cover", "contents", "closing", "critical", "dense-low", "dense-high"],
+      "approved": true,
+      "approved_by": "Owner",
+      "record_id": "calibration-approval-001"
+    }
+  },
+  "pages": [
+    {"slide_id": "s01", "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "design_version": "design-v1", "visual_family_id": "family-boardroom-001"}
+  ],
+  "production": {"mode": "sequential"}
+}

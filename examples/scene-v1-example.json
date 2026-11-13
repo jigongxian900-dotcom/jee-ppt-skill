@@ -1,0 +1,18 @@
+{
+  "schema": "slide-master/scene-v1",
+  "deck_id": "sample-deck",
+  "revision": 1,
+  "title": "Budget decision example",
+  "sources": {"budget-data": {"state": "synthetic", "description": "Synthetic example values only; not actual business data."}},
+  "pages": [{
+    "page_id": "budget-decision", "role": "decision",
+    "primary_task": "Compare two options against the same budget ceiling.",
+    "claim": "Option A is within the budget; implementation risk remains unverified.",
+    "source_refs": ["budget-data"],
+    "objects": [
+      {"object_id": "option-a-cost", "kind": "native_chart", "data_refs": ["budget-data"], "depends_on": ["budget-data"], "editability": {"text": true, "geometry": true, "data": true, "source_regenerable": true}, "on_change": "rebuild_page"},
+      {"object_id": "decision-claim", "kind": "text", "content_ref": "claim", "depends_on": ["option-a-cost"], "editability": {"text": true, "geometry": true, "data": false, "source_regenerable": true}, "on_change": "review"}
+    ], "signature_anchor": true
+  }],
+  "signature_move": {"statement": "The budget ceiling is the shared visual baseline for comparing both options.", "carried_by": ["budget-decision"], "proof": [{"page_id": "budget-decision", "render_ref": "renders/budget-decision.png", "status": "not_run", "note": "Example only; render not captured."}]}
+}

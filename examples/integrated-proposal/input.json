@@ -1,0 +1,285 @@
+{
+  "schema": "slide-master/v1",
+  "title": "城市夜读计划｜图文一体提案",
+  "size": [
+    1600,
+    900
+  ],
+  "sources": {
+    "scenario": {
+      "state": "synthetic",
+      "description": "原创虚构测试：方案与预算均为假设，空间为AI生成概念图",
+      "data": {
+        "state": "synthetic",
+        "budget_unit": "万元",
+        "pilot_budget": 60,
+        "weeks": 8,
+        "pilot_sites": 1,
+        "rollout_budget": 480,
+        "rollout_sites": 8,
+        "costs": {
+          "场地与运营": 42,
+          "内容与招募": 12,
+          "退出及预备": 6
+        },
+        "comparison": "different scope; not savings",
+        "image": "AI-generated conceptual space; not existing site"
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "night-reading-integrated",
+      "title": "先验证复访，再谈全城铺开",
+      "source_ids": [
+        "scenario"
+      ],
+      "background": "#181D16",
+      "components": [
+        {
+          "id": "whole-space",
+          "type": "image",
+          "path": "assets/night-reading.png",
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 900,
+          "alt": "原创AI夜读空间概念图；非真实场地"
+        },
+        {
+          "id": "native-precision-layer",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "series",
+              "kind": "text",
+              "text": "城市夜读计划  /  首轮试点提案",
+              "x": 74,
+              "y": 313,
+              "w": 670,
+              "h": 27.900000000000002,
+              "size": 18,
+              "color": "#E6B564",
+              "bold": true
+            },
+            {
+              "id": "headline",
+              "kind": "text",
+              "text": "先验证复访，\n再谈全城铺开。",
+              "x": 70,
+              "y": 162,
+              "w": 710,
+              "h": 158,
+              "size": 60,
+              "color": "#FFF1D8",
+              "bold": true
+            },
+            {
+              "id": "scope",
+              "kind": "text",
+              "text": "1个场地 · 8周试运营",
+              "x": 74,
+              "y": 361,
+              "w": 650,
+              "h": 44.95,
+              "size": 29,
+              "color": "#FFF1D8",
+              "bold": true
+            },
+            {
+              "id": "boundary",
+              "kind": "text",
+              "text": "先验证人们会不会回来，暂不签长期租约。",
+              "x": 74,
+              "y": 408,
+              "w": 675,
+              "h": 52,
+              "size": 23,
+              "color": "#D9C9AE",
+              "bold": false
+            },
+            {
+              "id": "budget-label",
+              "kind": "text",
+              "text": "本轮预算上限",
+              "x": 74,
+              "y": 470,
+              "w": 300,
+              "h": 34.1,
+              "size": 22,
+              "color": "#D9C9AE",
+              "bold": false
+            },
+            {
+              "id": "budget",
+              "kind": "text",
+              "text": "60",
+              "x": 68,
+              "y": 502,
+              "w": 300,
+              "h": 130,
+              "size": 104,
+              "color": "#E6B564",
+              "bold": true
+            },
+            {
+              "id": "budget-unit",
+              "kind": "text",
+              "text": "万元",
+              "x": 244,
+              "y": 564,
+              "w": 150,
+              "h": 46.5,
+              "size": 30,
+              "color": "#E6B564",
+              "bold": true
+            },
+            {
+              "id": "budget-segment-0",
+              "kind": "rect",
+              "x": 74,
+              "y": 647,
+              "w": 441.0,
+              "h": 14,
+              "color": "#E6B564"
+            },
+            {
+              "id": "budget-segment-1",
+              "kind": "rect",
+              "x": 515.0,
+              "y": 647,
+              "w": 126.0,
+              "h": 14,
+              "color": "#A8B3A0"
+            },
+            {
+              "id": "budget-segment-2",
+              "kind": "rect",
+              "x": 641.0,
+              "y": 647,
+              "w": 63.0,
+              "h": 14,
+              "color": "#F4E8CE"
+            },
+            {
+              "id": "legend-0",
+              "kind": "rect",
+              "x": 74,
+              "y": 691,
+              "w": 7,
+              "h": 7,
+              "color": "#E6B564"
+            },
+            {
+              "id": "allocation-0",
+              "kind": "text",
+              "text": "42 场地运营",
+              "x": 91,
+              "y": 678,
+              "w": 205,
+              "h": 34.1,
+              "size": 22,
+              "color": "#FFF1D8",
+              "bold": false
+            },
+            {
+              "id": "legend-1",
+              "kind": "rect",
+              "x": 309,
+              "y": 691,
+              "w": 7,
+              "h": 7,
+              "color": "#A8B3A0"
+            },
+            {
+              "id": "allocation-1",
+              "kind": "text",
+              "text": "12 内容招募",
+              "x": 326,
+              "y": 678,
+              "w": 205,
+              "h": 34.1,
+              "size": 22,
+              "color": "#FFF1D8",
+              "bold": false
+            },
+            {
+              "id": "legend-2",
+              "kind": "rect",
+              "x": 543,
+              "y": 691,
+              "w": 7,
+              "h": 7,
+              "color": "#F4E8CE"
+            },
+            {
+              "id": "allocation-2",
+              "kind": "text",
+              "text": "6 退出预备",
+              "x": 560,
+              "y": 678,
+              "w": 205,
+              "h": 34.1,
+              "size": 22,
+              "color": "#FFF1D8",
+              "bold": false
+            },
+            {
+              "id": "comparison-rule",
+              "kind": "path",
+              "points": [
+                [
+                  74,
+                  737
+                ],
+                [
+                  704,
+                  737
+                ]
+              ],
+              "color": "#8C8069",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "alternative",
+              "kind": "text",
+              "text": "另案：8点铺开需480万元",
+              "x": 74,
+              "y": 756,
+              "w": 650,
+              "h": 38.75,
+              "size": 25,
+              "color": "#FFF1D8",
+              "bold": true
+            },
+            {
+              "id": "comparison-scope",
+              "kind": "text",
+              "text": "范围不同，仅比较投入规模，不代表节省额。",
+              "x": 74,
+              "y": 800,
+              "w": 690,
+              "h": 32.550000000000004,
+              "size": 21,
+              "color": "#D9C9AE",
+              "bold": false
+            },
+            {
+              "id": "synthetic",
+              "kind": "text",
+              "text": "概念提案｜方案、预算及空间均为虚构演示，非真实项目。",
+              "x": 74,
+              "y": 854,
+              "w": 1300,
+              "h": 26.35,
+              "size": 17,
+              "color": "#D9C9AE",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

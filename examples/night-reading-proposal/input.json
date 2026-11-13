@@ -1,0 +1,750 @@
+{
+  "schema": "slide-master/v1",
+  "title": "城市夜读计划｜原创商业提案样页",
+  "size": [
+    1600,
+    900
+  ],
+  "sources": {
+    "scenario": {
+      "state": "synthetic",
+      "description": "原创虚构商业提案测试；所有数字为假设，不代表真实项目或已验证需求",
+      "data": {
+        "pilot_budget": 60,
+        "rollout_budget": 480,
+        "pilot_sites": 1,
+        "rollout_sites": 8,
+        "weeks": 8,
+        "costs": {
+          "场地与运营": 42,
+          "内容与招募": 12,
+          "退出及预备": 6
+        },
+        "attendance_threshold": 400,
+        "return_threshold": 30,
+        "delivery_threshold": 95,
+        "return_definition": "第1—4周首次到访者中，在随后28天再次到访的独立人数占比；末批须等到第8周结束。",
+        "cost_definition": "试点实际总支出 ÷ 去重到访人数；预算60万元/400人=1500元/人，不代表长期单位成本。"
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "proposal-thesis",
+      "title": "先验证复访，再谈全城铺开",
+      "source_ids": [
+        "scenario"
+      ],
+      "background": "#FAF9F5",
+      "components": [
+        {
+          "id": "editorial",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "tag",
+              "kind": "text",
+              "text": "城市夜读计划 / 投资建议",
+              "x": 70,
+              "y": 44,
+              "w": 1250,
+              "h": 27.900000000000002,
+              "size": 18,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "page",
+              "kind": "text",
+              "text": "01",
+              "x": 1470,
+              "y": 44,
+              "w": 70,
+              "h": 27.900000000000002,
+              "size": 18,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "topline",
+              "kind": "path",
+              "points": [
+                [
+                  70,
+                  87
+                ],
+                [
+                  1530,
+                  87
+                ]
+              ],
+              "color": "#D5D9D7",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "foot",
+              "kind": "text",
+              "text": "概念提案测试｜全部方案、预算与阈值均为虚构；非真实项目、非投资测算。",
+              "x": 70,
+              "y": 850,
+              "w": 1440,
+              "h": 26.35,
+              "size": 17,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "headline",
+              "kind": "text",
+              "text": "先验证复访，\n再谈全城铺开。",
+              "x": 70,
+              "y": 142,
+              "w": 760,
+              "h": 174,
+              "size": 64,
+              "color": "#202D34",
+              "bold": true
+            },
+            {
+              "id": "deck",
+              "kind": "text",
+              "text": "用一个场地、八周时间，回答一个问题：\n人们会为夜间阅读空间持续回来吗？",
+              "x": 74,
+              "y": 350,
+              "w": 720,
+              "h": 100,
+              "size": 30,
+              "color": "#202D34",
+              "bold": false
+            },
+            {
+              "id": "leftdivider",
+              "kind": "path",
+              "points": [
+                [
+                  74,
+                  486
+                ],
+                [
+                  740,
+                  486
+                ]
+              ],
+              "color": "#D5D9D7",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "whylabel",
+              "kind": "text",
+              "text": "为什么先试",
+              "x": 74,
+              "y": 517,
+              "w": 150,
+              "h": 31.0,
+              "size": 20,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "why",
+              "kind": "text",
+              "text": "场地可以复制，持续使用的需求尚未被证实。\n把首轮投入用于验证行为，而非一次锁定长期租约。",
+              "x": 74,
+              "y": 558,
+              "w": 710,
+              "h": 92,
+              "size": 25,
+              "color": "#202D34",
+              "bold": false
+            },
+            {
+              "id": "scope",
+              "kind": "text",
+              "text": "建议边界",
+              "x": 74,
+              "y": 689,
+              "w": 150,
+              "h": 31.0,
+              "size": 20,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "scopebody",
+              "kind": "text",
+              "text": "1个可退出场地 · 8周运营 · 暂不签长期租约",
+              "x": 74,
+              "y": 728,
+              "w": 710,
+              "h": 40.300000000000004,
+              "size": 26,
+              "color": "#202D34",
+              "bold": true
+            },
+            {
+              "id": "vertical",
+              "kind": "path",
+              "points": [
+                [
+                  820,
+                  142
+                ],
+                [
+                  820,
+                  789
+                ]
+              ],
+              "color": "#D5D9D7",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "budgettag",
+              "kind": "text",
+              "text": "本轮申请预算上限",
+              "x": 885,
+              "y": 145,
+              "w": 600,
+              "h": 35.65,
+              "size": 23,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "budget",
+              "kind": "text",
+              "text": "60",
+              "x": 878,
+              "y": 188,
+              "w": 300,
+              "h": 175,
+              "size": 130,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "unit",
+              "kind": "text",
+              "text": "万元",
+              "x": 1102,
+              "y": 276,
+              "w": 130,
+              "h": 46.5,
+              "size": 30,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "allocation",
+              "kind": "text",
+              "text": "42 场地运营  /  12 内容招募  /  6 退出预备",
+              "x": 887,
+              "y": 386,
+              "w": 630,
+              "h": 35.65,
+              "size": 23,
+              "color": "#202D34",
+              "bold": false
+            },
+            {
+              "id": "budget-场地与运营",
+              "kind": "rect",
+              "x": 887,
+              "y": 434,
+              "w": 378,
+              "h": 13,
+              "color": "#A44231"
+            },
+            {
+              "id": "budget-内容与招募",
+              "kind": "rect",
+              "x": 1268,
+              "y": 434,
+              "w": 108,
+              "h": 13,
+              "color": "#9F8F80"
+            },
+            {
+              "id": "budget-退出及预备",
+              "kind": "rect",
+              "x": 1379,
+              "y": 434,
+              "w": 54,
+              "h": 13,
+              "color": "#D5D9D7"
+            },
+            {
+              "id": "altlabel",
+              "kind": "text",
+              "text": "与立即铺开方案比较",
+              "x": 887,
+              "y": 495,
+              "w": 600,
+              "h": 34.1,
+              "size": 22,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "pilot",
+              "kind": "text",
+              "text": "1点试运营",
+              "x": 887,
+              "y": 547,
+              "w": 210,
+              "h": 37.2,
+              "size": 24,
+              "color": "#202D34",
+              "bold": true
+            },
+            {
+              "id": "pilotbar",
+              "kind": "rect",
+              "x": 1115,
+              "y": 556,
+              "w": 45,
+              "h": 12,
+              "color": "#A44231"
+            },
+            {
+              "id": "pnum",
+              "kind": "text",
+              "text": "60",
+              "x": 1200,
+              "y": 543,
+              "w": 130,
+              "h": 40.300000000000004,
+              "size": 26,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "rollout",
+              "kind": "text",
+              "text": "8点同时铺开",
+              "x": 887,
+              "y": 601,
+              "w": 230,
+              "h": 37.2,
+              "size": 24,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "rolloutbar",
+              "kind": "rect",
+              "x": 1115,
+              "y": 611,
+              "w": 360,
+              "h": 12,
+              "color": "#C7CCCA"
+            },
+            {
+              "id": "rnum",
+              "kind": "text",
+              "text": "480万元",
+              "x": 1355,
+              "y": 643,
+              "w": 160,
+              "h": 37.2,
+              "size": 24,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "note",
+              "kind": "text",
+              "text": "预算单位：万元；两方案按相同尺度比较。\n规模与范围不同；这是风险敞口比较，不是节省额。",
+              "x": 887,
+              "y": 698,
+              "w": 635,
+              "h": 75,
+              "size": 20,
+              "color": "#5B6870",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proposal-gates",
+      "title": "三项证据同时过线，才评估下一轮投资",
+      "source_ids": [
+        "scenario"
+      ],
+      "background": "#FFFFFF",
+      "components": [
+        {
+          "id": "decision-table",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "tag",
+              "kind": "text",
+              "text": "城市夜读计划 / 进入下一轮的条件",
+              "x": 70,
+              "y": 44,
+              "w": 1250,
+              "h": 27.900000000000002,
+              "size": 18,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "page",
+              "kind": "text",
+              "text": "02",
+              "x": 1470,
+              "y": 44,
+              "w": 70,
+              "h": 27.900000000000002,
+              "size": 18,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "topline",
+              "kind": "path",
+              "points": [
+                [
+                  70,
+                  87
+                ],
+                [
+                  1530,
+                  87
+                ]
+              ],
+              "color": "#D5D9D7",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "foot",
+              "kind": "text",
+              "text": "概念提案测试｜全部方案、预算与阈值均为虚构；非真实项目、非投资测算。",
+              "x": 70,
+              "y": 850,
+              "w": 1440,
+              "h": 26.35,
+              "size": 17,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "headline",
+              "kind": "text",
+              "text": "三项证据同时过线，\n才评估下一轮投资。",
+              "x": 70,
+              "y": 134,
+              "w": 1120,
+              "h": 140,
+              "size": 52,
+              "color": "#202D34",
+              "bold": true
+            },
+            {
+              "id": "sub",
+              "kind": "text",
+              "text": "先约定判断标准，再开始试运营；不以活动热闹代替需求成立。",
+              "x": 74,
+              "y": 294,
+              "w": 1260,
+              "h": 41.85,
+              "size": 27,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "checktime",
+              "kind": "text",
+              "text": "第8周复核",
+              "x": 1250,
+              "y": 160,
+              "w": 270,
+              "h": 49.6,
+              "size": 32,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "checksub",
+              "kind": "text",
+              "text": "先完成28天复访窗口",
+              "x": 1250,
+              "y": 214,
+              "w": 280,
+              "h": 31.0,
+              "size": 20,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "headerline",
+              "kind": "path",
+              "points": [
+                [
+                  74,
+                  370
+                ],
+                [
+                  1520,
+                  370
+                ]
+              ],
+              "color": "#202D34",
+              "width": 2,
+              "fill": null
+            },
+            {
+              "id": "h1",
+              "kind": "text",
+              "text": "需要回答的问题",
+              "x": 74,
+              "y": 387,
+              "w": 470,
+              "h": 31.0,
+              "size": 20,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "h2",
+              "kind": "text",
+              "text": "建议门槛",
+              "x": 650,
+              "y": 387,
+              "w": 280,
+              "h": 31.0,
+              "size": 20,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "h3",
+              "kind": "text",
+              "text": "如何核验",
+              "x": 1015,
+              "y": 387,
+              "w": 490,
+              "h": 31.0,
+              "size": 20,
+              "color": "#5B6870",
+              "bold": false
+            },
+            {
+              "id": "n01",
+              "kind": "text",
+              "text": "01",
+              "x": 74,
+              "y": 453,
+              "w": 65,
+              "h": 37.2,
+              "size": 24,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "q01",
+              "kind": "text",
+              "text": "有人来吗？",
+              "x": 160,
+              "y": 449,
+              "w": 460,
+              "h": 48.050000000000004,
+              "size": 31,
+              "color": "#202D34",
+              "bold": true
+            },
+            {
+              "id": "val01",
+              "kind": "text",
+              "text": "≥400人",
+              "x": 650,
+              "y": 448,
+              "w": 340,
+              "h": 58.9,
+              "size": 38,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "def01",
+              "kind": "text",
+              "text": "8周累计去重到访人数；\n签到和预约记录合并去重。",
+              "x": 1015,
+              "y": 450,
+              "w": 500,
+              "h": 78,
+              "size": 23,
+              "color": "#202D34",
+              "bold": false
+            },
+            {
+              "id": "row01",
+              "kind": "path",
+              "points": [
+                [
+                  74,
+                  540
+                ],
+                [
+                  1520,
+                  540
+                ]
+              ],
+              "color": "#D5D9D7",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "n02",
+              "kind": "text",
+              "text": "02",
+              "x": 74,
+              "y": 561,
+              "w": 65,
+              "h": 37.2,
+              "size": 24,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "q02",
+              "kind": "text",
+              "text": "他们会回来吗？",
+              "x": 160,
+              "y": 557,
+              "w": 460,
+              "h": 48.050000000000004,
+              "size": 31,
+              "color": "#202D34",
+              "bold": true
+            },
+            {
+              "id": "val02",
+              "kind": "text",
+              "text": "≥30%",
+              "x": 650,
+              "y": 556,
+              "w": 340,
+              "h": 58.9,
+              "size": 38,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "def02",
+              "kind": "text",
+              "text": "第1—4周首次到访者，\n随后28天内的复访比例。",
+              "x": 1015,
+              "y": 558,
+              "w": 500,
+              "h": 78,
+              "size": 23,
+              "color": "#202D34",
+              "bold": false
+            },
+            {
+              "id": "row02",
+              "kind": "path",
+              "points": [
+                [
+                  74,
+                  648
+                ],
+                [
+                  1520,
+                  648
+                ]
+              ],
+              "color": "#D5D9D7",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "n03",
+              "kind": "text",
+              "text": "03",
+              "x": 74,
+              "y": 669,
+              "w": 65,
+              "h": 37.2,
+              "size": 24,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "q03",
+              "kind": "text",
+              "text": "运营能否兑现？",
+              "x": 160,
+              "y": 665,
+              "w": 460,
+              "h": 48.050000000000004,
+              "size": 31,
+              "color": "#202D34",
+              "bold": true
+            },
+            {
+              "id": "val03",
+              "kind": "text",
+              "text": "≥95%",
+              "x": 650,
+              "y": 664,
+              "w": 340,
+              "h": 58.9,
+              "size": 38,
+              "color": "#A44231",
+              "bold": true
+            },
+            {
+              "id": "def03",
+              "kind": "text",
+              "text": "实际开放时段 ÷ 承诺开放时段；\n按事前公布排期核验，不事后删排期。",
+              "x": 1015,
+              "y": 666,
+              "w": 500,
+              "h": 78,
+              "size": 23,
+              "color": "#202D34",
+              "bold": false
+            },
+            {
+              "id": "row03",
+              "kind": "path",
+              "points": [
+                [
+                  74,
+                  756
+                ],
+                [
+                  1520,
+                  756
+                ]
+              ],
+              "color": "#D5D9D7",
+              "width": 1,
+              "fill": null
+            },
+            {
+              "id": "decision",
+              "kind": "text",
+              "text": "三项均达：提交下一阶段商业测算与选址方案；任何一项未达：不扩大，复盘或退出。",
+              "x": 74,
+              "y": 798,
+              "w": 1440,
+              "h": 37.2,
+              "size": 24,
+              "color": "#202D34",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

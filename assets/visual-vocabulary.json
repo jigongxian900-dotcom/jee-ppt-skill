@@ -1,0 +1,21 @@
+{
+  "schema": "slide-master/visual-vocabulary-v1",
+  "reviewed_at": "2026-11-08",
+  "source": "https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary",
+  "source_read": "Full English README, nine analytical families; user supplied two Chinese reference posters.",
+  "scope": "Task taxonomy and selected candidate chart names, not a copy of the poster and not a claim of 74 implemented or unique chart renderers. Chinese purpose text and executable routing are original Slide Master interpretations. KPI and funnel constraints are Slide Master extensions, not attributed to FT.",
+  "families": [
+    {"id":"deviation","name":"偏差","question":"与明确基准差多少，方向是什么？","candidates":["diverging_bar","diverging_stacked","surplus_deficit","dumbbell"],"reference_query":"偏差 目标 差距"},
+    {"id":"correlation","name":"相关性","question":"同一批对象的两个变量怎样共同变化？","candidates":["scatter","bubble","connected_scatter","xy_heatmap"],"reference_query":"相关 散点 关系"},
+    {"id":"ranking","name":"排名","question":"谁排在前面，名次怎样改变？","candidates":["ordered_bar","lollipop","slope","bump"],"reference_query":"排名 变化 比较"},
+    {"id":"distribution","name":"分布","question":"样本集中在哪，尾部和差异多大？","candidates":["histogram","boxplot","violin","strip_plot","ecdf"],"reference_query":"分布 统计 样本"},
+    {"id":"time","name":"时间变化","question":"什么在何时变化，周期和转折在哪里？","candidates":["line","column","small_multiples","slope","calendar_heat","fan","gantt"],"reference_query":"趋势 时间 转折"},
+    {"id":"magnitude","name":"规模","question":"哪个更大，实际差多少？","candidates":["bar","column","grouped_bar","dot_plot","proportional_symbol","bullet"],"reference_query":"规模 数量 对比"},
+    {"id":"part_to_whole","name":"部分与整体","question":"一个已定义整体由哪些部分组成？","candidates":["stacked","normalized_stacked","pie","doughnut","treemap","waffle","waterfall"],"reference_query":"结构 构成 占比"},
+    {"id":"spatial","name":"地理空间","question":"地理位置或空间模式是否就是主要证据？","candidates":["choropleth","proportional_symbol_map","flow_map","contour_map","cartogram","dot_density"],"reference_query":"地图 地理 区域"},
+    {"id":"flow","name":"流动","question":"哪些对象从哪里到哪里，数量如何传递？","candidates":["sankey","alluvial","chord","network"],"reference_query":"流向 迁移 桑基"}
+  ],
+  "extensions": ["target","conversion","contribution","open_custom_design"],
+  "evidence_levels": ["source_read","method_integrated","implementation_registered","render_checked","edit_checked","user_accepted"],
+  "default_visual_constraints": {"gridlines":"none","series_colors":"task_specific_semantics","direct_labels":"prefer_when_readable","bar_baseline":"include_zero","missing_values":"do_not_invent","unknown_chart":"explicit_custom_design_not_silent_line_fallback"}
+}

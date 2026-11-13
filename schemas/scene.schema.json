@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slide-master.local/schemas/scene-v1.schema.json",
+  "title": "slide-master Scene v1",
+  "description": "Geometry and visual-object contract. It references Page Spec element IDs and must not become a second source of truth for text or data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deck_id", "page_id", "canvas", "objects"],
+  "properties": {
+    "schema_version": { "const": "slide-master/scene-v1" },
+    "deck_id": { "type": "string", "minLength": 1 },
+    "page_id": { "type": "string", "minLength": 1 },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "unit"],
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "enum": ["px", "pt", "in", "emu"] }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["object_id", "element_ref", "kind", "bbox", "z_index"],
+        "properties": {
+          "object_id": { "type": "string", "minLength": 1 },
+          "element_ref": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["text", "shape", "table", "chart", "image", "diagram", "connector", "group", "other"] },
+          "bbox": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "number" },
+              { "type": "number" },
+              { "type": "number", "exclusiveMinimum": 0 },
+              { "type": "number", "exclusiveMinimum": 0 }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "z_index": { "type": "integer" },
+          "asset_ref": { "type": "string" },
+          "source_refs": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "data_refs": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "editability": { "enum": ["native_text", "native_shape", "native_table", "native_chart", "image", "html", "source_regenerable", "not_applicable"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "relation"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "relation": { "enum": ["connects", "contains", "aligns", "contrasts", "sequence", "annotates", "other"] }
+        }
+      }
+    }
+  }
+}

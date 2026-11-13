@@ -1,0 +1,108 @@
+{
+  "schema": "slide-master/v1",
+  "title": "AURA / typography and hierarchy",
+  "size": [
+    1600,
+    900
+  ],
+  "sources": {
+    "concept": {
+      "state": "synthetic",
+      "description": "Fictional AURA vehicle design concept; AI-generated visual; no production or performance claims."
+    }
+  },
+  "pages": [
+    {
+      "id": "aura-type",
+      "title": "AURA 01｜向远处，自有从容",
+      "background": "#0C192A",
+      "notes": "本页为虚构AURA产品概念演示，图像由AI生成。非真实车型发布，不代表量产承诺、工程验证或性能指标。图片像素不可编辑，原生文字可编辑。源素材复用本任务原创hero.png。",
+      "source_ids": [
+        "concept"
+      ],
+      "components": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "assets/hero.png",
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 900,
+          "alt": "AI generated fictional electric SUV concept"
+        },
+        {
+          "id": "typography",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "product-name",
+              "kind": "text",
+              "text": "AURA",
+              "x": 80,
+              "y": 64,
+              "w": 260,
+              "h": 70,
+              "size": 49,
+              "font": "Century Gothic",
+              "color": "#E8EEEB",
+              "bold": false
+            },
+            {
+              "id": "model",
+              "kind": "text",
+              "text": "01",
+              "x": 274,
+              "y": 65,
+              "w": 110,
+              "h": 70,
+              "size": 49,
+              "font": "Century Gothic",
+              "color": "#D8BEA3",
+              "bold": false
+            },
+            {
+              "id": "slogan-first",
+              "kind": "text",
+              "text": "向远处，",
+              "x": 76,
+              "y": 164,
+              "w": 640,
+              "h": 105,
+              "size": 68,
+              "font": "STZhongsong",
+              "color": "#F0F1EC",
+              "bold": false
+            },
+            {
+              "id": "slogan-main",
+              "kind": "text",
+              "text": "自有从容。",
+              "x": 76,
+              "y": 259,
+              "w": 740,
+              "h": 115,
+              "size": 79,
+              "font": "STZhongsong",
+              "color": "#F0F1EC",
+              "bold": false
+            },
+            {
+              "id": "subtitle",
+              "kind": "text",
+              "text": "纯电旅行 SUV  /  设计概念",
+              "x": 84,
+              "y": 383,
+              "w": 680,
+              "h": 46,
+              "size": 25,
+              "font": "DengXian",
+              "color": "#D5E0E2",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

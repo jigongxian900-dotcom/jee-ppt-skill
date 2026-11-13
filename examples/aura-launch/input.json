@@ -1,0 +1,292 @@
+{
+  "schema": "slide-master/v1",
+  "title": "AURA product launch concept",
+  "size": [
+    1536,
+    864
+  ],
+  "sources": {
+    "concept": {
+      "state": "synthetic",
+      "description": "Fictional design concept",
+      "data_status": "no performance claims",
+      "images": "ImageGen; first image used as visual identity reference for second",
+      "source_reference": "user-provided Xiaomi visual collage; aesthetic reference only"
+    }
+  },
+  "pages": [
+    {
+      "id": "product-1",
+      "title": "向远处，自有从容",
+      "background": "#FFFFFF",
+      "source_ids": [
+        "concept"
+      ],
+      "components": [
+        {
+          "id": "background-0",
+          "type": "image",
+          "path": "assets/hero.png",
+          "x": 0,
+          "y": 0,
+          "w": 1536,
+          "h": 864,
+          "alt": "Original AI-generated fictional AURA concept SUV"
+        },
+        {
+          "id": "text-0",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "identity-0",
+              "kind": "text",
+              "text": "A U R A   /   0 1",
+              "x": 62.400000000000006,
+              "y": 46.08,
+              "w": 576.0,
+              "h": 48.0,
+              "size": 26.666666666666668,
+              "color": "#C9D5D9",
+              "font": "Aptos",
+              "bold": false
+            },
+            {
+              "id": "hero-title-0",
+              "kind": "text",
+              "text": "向远处，自有从容",
+              "x": 62.400000000000006,
+              "y": 124.80000000000001,
+              "w": 864.0,
+              "h": 96.0,
+              "size": 56.0,
+              "color": "#FFFFFF",
+              "font": "Microsoft YaHei",
+              "bold": true
+            },
+            {
+              "id": "hero-subtitle-0",
+              "kind": "text",
+              "text": "纯电旅行 SUV · 设计概念",
+              "x": 65.28,
+              "y": 228.48,
+              "w": 672.0,
+              "h": 43.2,
+              "size": 26.666666666666668,
+              "color": "#DFE7EB",
+              "font": "Microsoft YaHei",
+              "bold": false
+            },
+            {
+              "id": "hero-copy-0",
+              "kind": "text",
+              "text": "让安静的力量，陪你越过日常。",
+              "x": 65.28,
+              "y": 282.24,
+              "w": 672.0,
+              "h": 48.0,
+              "size": 22.666666666666668,
+              "color": "#C5CFD5",
+              "font": "Microsoft YaHei",
+              "bold": false
+            },
+            {
+              "id": "footer-left-0",
+              "kind": "text",
+              "text": "AURA DESIGN STUDY",
+              "x": 63.36,
+              "y": 811.1998950131233,
+              "w": 672.0,
+              "h": 28.799999999999997,
+              "size": 16.0,
+              "color": "#D8E0E4",
+              "font": "Aptos",
+              "bold": false
+            },
+            {
+              "id": "footer-right-0",
+              "kind": "text",
+              "text": "虚构产品 · AI 概念视觉 · 非量产承诺",
+              "x": 65.28,
+              "y": 344,
+              "w": 900,
+              "h": 36,
+              "size": 18.667,
+              "color": "#E9F0F3",
+              "font": "Microsoft YaHei",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product-2",
+      "title": "让比例，先于装饰。",
+      "background": "#FFFFFF",
+      "source_ids": [
+        "concept"
+      ],
+      "components": [
+        {
+          "id": "background-1",
+          "type": "image",
+          "path": "assets/profile.png",
+          "x": 0,
+          "y": 0,
+          "w": 1536,
+          "h": 864,
+          "alt": "Original AI-generated fictional AURA concept SUV"
+        },
+        {
+          "id": "text-1",
+          "type": "primitives",
+          "ops": [
+            {
+              "id": "design-kicker-0",
+              "kind": "text",
+              "text": "A U R A   /   D E S I G N",
+              "x": 62.400000000000006,
+              "y": 38.400000000000006,
+              "w": 768.0,
+              "h": 38.400000000000006,
+              "size": 20.0,
+              "color": "#4C5E65",
+              "font": "Aptos",
+              "bold": false
+            },
+            {
+              "id": "design-title-0",
+              "kind": "text",
+              "text": "让比例，先于装饰。",
+              "x": 62.400000000000006,
+              "y": 96.0,
+              "w": 960.0,
+              "h": 76.80000000000001,
+              "size": 50.666666666666664,
+              "color": "#172A32",
+              "font": "Microsoft YaHei",
+              "bold": true
+            },
+            {
+              "id": "design-copy-0",
+              "kind": "text",
+              "text": "舒展的车身轮廓，克制的表面转折。",
+              "x": 65.28,
+              "y": 190.07999999999998,
+              "w": 960.0,
+              "h": 81.6,
+              "size": 24.0,
+              "color": "#40545E",
+              "font": "Microsoft YaHei",
+              "bold": false
+            },
+            {
+              "id": "design-copy-1",
+              "kind": "text",
+              "text": "让光线描绘形体，让细节融入整体。",
+              "x": 65.28,
+              "y": 228.2133333333333,
+              "w": 960.0,
+              "h": 81.6,
+              "size": 24.0,
+              "color": "#40545E",
+              "font": "Microsoft YaHei",
+              "bold": false
+            },
+            {
+              "id": "design-0-0",
+              "kind": "text",
+              "text": "舒展轮廓",
+              "x": 65.28,
+              "y": 734.4000000000001,
+              "w": 460.79999999999995,
+              "h": 42.0,
+              "size": 28.0,
+              "color": "#172A32",
+              "font": "Microsoft YaHei",
+              "bold": true
+            },
+            {
+              "id": "design-detail-0-0",
+              "kind": "text",
+              "text": "长车头与流畅车顶，形成完整侧影",
+              "x": 65.28,
+              "y": 779.5198950131233,
+              "w": 460.79999999999995,
+              "h": 36,
+              "size": 21.333,
+              "color": "#172A32",
+              "font": "Microsoft YaHei",
+              "bold": false
+            },
+            {
+              "id": "design-1-0",
+              "kind": "text",
+              "text": "纯净表面",
+              "x": 554.8798950131234,
+              "y": 734.4000000000001,
+              "w": 460.79999999999995,
+              "h": 42.0,
+              "size": 28.0,
+              "color": "#172A32",
+              "font": "Microsoft YaHei",
+              "bold": true
+            },
+            {
+              "id": "design-detail-1-0",
+              "kind": "text",
+              "text": "隐藏式门把手，保持侧面连续",
+              "x": 554.8798950131234,
+              "y": 779.5198950131233,
+              "w": 460.79999999999995,
+              "h": 36,
+              "size": 21.333,
+              "color": "#172A32",
+              "font": "Microsoft YaHei",
+              "bold": false
+            },
+            {
+              "id": "design-2-0",
+              "kind": "text",
+              "text": "光影层次",
+              "x": 1044.48,
+              "y": 734.4000000000001,
+              "w": 460.79999999999995,
+              "h": 42.0,
+              "size": 28.0,
+              "color": "#172A32",
+              "font": "Microsoft YaHei",
+              "bold": true
+            },
+            {
+              "id": "design-detail-2-0",
+              "kind": "text",
+              "text": "深青金属色，显露曲面的细微转折",
+              "x": 1044.48,
+              "y": 779.5198950131233,
+              "w": 460.79999999999995,
+              "h": 36,
+              "size": 21.333,
+              "color": "#172A32",
+              "font": "Microsoft YaHei",
+              "bold": false
+            },
+            {
+              "id": "design-footer-0",
+              "kind": "text",
+              "text": "AURA DESIGN STUDY  /  虚构产品概念；形态一致性为视觉近似，非工程模型。",
+              "x": 65.28,
+              "y": 836,
+              "w": 1440.0,
+              "h": 24,
+              "size": 16,
+              "color": "#172A32",
+              "font": "Microsoft YaHei",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
