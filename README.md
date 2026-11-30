@@ -1,37 +1,89 @@
 # Jee PPT · Jee吉吉
 
-**用 PowerPoint 原生对象做设计。版式跟着内容长，交付以后还能改。**
+**把内容做成一整套有主见的演示。拿到 PowerPoint，仍然能编辑。**
 
-![Jee PPT 精选：科研、图文专题、经营分析三套原创作品](showcase/jee-ppt/selected-works.jpg)
+![Jee PPT 精选作品](showcase/portfolio/selected-works.jpg)
 
-[作品集](#精选作品) · [安装与验证](INSTALL.md) · [English](README.en.md)
+[看完整作品](#作品集) · [安装](#安装) · [第一次使用](#第一次使用) · [English](README.en.md)
 
-## 精选作品
+## 作品集
 
-### 01 纸材吸液研究 · 科研汇报
+### 01 折麦 · 品牌提案（8 页）
 
-以结构、试验、结果、复测组织四页。蓝白章节系统、试验示意和两张带工作簿的图表都在 PowerPoint 内做。示例数据为模拟。
+从燕麦脆片的双层断口，长出主视觉、包装家族、货架与电商。所有排印和包装结构原生可改，照片可换。
 
-[![科研汇报四页 PowerPoint 实渲](showcase/jee-ppt/paper-lab/spread.jpg)](showcase/jee-ppt/paper-lab/paper-lab.pptx)
+| 封面 | 代表内页 |
+| --- | --- |
+| [![折麦封面](showcase/portfolio/fold-oat/frame-1.jpg)](showcase/portfolio/fold-oat/fold-oat.pptx) | [![折麦代表内页](showcase/portfolio/fold-oat/frame-2.jpg)](showcase/portfolio/fold-oat/fold-oat.pptx) |
 
-### 02 雾岸试车 · 图文专题
+[下载可编辑 PPTX](showcase/portfolio/fold-oat/fold-oat.pptx) · [前四页](showcase/portfolio/fold-oat/spread-1.jpg) · [后四页](showcase/portfolio/fold-oat/spread-2.jpg) · [源稿与说明](showcase/portfolio/fold-oat/README.md)
 
-用车身轮廓串起海岸、侧影、材质与应用。两张原创虚构车型图片可独立替换；标题、斜切、标注和引导线不合成进图片。
+### 02 岸线鲜食 · 高密度经营汇报（9 页）
 
-[![图文专题四页 PowerPoint 实渲](showcase/jee-ppt/coast-study/spread.jpg)](showcase/jee-ppt/coast-study/coast-study.pptx)
+从区域缺口追到店效、品类毛利、晚档损耗和续租决策。六张原生图表，116 项图表缓存与内嵌工作簿数据相符。模拟经营案例。
 
-### 03 晚班经营复盘 · 数据故事
+| 封面 | 代表内页 |
+| --- | --- |
+| [![岸线鲜食封面](showcase/portfolio/shoreline-ops/frame-1.jpg)](showcase/portfolio/shoreline-ops/shoreline-ops.pptx) | [![岸线鲜食代表内页](showcase/portfolio/shoreline-ops/frame-2.jpg)](showcase/portfolio/shoreline-ops/shoreline-ops.pptx) |
 
-从延迟集中在哪条线，追到哪个时段，再决定怎么调班。两张图表有工作簿，其余图形和文字也是原生对象。示例数据为模拟。
+[下载可编辑 PPTX](showcase/portfolio/shoreline-ops/shoreline-ops.pptx) · [整套预览](showcase/portfolio/shoreline-ops/spread.jpg) · [源稿与说明](showcase/portfolio/shoreline-ops/README.md)
 
-[![晚班经营复盘四页 PowerPoint 实渲](showcase/jee-ppt/late-shift/spread.jpg)](showcase/jee-ppt/late-shift/late-shift.pptx)
+### 03 稀疏观测 · 科研论文汇报（8 页）
 
-点作品图进入对应 PPTX 文件。三套均为原创练习，预览由 PowerPoint 实际导出。[构建源码与对象清单](showcase/jee-ppt/README.md)。
+同一缺失比例下比较两种缺失形态与三种重建法。包含三张原生图表、八页讲者备注和 960 条可复算的合成记录。
 
-## 可编辑路线
+| 封面 | 代表内页 |
+| --- | --- |
+| [![稀疏观测封面](showcase/portfolio/signal-research/frame-1.jpg)](showcase/portfolio/signal-research/signal-research.pptx) | [![稀疏观测代表内页](showcase/portfolio/signal-research/frame-2.jpg)](showcase/portfolio/signal-research/signal-research.pptx) |
 
-从叙事、网格和视觉主角开始。文字、图表、数据表、形状和层叠直接用原生对象构建；摄影是可替换的独立素材。有指定参考时，对照字号、基线、裁切和叠放实渲；没有指定参考时，先用代表页校准，再扩整套。[FIELD NOTES 同页对照](showcase/field-notes/README.md)。
+[下载可编辑 PPTX](showcase/portfolio/signal-research/signal-research.pptx) · [整套预览](showcase/portfolio/signal-research/spread.jpg) · [源稿与说明](showcase/portfolio/signal-research/README.md)
 
-## 安装与版本
+### 04 雨停以后 · 城市编辑提案（9 页）
 
-用 [INSTALL.md](INSTALL.md) 安装 jee-ppt（旧名 slide-master）。仓库 URL 和旧快照标签保留。公开版本从 0.34.9 分享快照维护，作品集为独立演示；私用最新版不随此库发布。依赖 Python 3.10+，公开读取不等于再许可。第三方依赖适用各自条款。
+用地图、地上地下剖面、晴雨切换和六周试点，把雨洪空间提案画成可审议的计划。全篇原生矢量。
+
+| 封面 | 代表内页 |
+| --- | --- |
+| [![雨停以后封面](showcase/portfolio/rain-street/frame-1.jpg)](showcase/portfolio/rain-street/rain-street.pptx) | [![雨停以后代表内页](showcase/portfolio/rain-street/frame-2.jpg)](showcase/portfolio/rain-street/rain-street.pptx) |
+
+[下载可编辑 PPTX](showcase/portfolio/rain-street/rain-street.pptx) · [整套预览](showcase/portfolio/rain-street/spread.jpg) · [源稿与说明](showcase/portfolio/rain-street/README.md)
+
+
+以上是演示作品。所有预览均来自 PowerPoint 实渲，可下载原稿。模拟数据和虚构品牌在各案例注明。
+
+## 你给什么，我会产出什么
+
+| 工作 | 要看见的效果 | 本来就能改的东西 |
+| --- | --- | --- |
+| 品牌提案 | 主视觉、识别规则、物料与推广计划由同一创意贯穿 | 标题、文字、形状、图文关系；摄影独立可换 |
+| 高密度经营分析 | 先做业务判断、再排图表；完整写到要拍板什么 | 原生表格、形状、带嵌入数据的图表 |
+| 科研与论文汇报 | 研究问题、方法、实验证据、限制与下一步 | 图例、实验结构、图表与可替换论文图 |
+| 参照图或旧稿改版 | 按主体比例、字形、裁切、读序对齐实渲 | 原生对象优先。保留独立图像来源 |
+
+## 安装
+
+适用于支持 SKILL.md 的 Agent。PPTX 构建需要 Python 3.10+；要做实际 Office 验收，还需要能打开 PowerPoint 的环境。
+
+```sh
+git clone https://github.com/jigongxian900-dotcom/ornn-ppt.git .agents/skills/jee-ppt
+```
+
+Claude Code 安装到 `.claude/skills/jee-ppt`。打开新会话，使用 `$jee-ppt` 或 `/jee-ppt`。环境准备、旧快照和字体说明见 [INSTALL.md](INSTALL.md)。
+
+## 第一次使用
+
+1. 发主题、材料、读者和页数。若是经营分析，再给数据口径；若有参考，说清是照着做还是只学视觉语言。
+2. 让 Jee PPT 先给代表页。看最密一页和最疏一页是不是同一套，同时能一眼找到重点。
+3. 拿到 PPTX 后清楚知道哪里能改。改一个标题；右击原生图选「编辑数据」，保存重开核对。
+
+> 用 $jee-ppt 做一份给区域负责人的月度复盘。先用我给的数据写判断，再从缺口、趋势和经营动作组织整套。交 PowerPoint 原生可编辑稿，先给最密的一页实渲核对。
+
+有参考图时，背景与资料图作为可换资产，文字、图表和形状直接在 PPT 中构建。[看同页原生复刻的证据](showcase/field-notes/README.md)。
+
+## 早期短例
+
+想先看四页研究、图文与经营短例，可从 [基础示例](showcase/jee-ppt/README.md) 下载。
+
+## 版本与范围
+
+此仓库从 0.34.9 公共分享快照维护；现行主分支使用新名 jee-ppt，旧标签保留。作品的源稿和公开快照分开。公开可看不等于已经授予再许可。

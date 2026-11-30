@@ -1,0 +1,1 @@
+Jee吉吉 / 原创虚构街区。420 米、1.8 米干通道目标和六周均为试点提案假设，不构成当地法规或真实测量。技术背景：U.S. EPA, Green Streets Handbook (2021), https://www.epa.gov/nps/green-streets-handbook 。原生地图、线、图表与文字由 generate.ps1 生成，PNG 用 Windows PowerPoint 导出。
