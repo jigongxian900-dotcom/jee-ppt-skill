@@ -1,41 +1,37 @@
-# 开炉 PPT / Slide Master
+# Jee PPT · Jee吉吉
 
-**参考图可以贴进 PowerPoint，也可以拆成真正能改的演示稿。开炉 PPT 做后者。**
+**用 PowerPoint 原生对象做设计。版式跟着内容长，交付以后还能改。**
 
-<p align="center"><img alt="Field Notes：原始参考和 PowerPoint 可编辑实渲" src="showcase/field-notes/comparison-2up.jpg" width="100%"></p>
+![Jee PPT 精选：科研、图文专题、经营分析三套原创作品](showcase/jee-ppt/selected-works.jpg)
 
-[看第一件作品](showcase/field-notes/README.md) · [下载可编辑 PPTX](showcase/field-notes/reconstructed.pptx) · [看三联实渲](showcase/field-notes/comparison-triptych.jpg) · [第一次使用](#第一次使用) · [English](README.en.md)
+[作品集](#精选作品) · [安装与验证](INSTALL.md) · [English](README.en.md)
 
-### 两种起稿方式
+## 精选作品
 
-| 你已有的材料 | 开炉怎么做 |
-|---|---|
-| 一组内容，没有确定风格 | 先让同一页用不同的阅读顺序和视觉重点说话。选定代表页，再校准同一套的最疏页和最密页。 |
-| 已有截图、PDF 或 PPTX 作为参考 | 先确定要保留的是版式语言还是指定页。锁住主次、图片比例、字形与证据关系，再并排验原图、浏览器和 PowerPoint 实渲。 |
+### 01 纸材吸液研究 · 科研汇报
 
-### 作品 01 · FIELD NOTES
+以结构、试验、结果、复测组织四页。蓝白章节系统、试验示意和两张带工作簿的图表都在 PowerPoint 内做。示例数据为模拟。
 
-模拟湿地调查的一页。地形纹理做成独立可换的图片；左边的排印与右边的标签保留成原生文字，柱形图绑定内嵌工作簿。
+[![科研汇报四页 PowerPoint 实渲](showcase/jee-ppt/paper-lab/spread.jpg)](showcase/jee-ppt/paper-lab/paper-lab.pptx)
 
-![FIELD NOTES：PowerPoint 成品实渲](showcase/field-notes/office.png)
+### 02 雾岸试车 · 图文专题
 
-`01 原始参考 → 02 浏览器实渲 → 03 PowerPoint 实渲 → 04 修改标题并保存重开`
+用车身轮廓串起海岸、侧影、材质与应用。两张原创虚构车型图片可独立替换；标题、斜切、标注和引导线不合成进图片。
 
-- **一个方向看三次。** 三根数据条共用左基线；实测 Office 相对参考的最大中心位移为 3.5 px，最大长度差 1 px（1600 × 900）。
-- **文字不是烧在背景里。** 13 个原生文字对象、1 张可替换纹理、1 张原生图表和工作簿。标题在实际 PowerPoint 里修改、保存、关闭、重开后仍生效。
-- **数据对上。** OOXML 审计比较的 7 个缓存／工作簿值一致。图外读数是独立文字，改工作簿后须同步更新，不宣称任意读数自动联动。
+[![图文专题四页 PowerPoint 实渲](showcase/jee-ppt/coast-study/spread.jpg)](showcase/jee-ppt/coast-study/coast-study.pptx)
 
-### 第一次使用
+### 03 晚班经营复盘 · 数据故事
 
-1. [下载样本 PPTX](showcase/field-notes/reconstructed.pptx) 和 [模拟数据](showcase/field-notes/source.json)。在 PowerPoint 修改标题，保存、关闭，再打开。
-2. 改图时右击柱形图，选择“编辑数据”。另同步图右侧单独的读数，检查长短顺序和行中心。
-3. 给能读取你参考文件的 Agent：`用 slide-master 按这张参考做一页。保留两行标题、背景的明暗分区、右侧同基线条形图。用我提供的数据。先给浏览器预览，再交可编辑 PPTX，并实际核对渲染。`
-4. 想看浏览器演示，把 `showcase/field-notes/` 目录下载完整，本地打开 `index.html`，不要只下载单个 HTML 文件。
+从延迟集中在哪条线，追到哪个时段，再决定怎么调班。两张图表有工作簿，其余图形和文字也是原生对象。示例数据为模拟。
 
-### 版本与验证范围
+[![晚班经营复盘四页 PowerPoint 实渲](showcase/jee-ppt/late-shift/spread.jpg)](showcase/jee-ppt/late-shift/late-shift.pptx)
 
-本仓库中的 Skill 仍是对外的较早快照（0.34.9 + 2026-11-13）。以上 **FIELD NOTES 是单独的作品和交付方法展示**，不是将工作区新版本上传，也不是对旧快照能力的认证。[快照安装说明](INSTALL.md) · [样例证据和复现](showcase/field-notes/README.md)
+点作品图进入对应 PPTX 文件。三套均为原创练习，预览由 PowerPoint 实际导出。[构建源码与对象清单](showcase/jee-ppt/README.md)。
 
-本案例使用原创纹理和虚构数据。方法参考：[OIL README 作品先行](https://github.com/oil-oil/beautify-github-readme) · [Lieflat 成品与目录的组织](https://github.com/larashero3-dotcom/lieflat-charts) · [Ref-to-PPTX 实渲核验](https://github.com/forguse/ref-to-pptx-skill)。未复用上游素材。
+## 可编辑路线
 
-快照安装需要 Python 3.10+，依赖和可选外部服务设置请见 [INSTALL.md](INSTALL.md)。公开读取不代表已授予再许可或素材再分发权利；第三方依赖适用各自条款。
+从叙事、网格和视觉主角开始。文字、图表、数据表、形状和层叠直接用原生对象构建；摄影是可替换的独立素材。有指定参考时，对照字号、基线、裁切和叠放实渲；没有指定参考时，先用代表页校准，再扩整套。[FIELD NOTES 同页对照](showcase/field-notes/README.md)。
+
+## 安装与版本
+
+用 [INSTALL.md](INSTALL.md) 安装 jee-ppt（旧名 slide-master）。仓库 URL 和旧快照标签保留。公开版本从 0.34.9 分享快照维护，作品集为独立演示；私用最新版不随此库发布。依赖 Python 3.10+，公开读取不等于再许可。第三方依赖适用各自条款。

@@ -1,13 +1,20 @@
-# 让 Agent 安装
+# 安装 Jee PPT
+
+当前主分支 Skill 名：jee-ppt。将仓库根目录装到 Agent 支持的 Skill 目录，目录名用 jee-ppt：
+
+    git clone https://github.com/jigongxian900-dotcom/ornn-ppt.git jee-ppt
+
+旧快照仍可按下方标签安装，目录名沿用 slide-master。旧 URL 保留，已安装的本地目录不必搬动。
+
 
 把下面这段发给你的 Agent（公开仓库，无需登录 GitHub）：
 
-> 请从 https://github.com/jigongxian900-dotcom/slide-master 安装 Slide Master。先阅读 README.md 和 SKILL.md，使用仓库发布标签 `v0.34.9-snapshot.20261113`，只把这个技能装到你支持的技能目录，目录名为 `slide-master`。如果已有同名技能，先备份并告知差异，不要直接覆盖。按 requirements.txt 在隔离 Python 环境安装依赖，运行 scripts/preflight.py，再用 examples/general-transfer/input.json 构建 HTML/PPTX 验证。不要自动启用外部图片 API，不要读取或复制他人的凭据。完成后告诉我安装位置、版本、验证结果，以及是否需重启/新开会话加载技能。
+> 请从 https://github.com/jigongxian900-dotcom/ornn-ppt 安装 Slide Master。先阅读 README.md 和 SKILL.md，使用仓库发布标签 `v0.34.9-snapshot.20261113`，只把这个技能装到你支持的技能目录，目录名为 `slide-master`。如果已有同名技能，先备份并告知差异，不要直接覆盖。按 requirements.txt 在隔离 Python 环境安装依赖，运行 scripts/preflight.py，再用 examples/general-transfer/input.json 构建 HTML/PPTX 验证。不要自动启用外部图片 API，不要读取或复制他人的凭据。完成后告诉我安装位置、版本、验证结果，以及是否需重启/新开会话加载技能。
 
 ## 手动获取
 
 ```sh
-git clone --branch v0.34.9-snapshot.20261113 --depth 1 https://github.com/jigongxian900-dotcom/slide-master.git slide-master
+git clone --branch v0.34.9-snapshot.20261113 --depth 1 https://github.com/jigongxian900-dotcom/ornn-ppt.git slide-master
 ```
 
 仓库根目录即技能目录：SKILL.md、agents/、scripts/、references/、examples/ 和 assets/ 应一起保留，不只复制 SKILL.md。

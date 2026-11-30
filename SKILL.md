@@ -1,11 +1,13 @@
 ---
-name: slide-master
+name: jee-ppt
 description: "Plan, design and produce expressive presentations with a senior data analyst's chart judgment and a design director's eye. Understand the brief, organize the narrative, route a visual direction, design slides and charts, create image-led visuals or editable PPTX/HTML, validate the real output and deliver. Use for any slide, deck or presentation work, including complex data storytelling."
 metadata:
   version: "0.34.9"
 ---
 
-# slide-master
+# Jee PPT
+
+**默认原生可编辑。** 先确定叙事、整套设计语言和代表页，再用原生文字、表格、图表和形状直接构建 PPTX。摄影或插画作为独立对象。明确要求整页图片时再切图片路线。交付前实开最难页，改文字或数据后保存重开。旧名 slide-master。
 
 ## 产品定位与五项质量要求
 

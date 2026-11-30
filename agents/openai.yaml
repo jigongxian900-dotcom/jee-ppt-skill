@@ -1,4 +1,4 @@
 interface:
-  display_name: "slide master"
+  display_name: "Jee PPT"
   short_description: "按内容与受众设计多场景、多风格PPT，兼顾强图表、整页视觉与可编辑交付"
-  default_prompt: "使用 $slide-master 根据我的资料和受众规划并制作演示，自主选择叙事、风格与逐页构图，并按要求交付可编辑PPT。"
+  default_prompt: "使用 $jee-ppt 根据我的资料和受众规划并制作演示，自主选择叙事、风格与逐页构图，并按要求交付可编辑PPT。"

@@ -1,4 +1,7 @@
-# Kailu Slide Master
+# Jee PPT · Jee吉吉
+
+[Three fully editable sample decks](README.md#精选作品).
+
 
 **A visual reference, rebuilt as an editable slide.**
 
