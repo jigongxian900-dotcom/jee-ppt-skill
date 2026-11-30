@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "pptx_sha256": "d1f4a2f64f43f678300ba95146d66857fc5d316fdd8c4a103f10f1b4313d3a01",
+  "counts": {
+    "slides": 1,
+    "text_shapes": 13,
+    "tables": 0,
+    "pictures": 1,
+    "native_chart_instances": 1,
+    "classic_chart_parts": 1,
+    "extended_chart_instances": 0,
+    "embedded_workbooks": 1,
+    "reconciled_chart_parts": 1,
+    "compared_references": 3,
+    "compared_values": 7,
+    "matched_values": 7,
+    "numeric_roundoff_matches": 0,
+    "full_slide_picture_risk_slides": 0
+  }
+}

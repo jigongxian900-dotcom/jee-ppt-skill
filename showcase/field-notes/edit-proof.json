@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "test": "Change native title inside PowerPoint, save, close, reopen",
+  "was": "Let the marsh",
+  "actual": "Let the river",
+  "source_sha256": "d1f4a2f64f43f678300ba95146d66857fc5d316fdd8c4a103f10f1b4313d3a01"
+}

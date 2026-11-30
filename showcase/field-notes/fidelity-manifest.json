@@ -1,0 +1,96 @@
+{
+  "schema": "slide-master/reference-fidelity-v1",
+  "pages": [
+    {
+      "id": "field-notes",
+      "files": {
+        "source": {
+          "path": "build.py",
+          "sha256": "c88dda5cf7fbc7b51779d2ab57e0e55ee63b8dae7eeca99063641fd62b138bcb"
+        },
+        "reference": {
+          "path": "reference.png",
+          "sha256": "27c19885cf0e65d2d23e3df96f8751d8a0ff3da1f5e4ffc88faf7f5192297dee"
+        },
+        "html": {
+          "path": "html.png",
+          "sha256": "a53da05e693e6123c99c0dda97bab5b22c1271bde9baccd42cf28fb526b91e82"
+        },
+        "office": {
+          "path": "office.png",
+          "sha256": "d64aaa092f2e855f9ae48a18a9e8214fc1446f1383021fd917b0e69271a3002a"
+        },
+        "pptx": {
+          "path": "reconstructed.pptx",
+          "sha256": "d1f4a2f64f43f678300ba95146d66857fc5d316fdd8c4a103f10f1b4313d3a01"
+        }
+      },
+      "criteria": [
+        {
+          "id": "two-column-spine",
+          "region": "title and textured right panel",
+          "expect": "The two-line serif title keeps its leading and left margin; the right panel is the only textured region.",
+          "return_if": "Title reflows, crosses the panel edge, or the panel loses contrast.",
+          "html": {
+            "status": "pass",
+            "reviewer": "Kailu demo author",
+            "method": "author visual comparison; not double-blind",
+            "observation": "Author reviewed the full screenshot: both serif lines remain left-aligned, entirely left of the green terrain panel; the right column heading and values remain readable.",
+            "hashes": {
+              "html": "a53da05e693e6123c99c0dda97bab5b22c1271bde9baccd42cf28fb526b91e82",
+              "reference": "27c19885cf0e65d2d23e3df96f8751d8a0ff3da1f5e4ffc88faf7f5192297dee",
+              "source": "c88dda5cf7fbc7b51779d2ab57e0e55ee63b8dae7eeca99063641fd62b138bcb"
+            },
+            "criterion_sha256": "7e16a08bf65abeca5a55f22b24d2c8df6a9b4eb8faa56c474fa560cb1cb8512b"
+          },
+          "office": {
+            "status": "pass",
+            "reviewer": "Kailu demo author",
+            "method": "author visual comparison; not double-blind",
+            "observation": "Author reviewed the full screenshot: both serif lines remain left-aligned, entirely left of the green terrain panel; the right column heading and values remain readable.",
+            "hashes": {
+              "office": "d64aaa092f2e855f9ae48a18a9e8214fc1446f1383021fd917b0e69271a3002a",
+              "html": "a53da05e693e6123c99c0dda97bab5b22c1271bde9baccd42cf28fb526b91e82",
+              "reference": "27c19885cf0e65d2d23e3df96f8751d8a0ff3da1f5e4ffc88faf7f5192297dee",
+              "source": "c88dda5cf7fbc7b51779d2ab57e0e55ee63b8dae7eeca99063641fd62b138bcb",
+              "pptx": "d1f4a2f64f43f678300ba95146d66857fc5d316fdd8c4a103f10f1b4313d3a01"
+            },
+            "criterion_sha256": "7e16a08bf65abeca5a55f22b24d2c8df6a9b4eb8faa56c474fa560cb1cb8512b"
+          }
+        },
+        {
+          "id": "chart-geometry",
+          "region": "right panel data bars",
+          "expect": "All 3 bars preserve order, a common baseline and visual rows; compare first pixel, center, and length.",
+          "return_if": "Order changes; chart alignment misses tolerance; any bar no longer reflects its workbook value.",
+          "html": {
+            "status": "pass",
+            "reviewer": "Kailu demo author",
+            "method": "screen pixel measurement",
+            "observation": "Pixel comparison (left, top, right, bottom): [[1000, 296, 1233, 324], [1000, 411, 1347, 439], [1000, 526, 1431, 554]] versus authored reference [[1000, 296, 1234, 324], [1000, 411, 1348, 439], [1000, 526, 1432, 554]]",
+            "hashes": {
+              "html": "a53da05e693e6123c99c0dda97bab5b22c1271bde9baccd42cf28fb526b91e82",
+              "reference": "27c19885cf0e65d2d23e3df96f8751d8a0ff3da1f5e4ffc88faf7f5192297dee",
+              "source": "c88dda5cf7fbc7b51779d2ab57e0e55ee63b8dae7eeca99063641fd62b138bcb"
+            },
+            "criterion_sha256": "ad39bda3b2b67c23c348c8d820361d66a81595c56ed3cf5d7219cebfaa8c310f"
+          },
+          "office": {
+            "status": "pass",
+            "reviewer": "Kailu demo author",
+            "method": "screen pixel measurement",
+            "observation": "Pixel comparison (left, top, right, bottom): [[1000, 295, 1234, 324], [1000, 412, 1348, 441], [1000, 529, 1433, 558]] versus authored reference [[1000, 296, 1234, 324], [1000, 411, 1348, 439], [1000, 526, 1432, 554]]",
+            "hashes": {
+              "office": "d64aaa092f2e855f9ae48a18a9e8214fc1446f1383021fd917b0e69271a3002a",
+              "html": "a53da05e693e6123c99c0dda97bab5b22c1271bde9baccd42cf28fb526b91e82",
+              "reference": "27c19885cf0e65d2d23e3df96f8751d8a0ff3da1f5e4ffc88faf7f5192297dee",
+              "source": "c88dda5cf7fbc7b51779d2ab57e0e55ee63b8dae7eeca99063641fd62b138bcb",
+              "pptx": "d1f4a2f64f43f678300ba95146d66857fc5d316fdd8c4a103f10f1b4313d3a01"
+            },
+            "criterion_sha256": "ad39bda3b2b67c23c348c8d820361d66a81595c56ed3cf5d7219cebfaa8c310f"
+          }
+        }
+      ]
+    }
+  ]
+}
