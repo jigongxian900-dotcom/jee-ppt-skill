@@ -1,6 +1,6 @@
-# Slide Master 内部生产引擎与实现工具
+# Jee PPT 内部生产引擎与实现工具
 
-本技能独立负责所有制作决策和交付。此文件只登记 **slide-master 自身**的实现模块及其边界。其他 PPT Skills 不属于运行时适配器，不得被选为生产后端；它们的阅读与方法提炼只记在 `source-register.md`。
+Jee PPT 负责构思、事实核对和交付。常规 HTML 与 PPTX 独立构建。选定整页图片同时含复杂底纹和密表时，可以用已安装的 SlideMuse 恢复原生文字和表格。
 
 ## 内部路线
 
@@ -10,6 +10,7 @@
 | 图片视觉稿 | `references/visual-launch.md`、`references/style-routing.md` | 当前会话ImageGen工具，由本技能编排提示词、对象与核对 | 图片是像素对象；文字、图表数据不因此可编辑 |
 | SVG/HTML阅读稿 | `scripts/build.py`、`scripts/engine.py` | 本技能自己的SVG/HTML输出 | 基础图表支持`0`/`#,##0`、1–6位小数与`%`格式及显式主刻度；复杂Excel格式拒绝。高级图型、复杂文本排版与Office视觉不作等价保证 |
 | 原生可编辑PPTX | `scripts/build.py`、`scripts/native_pptx.py` | 本技能自己的Python scene compiler + python-pptx | 仅支持脚本明确实现的primitives、KPI、基础原生图表、表格；不支持的图型必须fail closed |
+| 图片与密表还原 | [整页还原](image-first-workflow.md#2-拆层并制作) | `scripts/rebuild_with_slidemuse.py` 调用已安装的 SlideMuse | 按准备好的单页清单还原原生文字和表格 |
 | 数据与图表校验 | `scripts/audit_pptx.py`、`scripts/verify_chart_svg.py` | 本技能自己的审计器 | 机器检查不证明来源真实、语义正确或审美合格 |
 | 浏览器/Office验证 | `scripts/verify_browser.cjs`、`scripts/verify_office.ps1`与任务专用验证脚本 | 浏览器、Microsoft Office、PowerPoint COM | 只对实际运行环境和被测对象作结论；不擅自关闭用户应用 |
 | 交付证据 | `scripts/delivery_check.py` | 本技能自己的文件哈希、回执和版本核对 | 缺失证据为not_run，旧回执不得继承到新文件 |
@@ -24,12 +25,7 @@
 
 ## 独立性规则
 
-1. 生产时只读取本技能目录的入口、规则、references、schemas、examples与scripts；业务原始资料按任务正常读取。
-2. 禁止运行时调用、import、dispatch、handoff或要求用户安装另一个PPT Skill。
-3. 禁止将其他Skill目录、命令、API、模板或代理作为本技能必经后端。
-4. 外部Skills可在研发阶段离线阅读；只吸收经许可核对且经本技能原创实现/测试的方法，不复制受限代码与资产。
-5. 某项能力暂未实现时，写清不支持/降级/待开发，不静默转给其他Skill。
-6. 每次版本验收扫描运行时文件，外部PPT Skill生产依赖命中数必须为0；来源登记中的离线研究记录不计入运行时。
+常规构建使用 `scripts/build.py`。选择 SlideMuse 单页还原时，指定其安装目录和当前页清单。缺少该后端时，用当前原生构建能力还原实际图文关系。升级时分别验证常规构建和所涉及的可选还原路径。
 
 
 

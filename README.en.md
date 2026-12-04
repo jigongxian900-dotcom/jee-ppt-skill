@@ -11,4 +11,4 @@ Field Notes is an original slide with synthetic data. Its chart has an embedded 
 
 Download the entire case directory and open `index.html` to compare the authored reference, browser rendering and PowerPoint rendering. This showcases one verified workflow, not a quality score or performance guarantee.
 
-The repository's skill snapshot (0.34.9 + 2026-11-13) is unchanged. The newer workflow is showcased separately; its local working copy is not in this release.
+Public version 0.34.10 adds [an image-first workflow](references/image-first-workflow.md). Oil Slide's design baseline guides full-slide composition, and the optional SlideMuse route rebuilds textured reference pages with editable text and tables. Signature lettering can be a separate, replaceable transparent asset.

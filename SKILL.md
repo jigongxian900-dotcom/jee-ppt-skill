@@ -2,12 +2,12 @@
 name: jee-ppt
 description: "Plan, design and produce expressive presentations with a senior data analyst's chart judgment and a design director's eye. Understand the brief, organize the narrative, route a visual direction, design slides and charts, create image-led visuals or editable PPTX/HTML, validate the real output and deliver. Use for any slide, deck or presentation work, including complex data storytelling."
 metadata:
-  version: "0.34.9"
+  version: "0.34.10"
 ---
 
 # Jee PPT
 
-**默认原生可编辑。** 先确定叙事、整套设计语言和代表页，再用原生文字、表格、图表和形状直接构建 PPTX。摄影或插画作为独立对象。明确要求整页图片时再切图片路线。交付前实开最难页，改文字或数据后保存重开。旧名 slide-master。
+**先做整页，再按需要拆层。** 新稿或整体改版按 [整页设计到可编辑交付](references/image-first-workflow.md) 确定画面。选定后建立 HTML 主稿，按需交图片或原生可编辑 PPTX。已有母版、局部修改或明确要求直接原生时，从原稿或约定路线开始。交付前实开最难页，改文字或数据后保存重开。
 
 ## 产品定位与五项质量要求
 
@@ -75,10 +75,10 @@ metadata:
 2. **检查证据**：区分事实、推论、假设、估算和未知；核对数字、口径、来源、单位、分母与时间。可复算比例/比较写入现有content_contract.claims[].analysis，图表条件写入semantic_contract；未声明不等于已验证。
 3. **形成故事线**：决定读者应该理解什么、为什么、证据是什么、要做什么；不机械压缩原文。
 4. **逐页规划**：每页一个主要任务和核心主张，记录证据、表达方式、布局、前后关系与讲稿。
-5. **选择视觉方向**：按用户既有批准和当前要求执行。新视觉按 `style-routing.md` 先制作真实代表页方向；视觉选择须遵守用户确认边界。用户明确授权代选或直接完成时照办。
+5. **选择视觉方向**：新稿或整体改版用 [整页生图流程](references/image-first-workflow.md#1-用一张最有代表性的内页定调) 做代表页。风格未定时沿 [风格路由](references/style-routing.md) 同题比较。已有方向直接继承；只要原生或当前无生图工具时，先从真实内容和素材排整页。
 6. **设计图表与素材**：视觉探索采用“具体作品 → 观察到的信息关系 → 本题适配/不适配 → 实际页面验证”，不把收录链接当已掌握方法。先确定语义、编码、轴域、比较关系、基线、标签和读数距离，再构图；图片只承担其适合的视觉角色。
 7. **选择输出路线**：整页图片视觉稿、原生可编辑 PPTX、HTML/SVG；可混合，但每个对象都声明编辑层级。
-8. **制作与重建**：使用本 Skill 自有 scripts 与通用运行库；保留同源数据、对象 ID、页面 ID 和来源。完整原生稿可用 `scripts/produce.py input.json --out output --render-office` 执行；复杂原生图缺少重建数据时按片段合同保留，不能变成截图后仍声称原生。
+8. **制作与重建**：保留同源数据、对象 ID、页面 ID 和来源。完整原生稿可用 `scripts/produce.py input.json --out output --render-office` 执行。带纹理和密表的图可走 [SlideMuse 单页还原](references/image-first-workflow.md#2-拆层并制作)。特殊艺术字在 PowerPoint 校对笔势与纹理，可保留独立透明图层。复杂原生图缺少重建数据时按片段合同保留。
 9. **实际验收**：核对源数据、PPTX 包结构、图表缓存/工作簿、真实渲染、字体、边界、对象编辑和保存重开。
 10. **独立评审与修改**：作者自检不冒充盲评；用实际整本缩略图与标题链检查叙事、连续密度和重复证据。对问题逐项修复，修改后重新渲染并更新回执；旧图反馈不能冒充当前图通过。已有稿定点修改可用 `pptx_revision.py`；结构不变与真实画面不变分开检查。长篇/多人项目使用项目治理合同，内容冻结、设计批准、页面评审和 Owner 放行分开记录。
 11. **交付与学习**：说明文件、对象可编辑层级、已通过/失败/not_run 的项目、限制与复现材料。`build.py`自动保存去正文的观察与有效经验建议；若有新方法或失效，按自进化流程追加案例与证据，达到条件后采用，否则保留候选。没有新经验时不凑规则。

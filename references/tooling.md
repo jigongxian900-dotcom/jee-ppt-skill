@@ -1,8 +1,8 @@
-# Slide Master 工具运行与内部生产链
+# Jee PPT 工具运行与内部生产链
 
 ## 独立生产原则
 
-所有生产决策和流程由 `slide-master/SKILL.md` 负责。运行时不得调用、导入或路由到其他 PPT Skill。普通运行库（Python、python-pptx、Pillow、浏览器、PowerPoint/Office）是实现工具，不是外部 Skill 后端。
+按 [Jee PPT 主流程](../SKILL.md) 选择制作路线。普通构建使用 Python、python-pptx、Pillow 和浏览器。有复杂底纹和密表的图片稿可调用 [SlideMuse 单页后端](image-first-workflow.md#2-拆层并制作)。
 
 ## 当前内部入口
 

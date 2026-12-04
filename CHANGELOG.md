@@ -1,5 +1,9 @@
 # slide-master changelog
 
+## 0.34.10
+
+- 公开版加入 Oil Slide 整页提示词和可选的 SlideMuse 单页还原入口。支持用同一构图校对 HTML、PowerPoint、透明艺术字和可改字活字。
+
 ## Unreleased
 
 - 恢复用户 D1–D5 信息密度与独立 L 阅读负荷，旧三档仅兼容；两题材十页组织实测，显式事实子集校验不替代视觉判断。 — 2026-11-12

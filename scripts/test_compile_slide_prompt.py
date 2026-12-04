@@ -1,0 +1,135 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+from compile_slide_prompt import OIL_DESIGN_BASELINE, compile_prompt
+
+
+class CompileSlidePromptTest(unittest.TestCase):
+    def setUp(self):
+        self.brief = {
+            "style": "竖式档案册的浅纸深墨",
+            "takeaway": "船从船闸中通过",
+            "scene": "船在两道闸门之间，标记紧贴迎水侧",
+            "reading": "从船到闸门再到水面",
+            "on_slide": ["船闸通行", "上游", "下游"],
+        }
+
+    def test_full_slide_is_requested_with_actual_copy(self):
+        prompt = compile_prompt(self.brief)
+        self.assertIn("16:9 的完整幻灯片设计稿", prompt)
+        self.assertIn("船闸通行\n上游\n下游", prompt)
+        self.assertLess(prompt.index("标记紧贴迎水侧"), prompt.index("【逐字上屏文字】"))
+
+    def test_reference_roles_follow_attachment_order(self):
+        self.brief["reference_roles"] = ["作为同套母图", "采用它的原始证据"]
+        prompt = compile_prompt(self.brief)
+        self.assertIn("图 1。作为同套母图\n图 2。采用它的原始证据", prompt)
+
+    def test_asset_request_is_missing_actual_slide_copy(self):
+        self.brief.pop("on_slide")
+        with self.assertRaises(ValueError):
+            compile_prompt(self.brief)
+
+    def test_report_keeps_visual_grouping_and_real_data_in_one_prompt(self):
+        self.brief["reading_mode"] = "report"
+        self.brief["on_slide"] += ["上游数量 10", "下游数量 7"]
+        prompt = compile_prompt(self.brief)
+        self.assertIn("同一对象的月份或类别从图延续到明细", prompt)
+        self.assertIn("上游数量 10\n下游数量 7", prompt)
+        self.assertNotIn("去掉与内容无关的占位图标、描边框", prompt)
+        with self.assertRaisesRegex(ValueError, "reading_mode"):
+            compile_prompt(dict(self.brief, reading_mode="other"))
+
+    def test_chart_details_and_original_oil_finish_are_in_the_actual_request(self):
+        chart = {
+            "question": "哪些对象发生迁移",
+            "form": "迁移矩阵",
+            "encoding": "颜色深度对应同一标尺下的门店数。配对数值依次为 [9, 2]、[1, 11]。",
+            "hierarchy": "对角线给出留档，降档用同色阶强调",
+            "labels": "保留每格原值和两期档位",
+            "check": "沿一行找到去向，原尺寸对账",
+        }
+        prompt = compile_prompt(dict(self.brief, reading_mode="report", chart=chart))
+        for detail in chart.values():
+            self.assertIn(detail, prompt)
+        self.assertLess(prompt.index("主画面与动作"), prompt.index("【主图制作要求】"))
+        self.assertLess(prompt.index("【主图制作要求】"), prompt.index("【构图与读序】"))
+        self.assertIn("原值用于定位置和比例", prompt)
+        self.assertIn("主图先占一块连续画幅", prompt)
+        self.assertIn("图点以图标的锚点读值", prompt)
+        talk_prompt = compile_prompt(dict(self.brief, chart=chart))
+        self.assertNotIn("主图先占一块连续画幅", talk_prompt)
+        self.assertNotIn("[9, 2]", prompt.split("【逐字上屏文字】")[1])
+        self.assertTrue(prompt.strip().endswith(OIL_DESIGN_BASELINE.read_text(encoding="utf-8-sig").strip()))
+        with self.assertRaisesRegex(ValueError, "encoding"):
+            compile_prompt(dict(self.brief, chart={**chart, "encoding": ""}))
+
+    def test_deck_style_stays_fixed_as_the_shot_changes(self):
+        del self.brief["style"]
+        self.brief["reference_roles"] = ["真实船闸截图"]
+        style = {
+            "style": "档案册的浅纸深墨",
+            "master_image": "master.png",
+            "background_image": "plate.png",
+        }
+        for shot in ("船闸全景", "闸门细节特写"):
+            with self.subTest(shot=shot):
+                prompt = compile_prompt(dict(self.brief, shot=shot), deck_style=style)
+                self.assertIn("【整套画风】\n档案册的浅纸深墨", prompt)
+                self.assertIn(f"本页镜头：{shot}", prompt)
+                self.assertIn("图 1。本套获选母图", prompt)
+                self.assertIn("图 2。本套无字底景", prompt)
+                self.assertIn("图 3。真实船闸截图", prompt)
+
+    def test_deck_style_needs_a_shot_and_disallows_a_page_style_override(self):
+        style = {"style": "墨色", "master_image": "master.png"}
+        with self.assertRaisesRegex(ValueError, "Keep shared style"):
+            compile_prompt(dict(self.brief, shot="船闸全景"), deck_style=style)
+        del self.brief["style"]
+        with self.assertRaisesRegex(ValueError, "shot"):
+            compile_prompt(self.brief, deck_style=style)
+
+    def test_cli_reports_files_to_attach_and_rejects_missing_references(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp).resolve()
+            brief_path = folder / "brief.json"
+            style_path = folder / "style.json"
+            output = folder / "prompt.txt"
+            del self.brief["style"]
+            brief_path.write_text(json.dumps(dict(self.brief, shot="船闸全景")), encoding="utf-8")
+            style_path.write_text(
+                json.dumps({"style": "浅纸深墨", "master_image": "m.png", "background_image": "b.png"}),
+                encoding="utf-8",
+            )
+            script = Path(__file__).with_name("compile_slide_prompt.py")
+            command = [
+                sys.executable, str(script), "--brief", str(brief_path),
+                "--deck-style", str(style_path), "--out", str(output),
+            ]
+            missing = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn("Reference image is missing", missing.stderr)
+            self.assertFalse(output.exists())
+
+            for name in ("m.png", "b.png"):
+                (folder / name).touch()
+            ok = subprocess.run(command, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(ok.stdout)["attach_first_in_order"],
+                             [str(folder / name) for name in ("m.png", "b.png")])
+            self.assertIn("船闸全景", output.read_text(encoding="utf-8"))
+
+            spec = json.loads(style_path.read_text(encoding="utf-8"))
+            spec["swatch_image"] = "swatch.png"
+            style_path.write_text(json.dumps(spec), encoding="utf-8")
+            (folder / "swatch.png").touch()
+            style_only = subprocess.run([*command, "--style-only"], capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(style_only.stdout)["attach_first_in_order"],
+                             [str(folder / "swatch.png")])
+            prompt = output.read_text(encoding="utf-8")
+            self.assertIn("图 1。本套的材质与色板采样", prompt)
+            self.assertNotIn("无字底景", prompt)
+            self.assertIn("【整套画风】\n浅纸深墨", prompt)
