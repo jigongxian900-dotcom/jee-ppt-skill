@@ -408,7 +408,60 @@ def _replace_text_preserve_style(shape,text):
             if old is not None:r._r.remove(old)
             r._r.insert(0,copy.deepcopy(rpr))
 
-def refresh_pptx(pptx, bindings=None, out=None, expected_source_sha256=None):
+def _refresh_cache_preserving_style(snapshot):
+    """Update declared cache leaves only; never regenerate chart/workbook layout.
+
+    Narrow opt-in: existing category charts, unchanged point counts and complete
+    cache declarations. Preserves non-cache XML semantics, not ZIP byte identity.
+    """
+    from pptx.oxml.xmlchemy import OxmlElement
+    chart=snapshot['shape'].chart
+    nodes=chart._chartSpace.findall('.//'+qn('c:ser'))
+    if len(nodes)!=len(snapshot['series']):
+        raise BindingReviewRequired('Preserve-style refresh requires unchanged series topology')
+
+    def cache(owner,values,numeric):
+        if owner is None:raise BindingReviewRequired('Preserve-style refresh requires an existing cache')
+        count=owner.find(qn('c:ptCount'))
+        if count is None or count.get('val')!=str(len(values)):
+            raise BindingReviewRequired('Preserve-style refresh requires unchanged point count')
+        old=owner.findall(qn('c:pt'));indices=[]
+        for point in old:
+            raw=point.get('idx','')
+            if not raw.isdigit() or int(raw)>=len(values) or point.find(qn('c:v')) is None:
+                raise BindingReviewRequired('Preserve-style refresh found an invalid cache point')
+            indices.append(int(raw))
+        if len(set(indices))!=len(indices):raise BindingReviewRequired('Duplicate chart cache index')
+        by_index=dict(zip(indices,old));new=[]
+        for index,value in enumerate(values):
+            if value is None:continue
+            if numeric:value=format(_number(value,'numeric chart cache'),'.17g')
+            else:value=str(value)
+            point=copy.deepcopy(by_index[index]) if index in by_index else OxmlElement('c:pt')
+            point.set('idx',str(index));leaf=point.find(qn('c:v'))
+            if leaf is None:leaf=OxmlElement('c:v');point.append(leaf)
+            leaf.text=value;new.append(point)
+        position=min((owner.index(p) for p in old),default=owner.index(count)+1)
+        for point in old:owner.remove(point)
+        for offset,point in enumerate(new):owner.insert(position+offset,point)
+
+    for node,series in zip(nodes,snapshot['series']):
+        cache(node.find('./'+qn('c:val')+'/'+qn('c:numRef')+'/'+qn('c:numCache')),series['values'],True)
+        cat=node.find(qn('c:cat'))
+        if cat is None:raise BindingReviewRequired('Missing category cache')
+        numeric=cat.find(qn('c:numRef')) is not None
+        cache(cat.find('./'+qn('c:numRef' if numeric else 'c:strRef')+'/'+qn('c:numCache' if numeric else 'c:strCache')),snapshot['categories'],numeric)
+        tx=node.find(qn('c:tx'))
+        if tx is not None:
+            ref=tx.find(qn('c:strRef'))
+            if ref is not None:cache(ref.find(qn('c:strCache')),[series['name']],False)
+            else:
+                value=tx.find(qn('c:v'))
+                if value is None:raise BindingReviewRequired('Unsupported series title cache')
+                value.text=series['name']
+
+
+def refresh_pptx(pptx, bindings=None, out=None, expected_source_sha256=None, preserve_chart_style=False):
     """Refresh caches and bindings from embedded workbooks, writing a new file.
 
     On missing values, absent formula caches, zero division, unsupported charts
@@ -454,9 +507,12 @@ def refresh_pptx(pptx, bindings=None, out=None, expected_source_sha256=None):
     for key,snap in charts.items():
         shape=snap['shape']
         if id(shape.chart.part) in synced:continue
-        data=CategoryChartData();data.categories=snap['categories']
-        for s in snap['series']:data.add_series(s['name'],s['values'])
-        shape.chart.replace_data(data)
+        if preserve_chart_style:
+            _refresh_cache_preserving_style(snap)
+        else:
+            data=CategoryChartData();data.categories=snap['categories']
+            for s in snap['series']:data.add_series(s['name'],s['values'])
+            shape.chart.replace_data(data)
         # replace_data refreshes chart caches. Restore the source workbook bytes
         # so formulas, formats and non-chart cells are not destroyed by regeneration.
         shape.chart.part.chart_workbook.update_from_xlsx_blob(snap['blob']);synced.add(id(shape.chart.part))
@@ -481,24 +537,44 @@ def refresh_pptx(pptx, bindings=None, out=None, expected_source_sha256=None):
         else:previous=shape.width;shape.width=v
         changes.append({'id':b.get('id'),'shape_name':shape.name,'property':b['property'],'before':previous,'after':v})
     target.parent.mkdir(parents=True,exist_ok=True)
-    fd,tmp=tempfile.mkstemp(prefix='.'+target.stem+'-',suffix='.pptx',dir=target.parent);os.close(fd)
+    fd,tmp=tempfile.mkstemp(prefix='.'+target.stem+'-',suffix='.pptx',dir=target.parent);os.close(fd);warnings=[]
     try:
         prs.save(tmp)
         Presentation(tmp)  # Verify complete package is readable before committing.
         if before!=hashlib.sha256(source.read_bytes()).hexdigest():raise BindingError('Input file unexpectedly changed')
         if target.exists():raise BindingError('Output already exists; choose a new copy path')
-        os.replace(tmp,target)
+        # Same-directory hardlink publish is atomic and refuses an existing name.
+        # No copy/replace fallback: unsupported filesystems must fail safely.
+        try:os.link(tmp,target)
+        except OSError as exc:raise BindingError('Cannot publish without overwriting: '+str(exc)) from exc
     finally:
-        if os.path.exists(tmp):os.unlink(tmp)
-    return {'schema':SCHEMA,'status':'pass','source':str(source),'output':str(target),'source_sha256':before,'output_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'charts_refreshed':len(synced),'bindings_updated':len(changes),'changes':changes,'automatic_office_event':False,'requires_visual_review':True}
+        try:
+            if os.path.exists(tmp):os.unlink(tmp)
+        except OSError as exc:warnings.append({'code':'temporary_cleanup_failed','path':tmp,'message':str(exc)})
+    return {'schema':SCHEMA,'status':'pass','source':str(source),'output':str(target),'source_sha256':before,'output_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'charts_refreshed':len(synced),'bindings_updated':len(changes),'changes':changes,'automatic_office_event':False,'requires_visual_review':True,'preserve_chart_style':bool(preserve_chart_style),'warnings':warnings}
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('pptx');ap.add_argument('--bindings');ap.add_argument('--out');ap.add_argument('--report');ap.add_argument('--expected-source-sha256');a=ap.parse_args()
-    try:r=refresh_pptx(a.pptx,a.bindings,a.out,a.expected_source_sha256)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('pptx');ap.add_argument('--bindings');ap.add_argument('--out');ap.add_argument('--report');ap.add_argument('--expected-source-sha256');ap.add_argument('--preserve-chart-style',action='store_true');a=ap.parse_args()
+    # Reports are outputs too: validate before changing or creating any PPTX.
+    report=Path(a.report) if a.report else None
+    if report is not None:
+        destination=Path(a.out) if a.out else Path(a.pptx).with_name(Path(a.pptx).stem+'-refreshed.pptx')
+        try:
+            if report.exists() or report.is_symlink():
+                raise BindingError('Report already exists; choose a new report path')
+            if report.resolve()==destination.resolve():
+                raise BindingError('Report and PPTX output must have distinct paths')
+        except (BindingError,OSError) as exc:
+            print(json.dumps({'status':'fail','message':str(exc)},ensure_ascii=False));return 2
+    try:r=refresh_pptx(a.pptx,a.bindings,a.out,a.expected_source_sha256,preserve_chart_style=a.preserve_chart_style)
     except BindingReviewRequired as exc:r={'status':'review_required','message':str(exc)};code=3
     except BindingError as exc:r={'status':'fail','message':str(exc)};code=2
     else:code=0
     text=json.dumps(r,ensure_ascii=False,indent=2)
-    if a.report:Path(a.report).write_text(text,encoding='utf8')
+    if report is not None:
+        try:
+            with report.open('x',encoding='utf8') as stream:stream.write(text)
+        except OSError as exc:
+            print(json.dumps({'status':'fail','message':'Report could not be created: '+str(exc),'refresh_result':r},ensure_ascii=False));return 2
     print(text);return code
 if __name__=='__main__':raise SystemExit(main())

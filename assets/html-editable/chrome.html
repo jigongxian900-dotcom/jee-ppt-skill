@@ -1,0 +1,96 @@
+<!-- Derived from archlizheng/frontend-slides-editable, commit e5663e6a0bdc2c2a673198bab3fb61036a7f20ee. Copyright (c) 2026 LI ZHENG. MIT License; see LICENSE-source.txt. Slide-Master integration adaptations. -->
+<div class="deck-left-hover-anchor" id="deckLeftHover" data-sm-editor-chrome="" aria-label="Deck controls">
+  <div class="deck-left-row">
+    <button type="button" class="deck-btn-present" id="btnDownloadHtml" title="下载可继续编辑的HTML">下载HTML</button>
+    <button type="button" class="edit-toggle" id="editToggle" title="Edit mode (E) — hover this corner to show">编辑</button>
+    <button type="button" class="sidebar-pages-toggle" id="pagesToggle" title="Pages sidebar">页面</button>
+    <button type="button" class="deck-btn-present" id="laserToggle" title="Laser pointer">激光笔</button>
+    <button type="button" class="deck-btn-present" id="fullscreenToggle" title="Enter fullscreen">全屏</button>
+    <button type="button" class="deck-btn-save" id="btnSave" title="Save layout to browser (Ctrl+S)">保存HTML</button>
+    <button type="button" class="deck-btn-add" id="btnAddElement" title="Add text, image, or video to current slide">添加</button>
+    <button type="button" class="deck-btn-add" id="btnUnlockLayout" title="Convert this slide's editable content into movable components">解锁本页</button>
+  </div>
+  <div class="deck-edit-chrome deck-left-row deck-left-row--tools" id="deckEditChrome" data-deck-chrome-surface="" role="toolbar" aria-label="Editing">
+    <button type="button" id="btnUndo" aria-label="Undo" title="Undo (Ctrl+Z)">撤销</button>
+    <button type="button" id="btnRedo" aria-label="Redo" title="Redo (Ctrl+Y / Ctrl+Shift+Z)">重做</button>
+    <button type="button" class="deck-btn-done" id="btnDoneEdit">完成</button>
+  </div>
+</div>
+
+<div class="deck-add-element-menu" id="deckAddElementMenu" data-sm-editor-chrome="" data-deck-chrome-surface="" role="menu" aria-label="Add element" hidden>
+  <button type="button" role="menuitem" data-add-kind="text">文字</button>
+  <button type="button" role="menuitem" data-add-kind="image">图片</button>
+  <button type="button" role="menuitem" data-add-kind="video">视频</button>
+  <button type="button" role="menuitem" data-add-kind="chart">图表</button>
+  <button type="button" role="menuitem" data-add-kind="rectangle">矩形</button>
+  <button type="button" role="menuitem" data-add-kind="ellipse">椭圆</button>
+</div>
+
+<div class="progress-bar" id="progressBar" data-sm-editor-chrome=""></div>
+<nav class="nav-dots" id="navDots" data-sm-editor-chrome="" aria-label="Slides"></nav>
+<div class="deck-laser-layer" id="deckLaserLayer" data-sm-editor-chrome="" aria-hidden="true">
+  <div class="laser-dot" id="laserDot"></div>
+</div>
+
+<aside class="slide-sidebar" id="slideSidebar" data-sm-editor-chrome="" aria-label="Slide pages">
+  <h3>页面</h3>
+  <div class="filmstrip-list" id="filmstripList"></div>
+  <div class="filmstrip-actions" style="margin-top:auto;">
+    <button type="button" id="btnExport">下载HTML</button>
+    <button type="button" id="btnNewPage">+新增页面</button>
+  </div>
+</aside>
+
+<div class="rte-toolbar" id="rteToolbar" data-sm-editor-chrome="" role="toolbar" aria-label="Text format" data-deck-chrome-surface="">
+  <div class="rte-toolbar-main">
+    <button type="button" data-cmd="bold"><strong>B</strong></button>
+    <button type="button" data-cmd="italic"><em>I</em></button>
+    <button type="button" class="rte-drawer-trigger" data-rte-drawer="font" aria-expanded="false" aria-controls="rteDrawerFont" title="Font family">字体</button>
+    <button type="button" class="rte-drawer-trigger" data-rte-drawer="scale" aria-expanded="false" aria-controls="rteDrawerScale" title="Viewport scale (clamp)">大小</button>
+    <button type="button" class="rte-drawer-trigger" data-rte-drawer="px" aria-expanded="false" aria-controls="rteDrawerPx" title="Fixed size in px">Px</button>
+  </div>
+    <label class="sm-color-label">字色<input type="color" id="smTextColor" value="#111111" aria-label="字色"></label>
+    <button type="button" data-cmd="justifyLeft" title="左对齐">左</button>
+    <button type="button" data-cmd="justifyCenter" title="居中对齐">中</button>
+    <button type="button" data-cmd="justifyRight" title="右对齐">右</button>
+  <div class="rte-toolbar-panels" aria-live="polite">
+    <div class="rte-drawer-card" id="rteDrawerFont" data-rte-panel="font" role="group" aria-label="Font family" hidden>
+      <div class="rte-drawer-card-inner rte-drawer-card-inner--font">
+        <span class="rte-toolbar-meta">Font</span>
+        <button type="button" data-font="var(--font-body)">Body</button>
+        <button type="button" data-font="var(--font-display)">Display</button>
+        <button type="button" data-font="Georgia, 'Times New Roman', serif">Serif</button>
+        <button type="button" data-font="system-ui, -apple-system, 'Segoe UI', sans-serif">Sans</button>
+        <button type="button" data-font="ui-monospace, 'Cascadia Code', 'Consolas', monospace">Mono</button>
+      </div>
+    </div>
+    <div class="rte-drawer-card" id="rteDrawerScale" data-rte-panel="scale" role="group" aria-label="Scale" hidden>
+      <div class="rte-drawer-card-inner rte-drawer-card-inner--scale">
+        <span class="rte-toolbar-meta">Scale (viewport-safe)</span>
+        <button type="button" data-size="0.55" title="Small">S</button>
+        <button type="button" data-size="1" title="Medium (base)">M</button>
+        <button type="button" data-size="1.9" title="Large">L</button>
+        <button type="button" data-size="2.85" title="Extra large">XL</button>
+      </div>
+    </div>
+    <div class="rte-drawer-card" id="rteDrawerPx" data-rte-panel="px" role="group" aria-label="Pixel size" hidden>
+      <div class="rte-drawer-card-inner">
+        <span class="rte-toolbar-meta">Pixel size</span>
+        <button type="button" data-size-px="24">24</button>
+        <button type="button" data-size-px="36">36</button>
+        <button type="button" data-size-px="48">48</button>
+        <button type="button" data-size-px="72">72</button>
+        <button type="button" data-size-px="96">96</button>
+        <button type="button" data-size-custom title="Enter custom size in px">Custom…</button>
+        <div class="rte-px-custom" id="rtePxCustomRow" aria-hidden="true">
+          <label class="rte-toolbar-meta" for="rtePxCustomInput" style="margin:0;width:100%;">Px (8–400)</label>
+          <input type="number" id="rtePxCustomInput" min="8" max="400" step="1" inputmode="numeric" autocomplete="off" />
+          <button type="button" id="rtePxCustomApply">Apply</button>
+          <button type="button" id="rtePxCustomCancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="smEditorStatus" class="sm-editor-status" role="status" aria-live="polite" data-sm-editor-chrome="" hidden></div>
+

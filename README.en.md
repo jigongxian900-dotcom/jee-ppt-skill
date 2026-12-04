@@ -1,6 +1,6 @@
 # Jee PPT · Jee吉吉
 
-[Three fully editable sample decks](README.md#精选作品).
+[Four sample decks and editable PowerPoint files](README.md#作品集).
 
 
 **A visual reference, rebuilt as an editable slide.**
@@ -11,4 +11,4 @@ Field Notes is an original slide with synthetic data. Its chart has an embedded 
 
 Download the entire case directory and open `index.html` to compare the authored reference, browser rendering and PowerPoint rendering. This showcases one verified workflow, not a quality score or performance guarantee.
 
-Public version 0.34.10 adds [an image-first workflow](references/image-first-workflow.md). Oil Slide's design baseline guides full-slide composition, and the optional SlideMuse route rebuilds textured reference pages with editable text and tables. Signature lettering can be a separate, replaceable transparent asset.
+The main branch contains Jee PPT v0.100.4. Oil Slide's full-slide prompts guide composition before reconstruction. The optional SlideMuse route rebuilds dense tables and text as native PowerPoint objects. Decorative lettering that relies on brushwork or texture can be a separate, replaceable transparent asset. Body text stays editable. See [reference reconstruction](references/visual-to-editable.md) and [installation](INSTALL.md).

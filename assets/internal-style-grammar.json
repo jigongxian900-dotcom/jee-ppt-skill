@@ -1,0 +1,311 @@
+{
+  "schema": "slide-master/internal-style-grammar-v1",
+  "updated": "2026-11-22",
+  "status": "design-routing-manifest; existing examples, not an automatic layout generator",
+  "selection": "reader task -> evidence relation -> density -> main visual -> brand -> editing; do not route by industry alone",
+  "families": [
+    {
+      "id": "evidence-editorial",
+      "name": "证据编辑",
+      "identity": "单一阅读坐标系，紧凑有秩序，主证据和解释近邻",
+      "density": [
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "roles": [
+        "trend",
+        "comparison",
+        "analysis",
+        "decision"
+      ],
+      "moves": [
+        "shared-scale",
+        "delta-bridge",
+        "local-zoom",
+        "area-field",
+        "common-baseline-stair",
+        "brand-evidence-field"
+      ],
+      "samples": [
+        {
+          "input": "examples/evidence-led-contrast/source.json",
+          "render": "examples/evidence-led-contrast/delivery_candidate/office-1.png",
+          "verified": "office_rendered",
+          "reuse": {
+            "readme": "examples/evidence-led-contrast/README.md",
+            "page_role": "同一对象横向核对规模、供给、人均压力、结果与分时表现的高密度证据页。",
+            "material": "原创虚构六服务站周记录；sources.demo.state 的既有 verified 不代表现实业绩已核验。",
+            "authoring": "examples/evidence-led-contrast/make_source.py；当前成品入口沿用本条 input，生成器会覆盖其同目录 source.json，迁移时在项目副本中改。",
+            "capacity": "已排 6 行 × 4 个时段；规模条共同 0–1400，等候参考 20 分钟，占用率色阶 60/75/90 均为本例选择。",
+            "recompose_when": "对象/时段数、轴域、参考值或主张改变时，重排各列并重算人均值、条长、色阶与解读；生成器没有这些输入边界的自动校验，不能只改 rows。",
+            "dependencies": "无外部图片或机器特定输入路径；构建用本 Skill、python-pptx/Pillow；Office 实渲需 Windows PowerPoint。",
+            "editing": "原生文字、形状可编辑；改数须重建几何和关联文案，无 Excel 联动。既有 edit-test.json 仅覆盖代表文字/形状的保存重开。",
+            "first_trial": "用本题真实标题、最长对象名、最长解释及全部证据列试排；当前细时段标签仅适合辅助读数，投影不足时减列或拆页。"
+          }
+        },
+        {
+          "input": "examples/business-evidence/source-delivery.json",
+          "render": "examples/business-evidence/delivery_candidate/office-1.png",
+          "verified": "office_rendered",
+          "reuse": {
+            "readme": "examples/business-evidence/README.md",
+            "page_role": "四页经营证据关系：完整月/未完月对照、四区域共同读数、订货实际与目标、门店数量与营业额份额。",
+            "material": "用户本地历史 BI 截至 2026-10-26 快照；不是当前业绩。事实与来源见 examples/business-evidence/data/README.md。",
+            "authoring": "examples/business-evidence/data/facts.json → make_deck.py（显式 --facts/--out）→ render.py；当前成品入口沿用本条 input。",
+            "capacity": "固定 2026-10-26；9 个完整月、12 个月目标、4 区域、6 档。同比轴 -45..20%；订货 0..7000 万元；分层 0..650 家与 0..40%；区域金额轴按最大本期值向上取 500 的倍数。",
+            "recompose_when": "截止日、行数、档位、轴域或结论变化须重写版面与固定标注。四区要求正基数、非负增量且合计等于全国；现有检查不覆盖任意换数，分母与余期天数等固定文案仍须逐项核对。",
+            "dependencies": "随包 facts 可离线重建；复核原始 BI 需 source-register.json 中的本地文件。无图片依赖；用本 Skill/Python，Office 实渲需 Windows PowerPoint。",
+            "editing": "全为原生形状/文字，无 Excel 联动；改事实后重新生成。edit-test.json 仅覆盖一个标题与一个矩形，不代表逐对象修改测试。",
+            "first_trial": "先选本题同职责且最密的一页，保留期间、单位、分母与未完月标记；真实最长文案试排后，再决定是否迁移其它页面。"
+          }
+        },
+        {
+          "input": "examples/editorial-native-rhythm/input.json",
+          "render": "examples/editorial-native-rhythm/delivery_candidate/office-1.png",
+          "verified": "office_rendered",
+          "reuse": {
+            "readme": "examples/editorial-native-rhythm/README.md",
+            "page_role": "第 1 页面积构成；三类同分母互斥数据，以面积和就近读数说明组成。",
+            "material": "原创虚构工具馆演示：90/54/36 次，共 180 次；不是人数或真实经营成果。",
+            "authoring": "本条 input 的 editorial-1；没有自动换数布局器。",
+            "capacity": "恰好三类、非负、互斥、合计明确；当前两级矩形为 50%/30%/20%，不是通用矩形树图。",
+            "recompose_when": "类别或数值改变时同时重算面积、分割线、百分比和标签空间；负数、交叠或极小占比改用合适的比例带/表图。",
+            "dependencies": "无外部图片；本 Skill/Python；Office 实渲需 Windows PowerPoint。",
+            "editing": "原生文字与矩形可编辑，无数据自动联动；现有回执证明保存重开及当前文本零溢出，不保证换长文适配。",
+            "first_trial": "用本题完整类名、实际数值和必要限定试排最小面积区；不能只换标签保留旧面积。"
+          }
+        },
+        {
+          "input": "examples/editorial-native-rhythm/input.json",
+          "render": "examples/editorial-native-rhythm/delivery_candidate/office-2.png",
+          "verified": "office_rendered",
+          "reuse": {
+            "readme": "examples/editorial-native-rhythm/README.md",
+            "page_role": "第 2 页三期规模趋势；等宽阶梯从共同零线比较数量。",
+            "material": "原创虚构工具馆演示：8–10 月 120→150→180 次；两个月累计 +50%，不是同比或用户增长。",
+            "authoring": "本条 input 的 editorial-2；没有自动换数布局器。",
+            "capacity": "三个可比时间点、共同单位、非负规模量；当前三柱同底线，高度与原值成比例。",
+            "recompose_when": "时间点、单位、数值或变化主张改变时重算柱高和所有读数；小变化无法辨识时换点线/斜率等表达，不失真放大。",
+            "dependencies": "无外部图片；本 Skill/Python；Office 实渲需 Windows PowerPoint。",
+            "editing": "原生文字与矩形可编辑，无数据自动联动；既有 Office 回执仅覆盖当前样页。",
+            "first_trial": "用本题最长时期标签、实际值及变化解释试排；保留基线、共同尺度和累计/同比限定。"
+          }
+        }
+      ],
+      "avoid": "不能删期间/分母或把关系改成孤立大数"
+    },
+    {
+      "id": "object-stage",
+      "name": "主体舞台",
+      "identity": "对象占据主视觉，标题与可编辑参数沿对象组织",
+      "density": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "roles": [
+        "cover",
+        "product",
+        "mechanism",
+        "closing"
+      ],
+      "moves": [
+        "object-hero",
+        "near-object-callout",
+        "matched-view-contrast",
+        "scene-action-sequence"
+      ],
+      "samples": [
+        {
+          "input": "examples/product-stage-contrast/delivery-input.json",
+          "render": "examples/product-stage-contrast/delivery_candidate/office-1.png",
+          "verified": "office_rendered",
+          "reuse": {
+            "readme": "examples/product-stage-contrast/README.md",
+            "page_role": "单页产品识别与精确参数；主体轮廓、两步动作和底部设计参数共同组织。",
+            "material": "TURN/25 为原创虚构计时器；25 分钟、直径 88 mm、高度 32 mm 都是设计设定。",
+            "authoring": "当前成品入口沿用本条 input；make_source.py 生成首稿 input.json，refine_source.py 形成 delivery-input.json，迁移时在项目副本中改。",
+            "capacity": "当前 1 个圆形主体、两行主标题、2 步动作、3 项参数；非通用产品母版或工程模型。",
+            "recompose_when": "产品轮廓、动作或参数改变时重画相应主体/弧/引线并更新关联文字；不把圆盘和橙蓝配色直接移给另一产品。",
+            "dependencies": "无外部图片；全部自绘原生对象。构建用本 Skill、python-pptx/Pillow；Office 实渲需 Windows PowerPoint。",
+            "editing": "文字、机身、刻度、弧和引线均为原生对象；已保存重开，但未逐对象做修改保存测试，无参数自动联动。",
+            "first_trial": "只复用主体与参数的关系，用本题最长标题和参数试排。用户要求真实感背景或产品图时，使用已批准摄影或生成位图建立主视觉，不把此原生轮廓当成真实产品图；核对主体尺度、参数归属和概念标记。"
+          }
+        },
+        {
+          "input": "examples/aura-launch/input.json",
+          "render": null,
+          "verified": "runnable_sample_no_render_in_package"
+        }
+      ],
+      "avoid": "不能把概念图冒充实拍或套功能三卡片"
+    },
+    {
+      "id": "editorial-narrative",
+      "name": "编辑叙事",
+      "identity": "强字体、非等宽图文和场景停顿协作推进论点",
+      "density": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "roles": [
+        "cover",
+        "section",
+        "explanation",
+        "proposal",
+        "closing"
+      ],
+      "moves": [
+        "type-statement",
+        "asymmetric-story",
+        "type-sequence",
+        "scene-action-sequence"
+      ],
+      "samples": [
+        {
+          "input": "examples/night-reading-proposal/input.json",
+          "render": null,
+          "verified": "runnable_sample_no_render_in_package"
+        },
+        {
+          "input": "examples/type-led-launch/input.json",
+          "render": null,
+          "verified": "runnable_sample_no_render_in_package"
+        },
+        {
+          "input": "examples/editorial-native-rhythm/input.json",
+          "render": "examples/editorial-native-rhythm/delivery_candidate/office-3.png",
+          "verified": "office_rendered",
+          "reuse": {
+            "readme": "examples/editorial-native-rhythm/README.md",
+            "page_role": "第 3 页行动先后；两组动词与分界线承接前面的证据。",
+            "material": "原创虚构工具馆提案；维护→扩容是本例建议，仍需故障、缺件和维护时间证据。",
+            "authoring": "本条 input 的 editorial-3；没有自动长文适配。",
+            "capacity": "两步有前后依赖的行动＋一段必要限定；当前大字为“先维护／再扩容”，不是数据图。",
+            "recompose_when": "行动数、依赖关系或限定长度变化时重新断句与分配空间；不能为了保留大字删除条件。",
+            "dependencies": "无外部图片；本 Skill/Python；Office 实渲需 Windows PowerPoint。",
+            "editing": "原生文字与线条可编辑；更换长文须重排。旧例字体不覆盖本题已定字体与经营正文要求。",
+            "first_trial": "先核本题确有先后依赖，再排真实动词和完整限定，确认动作能回到前页证据。"
+          }
+        }
+      ],
+      "avoid": "不能用空白标题代替信息，长文本须重新排版"
+    },
+    {
+      "id": "research-atlas",
+      "name": "研究图谱",
+      "identity": "原始图像、对照面板或方法关系承担主角，条件就近可读",
+      "density": [
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "roles": [
+        "question",
+        "method",
+        "comparison",
+        "mechanism",
+        "conclusion"
+      ],
+      "moves": [
+        "method-panels",
+        "protocol-contrast"
+      ],
+      "samples": [
+        {
+          "input": "examples/academic-evidence/source-generated.json",
+          "render": "examples/academic-evidence/development/delivery/office-1.png",
+          "verified": "office_rendered"
+        },
+        {
+          "input": "examples/manuscript-led/README.md",
+          "render": null,
+          "verified": "method_example_not_runnable_scene"
+        }
+      ],
+      "avoid": "不能为视觉气氛删掉实验条件、来源和真实图面"
+    }
+  ],
+  "layout_moves": [
+    {
+      "id": "shared-scale",
+      "job": "比较",
+      "action": "共同轴/零线与就近解释"
+    },
+    {
+      "id": "delta-bridge",
+      "job": "贡献",
+      "action": "基数变化终值连续表达"
+    },
+    {
+      "id": "local-zoom",
+      "job": "局部放大",
+      "action": "主图保留整体尺度，局部近邻放大并注明二者的数值联系"
+    },
+    {
+      "id": "object-hero",
+      "job": "识别",
+      "action": "主体轮廓主导尺度"
+    },
+    {
+      "id": "near-object-callout",
+      "job": "机制",
+      "action": "精确参数贴向被解释对象"
+    },
+    {
+      "id": "type-statement",
+      "job": "宣言",
+      "action": "强文字与空间节拍形成主角"
+    },
+    {
+      "id": "asymmetric-story",
+      "job": "叙事",
+      "action": "非等宽图文与场景承接"
+    },
+    {
+      "id": "method-panels",
+      "job": "实验",
+      "action": "原图、条件、结论在同一阅读路径"
+    },
+    {
+      "id": "protocol-contrast",
+      "job": "验证",
+      "action": "共享实验条件并排比较"
+    },
+    {
+      "id": "area-field",
+      "job": "三类构成",
+      "action": "矩形面积与真实占比一致，标签内置，过窄区转比例带"
+    },
+    {
+      "id": "common-baseline-stair",
+      "job": "三期趋势",
+      "action": "同零线等宽阶梯，以高度编码真实规模并贴近月份"
+    },
+    {
+      "id": "type-sequence",
+      "job": "执行次序",
+      "action": "非等位大字与分界线承载先后关系，保留关键限定"
+    },
+    {
+      "id": "matched-view-contrast",
+      "job": "状态对照",
+      "action": "同机位同尺度，固定环境锚点并让状态差异占据主要画面，标签贴对应画面"
+    },
+    {
+      "id": "scene-action-sequence",
+      "job": "现场执行",
+      "action": "用连续场景和真实步骤组织读序，把文字落在光影自然形成的净区"
+    },
+    {
+      "id": "brand-evidence-field",
+      "job": "主题数据融合",
+      "action": "让题材的材质和轮廓保住视觉身份，总量、变化、构成共用主次和色彩，精确读数落在低纹理证据面"
+    }
+  ],
+  "requirement": "Inspect actual rendered examples before using; recompose for new content, do not copy historical data/brand/colors; scene and text geometry must be regenerated."
+}

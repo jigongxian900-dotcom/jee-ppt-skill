@@ -1,6 +1,7 @@
 """Isolated regression tests; --fixture-dir writes a runnable two-slide example."""
 import argparse
 import copy
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -121,6 +122,32 @@ class RevisionTests(unittest.TestCase):
         self.assertEqual(self.source.read_bytes(),source_blob)
         self.assertEqual(list(self.d.glob('tmp*.pptx')),[])
 
+    def test_picture_edit_is_bound_to_both_reviewed_assets(self):
+        replacement = (self.d/'blue.png').read_bytes()
+        original = (self.d/'red.png').read_bytes()
+        edit = json.loads(self.changes.read_text(encoding='utf8'))['operations'][1]
+        edit['path'] = str(self.d/'blue.png')
+        edit['expected_image_sha256'] = hashlib.sha256(original).hexdigest()
+        edit['replacement_sha256'] = hashlib.sha256(replacement).hexdigest()
+        changes = {'schema':SCHEMA, 'operations':[edit]}
+        for field in ('expected_image_sha256','replacement_sha256'):
+            with self.subTest(field=field):
+                wrong = copy.deepcopy(changes)
+                wrong['operations'][0][field] = '0' * 64
+                with self.assertRaisesRegex(RevisionError,field):
+                    self.run_changes(wrong)
+                self.assertFalse(self.out.exists())
+        self.run_changes(changes)
+        slides = Presentation(self.out).slides
+        photo = next(s for s in slides[0].shapes if s.name=='picture')
+        self.assertEqual(photo.image.blob,replacement)
+        edit_path = self.d/'blue.png'
+        edit_path.write_bytes(original)
+        prior = self.out.read_bytes()
+        with self.assertRaisesRegex(RevisionError,'replacement_sha256'):
+            self.run_changes(changes)
+        self.assertEqual(self.out.read_bytes(),prior)
+
     def test_cross_paragraph_and_count_rejected(self):
         prs = Presentation(self.source)
         shape = prs.slides[0].shapes[0]
@@ -179,6 +206,59 @@ class RevisionTests(unittest.TestCase):
         with self.assertRaisesRegex(RevisionError,'share chart relationship'):
             self.run_changes({'schema':SCHEMA,'operations':[change]})
         self.assertFalse(self.out.exists())
+
+    def test_template_locator_uses_presentation_order_and_preserves_same_named_sibling(self):
+        parts = self.before.copy()
+        presentation = _xml(parts['ppt/presentation.xml'])
+        order = presentation.find('p:sldIdLst', NS)
+        order.insert(0, order[-1])
+        parts['ppt/presentation.xml'] = _bytes(presentation)
+        second = _xml(parts['ppt/slides/slide2.xml'])
+        del second.find('p:cSld', NS).attrib['name']
+        identities = second.xpath('./p:cSld/p:spTree/*/*/p:cNvPr', namespaces=NS)
+        text_id = identities[0].get('id')
+        identities[1].set('name', identities[0].get('name'))
+        parts['ppt/slides/slide2.xml'] = _bytes(second)
+        with zipfile.ZipFile(self.source, 'w') as archive:
+            for name, content in parts.items():
+                archive.writestr(name, content)
+        digest = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        edit = {'op':'replace_text', 'target':{'slide_number':1,'shape_id':text_id},
+                'find':'mixed', 'replacement':'revised'}
+        instruction = {'schema':SCHEMA, 'source_sha256':digest, 'operations':[edit]}
+        self.out.write_bytes(b'prior output')
+        for fingerprint in [None, '0'*64]:
+            invalid = instruction.copy()
+            if fingerprint is None:
+                del invalid['source_sha256']
+            else:
+                invalid['source_sha256'] = fingerprint
+            with self.assertRaisesRegex(RevisionError, 'source_sha256'):
+                self.run_changes(invalid)
+            self.assertEqual(self.out.read_bytes(), b'prior output')
+        receipt = self.run_changes(instruction)
+        self.assertEqual(receipt['changed_parts'], ['ppt/slides/slide2.xml'])
+        self.assertEqual(receipt['changed_objects'][0]['shape_id'], text_id)
+        self.assertIn(identities[1].get('id'), [o['shape_id'] for o in receipt['unchanged_objects_on_target_slides']])
+        self.assertEqual(Presentation(self.out).slides[0].shapes[0].text, 'Before revised styles after')
+        self.assertEqual(hashlib.sha256(self.source.read_bytes()).hexdigest(), digest)
+
+    def test_ambiguous_numeric_id_rejected_before_writing(self):
+        parts = self.before.copy()
+        first = _xml(parts['ppt/slides/slide1.xml'])
+        identities = first.xpath('./p:cSld/p:spTree/*/*/p:cNvPr', namespaces=NS)
+        identities[1].set('id', identities[0].get('id'))
+        parts['ppt/slides/slide1.xml'] = _bytes(first)
+        with zipfile.ZipFile(self.source, 'w') as archive:
+            for name, content in parts.items():
+                archive.writestr(name, content)
+        source = self.source.read_bytes()
+        edit = {'op':'replace_text', 'target':{'slide_number':1,'shape_id':identities[0].get('id')},
+                'find':'mixed', 'replacement':'revised'}
+        with self.assertRaisesRegex(RevisionError, 'exactly once'):
+            self.run_changes({'schema':SCHEMA, 'source_sha256':hashlib.sha256(source).hexdigest(), 'operations':[edit]})
+        self.assertFalse(self.out.exists())
+        self.assertEqual(source, self.source.read_bytes())
 
     def test_hard_break_is_not_crossed(self):
         prs = Presentation(self.source)

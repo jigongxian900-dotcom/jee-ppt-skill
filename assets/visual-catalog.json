@@ -1,0 +1,13 @@
+{
+  "styles": [
+    {"id":"retail-evidence","title":"岸线鲜食","use":"经营复盘","group":"经营","desc":"沿区域缺口跟进门店和利润证据。","source":"showcase/portfolio/shoreline-ops/frame-2.jpg"},
+    {"id":"academic-blue","title":"稀疏观测","use":"论文汇报","group":"学术","desc":"同一缺失比例下比较缺失形态与重建方法。","source":"showcase/portfolio/signal-research/frame-2.jpg"},
+    {"id":"type-editorial","title":"雨停以后","use":"城市提案","group":"提案","desc":"用地图与剖面解释城市空间，按证据组织建议。","source":"showcase/portfolio/rain-street/frame-2.jpg"},
+    {"id":"object-hero","title":"折麦","use":"品牌提案","group":"产品","desc":"围绕实物的材质、断面和应用组织画面。","source":"showcase/portfolio/fold-oat/frame-2.jpg"}
+  ],
+  "motion": [
+    {"id":"reveal","title":"分步显现","desc":"标题保持可见，依次出现证据、判断和行动。"},
+    {"id":"fade","title":"轻淡切","desc":"两页主题不同，用短淡入过渡，阅读节奏连续。"},
+    {"id":"morph","title":"两态 Morph","desc":"同一原生模块顺畅移动并改变尺寸，展示前后状态。"}
+  ]
+}

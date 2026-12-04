@@ -56,7 +56,41 @@ def _relationship(parts, part, rid):
         raise RevisionError('Missing, duplicate or external relationship: '+rid)
     return rels, matches[0], _resolve(part, matches[0].get('Target'))
 
-def _shape(parts, target):
+def _slide_order(parts):
+    package_rels = _xml(parts['_rels/.rels'])
+    office_docs = [rel for rel in package_rels if rel.get('Type') == NS['r']+'/officeDocument']
+    if len(office_docs) != 1:
+        raise RevisionError('Expected one presentation in the package relationships')
+    _, _, presentation = _relationship(parts, '', office_docs[0].get('Id'))
+    slides = _xml(parts[presentation]).findall('p:sldIdLst/p:sldId', NS)
+    order = []
+    for slide in slides:
+        rid = slide.get('{'+NS['r']+'}id')
+        _, relation, part = _relationship(parts, presentation, rid)
+        if relation.get('Type') != NS['r']+'/slide' or part not in parts or part in order:
+            raise RevisionError('Invalid or repeated slide in presentation order')
+        order.append(part)
+    return order
+
+def _shape(parts, target, slide_order=None):
+    if isinstance(target, dict) and ('slide_number' in target or 'shape_id' in target):
+        if 'page_id' in target or 'shape_name' in target:
+            raise RevisionError('Use one target locator per operation')
+        number = target.get('slide_number')
+        shape_id = target.get('shape_id')
+        if slide_order is None or type(number) is not int or not 1 <= number <= len(slide_order):
+            raise RevisionError('slide_number must identify a slide in the fingerprinted presentation')
+        if type(shape_id) not in (int, str) or not re.fullmatch(r'[0-9]+', str(shape_id)):
+            raise RevisionError('shape_id must be the numeric object ID from the selected slide')
+        part = slide_order[number-1]
+        root = _xml(parts[part])
+        identities = root.xpath('./p:cSld/p:spTree//p:cNvPr[@id=$id]', namespaces=NS, id=str(shape_id))
+        if len(identities) != 1:
+            raise RevisionError('shape_id must resolve exactly once on the selected slide')
+        shape = identities[0].getparent().getparent()
+        if shape.tag not in {'{'+NS['p']+'}'+tag for tag in ('sp','pic','graphicFrame','cxnSp')}:
+            raise RevisionError('Selected object is not a supported editable shape')
+        return part, root, shape
     if not isinstance(target, dict) or not target.get('page_id') or not target.get('shape_name'):
         raise RevisionError('target requires stable page_id and shape_name')
     found = []
@@ -151,6 +185,9 @@ def _image(parts, slide, shape, operation, base_dir):
     if not path.is_absolute():
         path = base_dir/path
     blob = path.read_bytes()
+    replacement_hash = _hash(blob)
+    if 'replacement_sha256' in operation and operation['replacement_sha256'] != replacement_hash:
+        raise RevisionError('Replacement picture differs from replacement_sha256; review the current candidate')
     with Image.open(io.BytesIO(blob)) as im:
         im.verify()
         fmt = im.format
@@ -159,6 +196,11 @@ def _image(parts, slide, shape, operation, base_dir):
         raise RevisionError('Supported replacement raster formats: PNG JPEG GIF BMP TIFF')
     ext, content_type = formats[fmt]
     rels, old_rel, old_part = _relationship(parts, slide, blips[0].get('{'+NS['r']+'}embed'))
+    expected_hash = operation.get('expected_image_sha256')
+    if 'expected_image_sha256' in operation and (
+        old_part not in parts or expected_hash != _hash(parts[old_part])
+    ):
+        raise RevisionError('Existing picture differs from expected_image_sha256; inspect the current slide')
     i = 1
     while f'ppt/media/revision{i}.{ext}' in parts:
         i += 1
@@ -181,7 +223,7 @@ def _image(parts, slide, shape, operation, base_dir):
     if not defaults:
         ET.SubElement(ct, '{'+NS['ct']+'}Default', Extension=ext, ContentType=content_type)
         parts['[Content_Types].xml'] = _bytes(ct)
-    return {'previous_media':old_part, 'new_media':new_part, 'new_media_sha256':_hash(blob), 'geometry_crop_name':'preserved'}
+    return {'previous_media':old_part, 'new_media':new_part, 'new_media_sha256':replacement_hash, 'geometry_crop_name':'preserved'}
 
 def _source_cells(formula):
     if not isinstance(formula, str) or '!' not in formula:
@@ -319,6 +361,9 @@ def revise_pptx(source, changes, out):
     if not isinstance(changes, dict) or changes.get('schema') != SCHEMA or not isinstance(changes.get('operations'), list) or not changes['operations']:
         raise RevisionError('Expected schema '+SCHEMA+' and nonempty operations list')
     original_blob = source.read_bytes()
+    source_hash = _hash(original_blob)
+    if 'source_sha256' in changes and changes['source_sha256'] != source_hash:
+        raise RevisionError('Source fingerprint differs from source_sha256; inspect the current file before editing')
     with zipfile.ZipFile(io.BytesIO(original_blob)) as z:
         if len(set(z.namelist())) != len(z.namelist()):
             raise RevisionError('Duplicate ZIP entries are unsupported')
@@ -328,10 +373,18 @@ def revise_pptx(source, changes, out):
     records = []
     targets = set()
     target_objects = set()
+    slide_order = None
     for index, op in enumerate(changes['operations']):
         if not isinstance(op, dict):
             raise RevisionError('Operation must be an object')
-        slide, root, shape = _shape(parts, op.get('target'))
+        target = op.get('target')
+        if isinstance(target, dict) and ('slide_number' in target or 'shape_id' in target):
+            if 'source_sha256' not in changes:
+                raise RevisionError('slide_number and shape_id require the inspected source_sha256')
+            if slide_order is None:
+                slide_order = _slide_order(parts)
+        slide, root, shape = _shape(parts, target, slide_order)
+        identity = shape.xpath('./*/p:cNvPr', namespaces=NS)[0]
         kind = op.get('op')
         if kind == 'replace_text':
             detail = _text(shape, op)
@@ -344,11 +397,12 @@ def revise_pptx(source, changes, out):
         else:
             raise RevisionError('Unsupported operation: '+str(kind))
         targets.add(slide)
-        target_objects.add((slide, op['target']['shape_name']))
-        records.append({'operation_index':index, 'op':kind, 'target':copy.deepcopy(op['target']), 'slide_part':slide, **detail})
+        target_objects.add((slide, identity.get('id')))
+        records.append({'operation_index':index, 'op':kind, 'target':copy.deepcopy(target), 'slide_part':slide,
+                        'shape_id':identity.get('id'), 'shape_name':identity.get('name'), **detail})
     changed = sorted(n for n in parts if parts[n] != original.get(n))
     unchanged_slides = [{'part':n, 'sha256':_hash(blob), 'unchanged':parts[n] == blob} for n, blob in original.items()
-                        if re.fullmatch(r'ppt/slides/slide\d+\.xml', n) and n not in targets]
+                        if (n in (slide_order or ()) or re.fullmatch(r'ppt/slides/slide\d+\.xml', n)) and n not in targets]
     if not all(x['unchanged'] for x in unchanged_slides):
         raise RevisionError('Non-target slide XML changed')
     unchanged_objects = []
@@ -357,13 +411,13 @@ def revise_pptx(source, changes, out):
         if set(old_objects) != set(new_objects):
             raise RevisionError('Slide object inventory changed')
         for object_id, before in old_objects.items():
-            if (slide, before['shape_name']) in target_objects:
+            if (slide, object_id) in target_objects:
                 continue
             if before != new_objects[object_id]:
                 raise RevisionError('Unauthorized object changed: '+before['shape_name'])
             unchanged_objects.append({'slide_part':slide, 'shape_id':object_id, **before, 'unchanged':True})
     report = {'schema':SCHEMA, 'status':'pass', 'source':str(source.resolve()), 'output':str(out.resolve()),
-              'source_sha256':_hash(original_blob), 'changed_parts':changed, 'changed_objects':records,
+              'source_sha256':source_hash, 'changed_parts':changed, 'changed_objects':records,
               'changed_part_hashes':[{'part':n, 'before_sha256':_hash(original[n]) if n in original else None, 'after_sha256':_hash(parts[n])} for n in changed],
               'unchanged_objects_on_target_slides':unchanged_objects,
               'unchanged_slide_parts':unchanged_slides, 'unchanged_entry_count':sum(parts[n] == b for n,b in original.items()),

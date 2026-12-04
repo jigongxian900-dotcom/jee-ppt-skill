@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提案母稿</title>
+<style>
+:root{font:16px/1.55 "Microsoft YaHei",sans-serif;color:#222d26;background:#f1efe8;--green:#2d533e;--line:#d4d6ca}
+*{box-sizing:border-box}body{margin:0}header{padding:20px 4vw;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3vw,38px);letter-spacing:-.04em}h2{font-size:20px}header h1{margin-right:auto}
+button,select,textarea{font:inherit;color:inherit}button,select{padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:#fbfaf4}
+button:not(:disabled){cursor:pointer}button:hover:not(:disabled),button:focus-visible{border-color:var(--green)}button:disabled{opacity:.45}button.primary{background:var(--green);color:white}
+main{display:grid;grid-template-columns:minmax(145px,230px) minmax(0,1fr) minmax(235px,310px);gap:18px;width:min(1460px,100%);margin:0 auto;padding:20px 24px}
+nav,section,aside{background:#fbfaf5;border:1px solid var(--line);padding:14px;min-width:0}
+nav details+details{margin-top:12px}summary{cursor:pointer;font-weight:bold}nav button{display:block;width:100%;text-align:left;margin-top:6px;overflow-wrap:anywhere}nav button[aria-current=true]{border-color:var(--green);color:var(--green);font-weight:700}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px}label{display:block;font-size:14px;font-weight:bold;margin:10px 0 4px}
+textarea{border:1px solid var(--line);background:white;padding:9px;width:100%;min-height:48px;resize:vertical}textarea#body{min-height:260px}textarea#notes{min-height:145px}
+.notice,#status{color:#516255;font-size:13px;margin:6px 0;overflow-wrap:anywhere}ol{padding-left:21px}li+li{margin-top:9px}
+aside ul{list-style:none;padding:0;margin:8px 0}aside li{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
+blockquote{border-left:2px solid var(--green);padding-left:8px;margin:8px 0;color:#516255;font-size:13px;white-space:pre-wrap}aside p{white-space:pre-wrap;margin:4px 0}
+.resolved{opacity:.62}.threadbar{display:flex;gap:5px;flex-wrap:wrap}#chain[hidden],#editor[hidden],#audience[hidden],aside[hidden]{display:none}
+#audience p{white-space:pre-wrap;margin:12px 0}
+@media(max-width:900px){main{grid-template-columns:minmax(130px,190px) minmax(0,1fr)}aside{grid-column:1/-1}}
+@media(max-width:610px){main{grid-template-columns:1fr;padding:12px;gap:8px}aside{grid-column:auto}header{padding:14px}textarea#body{min-height:170px}}
+</style>
+</head>
+<body>
+<header><h1 id="name">提案母稿</h1><select id="view" aria-label="母稿视图"><option value="editor">编辑母稿</option><option value="chain">标题链</option><option value="audience">观众视图</option></select><button type="button" id="freeze" disabled>下载冻结母稿</button></header>
+<main>
+  <nav id="index" aria-label="提案目录"></nav>
+  <section>
+    <div class="bar"><h2 id="location">母稿</h2><span id="page-state" class="notice"></span></div>
+    <div id="editor">
+      <label for="title">标题</label><textarea id="title" rows="1"></textarea>
+      <label for="body">上屏内容</label><textarea id="body"></textarea>
+      <label for="notes">讲稿</label><textarea id="notes"></textarea>
+      <div class="bar"><button type="button" id="save" class="primary">保存编辑</button><button type="button" id="reload">载入磁盘版本</button></div>
+      <div class="bar"><button type="button" id="approve-page">确认本页</button><button type="button" id="approve-chapter">确认本章</button></div>
+    </div>
+    <ol id="chain" hidden></ol>
+    <div id="audience" hidden><p id="audience-copy"></p></div>
+    <output id="status" aria-live="polite"></output>
+  </section>
+  <aside id="discussion">
+    <h2>批注</h2><p class="notice">可以先在标题、上屏文字或讲稿中选中文字。</p>
+    <blockquote id="anchor" hidden></blockquote>
+    <label for="comment">写批注</label><textarea id="comment" rows="3"></textarea>
+    <div class="bar"><button type="button" id="add">新增批注</button></div>
+    <ul id="threads"></ul>
+  </aside>
+</main>
+<script>
+const token='%%TOKEN%%', fields=['title','body','notes'];
+const $=id=>document.getElementById(id);
+const labels={confirmed:'已确认',pending:'待确认',stale:'已变更 · 待确认',discussion:'有待处理批注'};
+let state, selected, anchor=null, dirty=false, busy=false;
+const tell=text=>{$('status').textContent=text};
+const pageList=()=>state.document.chapters.flatMap(chapter=>chapter.pages);
+const chapter=()=>state.document.chapters.find(ch=>ch.pages.some(page=>page.id===selected));
+const current=()=>pageList().find(page=>page.id===selected);
+const control=(text,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b};
+function pick(id){
+  if(id===selected)return;
+  if(dirty){tell('先保存当前页，或载入磁盘版本。');return;}
+  selected=id;anchor=null;$('anchor').hidden=true;paint(true);
+}
+function paint(loadFields=false){
+  if(!state)return;
+  if(!pageList().some(p=>p.id===selected))selected=pageList()[0].id;
+  $('name').textContent=state.document.title;
+  $('location').textContent=chapter().title+' / '+current().title;
+  $('page-state').textContent=labels[state.pages[selected].status];
+  $('audience-copy').textContent=current().body;
+  if(loadFields)for(const field of fields)$(field).value=current()[field];
+  $('index').replaceChildren();
+  $('chain').replaceChildren();
+  for(const ch of state.document.chapters){
+    const group=document.createElement('details');group.open=ch.id===chapter().id;
+    const summary=document.createElement('summary');summary.textContent=ch.title+' · '+labels[state.chapters[ch.id].status];group.append(summary);
+    for(const slide of ch.pages){
+      const link=control(slide.title,()=>pick(slide.id));
+      link.setAttribute('aria-current',String(slide.id===selected));group.append(link);
+      const item=document.createElement('li');item.textContent=slide.title;$('chain').append(item);
+    }
+    $('index').append(group);
+  }
+  const threads=state.document.review.threads;
+  $('threads').replaceChildren();
+  for(const thread of threads.filter(t=>t.page_id===selected)){
+    const item=document.createElement('li');
+    if(thread.resolved_at)item.className='resolved';
+    if(thread.quote){
+      const q=document.createElement('blockquote');
+      q.textContent=(thread.sha256===state.pages[selected].sha256?'':'历史版本 · ')+thread.quote;item.append(q);
+    }
+    for(const message of thread.messages){
+      const p=document.createElement('p');p.textContent=message.author+' · '+message.text;item.append(p);
+    }
+    if(!thread.resolved_at){
+      const reply=document.createElement('textarea');reply.rows=2;reply.setAttribute('aria-label','回复内容');
+      const actions=document.createElement('div');actions.className='threadbar';
+      actions.append(control('回复',()=>action('reply',thread.id,{text:reply.value})),
+                     control('标为已核对',()=>action('resolve',thread.id)));
+      item.append(reply,actions);
+    }
+    $('threads').append(item);
+  }
+  availability();
+}
+function availability(){
+  if(!state)return;
+  $('save').disabled=busy||!dirty;
+  $('add').disabled=busy||dirty;
+  $('approve-page').disabled=busy||dirty||['discussion','confirmed'].includes(state.pages[selected].status);
+  $('approve-chapter').disabled=busy||dirty||state.chapters[chapter().id].status==='confirmed'||
+      chapter().pages.some(page=>state.pages[page.id].status==='discussion');
+  $('freeze').disabled=busy||dirty||Object.values(state.chapters).some(ch=>ch.status!=='confirmed');
+}
+async function refresh(force=false){
+  if(busy)return;
+  try{
+    const result=await fetch('/state',{cache:'no-store'}),value=await result.json();
+    if(!result.ok)throw new Error(value.error);
+    if(busy)return;
+    if(!force&&state&&state.revision===value.revision)return;
+    if(!force&&dirty){tell('磁盘版本已更新。当前输入保留。');return;}
+    state=value;dirty=false;anchor=null;$('anchor').hidden=true;paint(true);
+    if(force)tell('已载入磁盘版本');
+  }catch(error){tell(error.message)}
+}
+async function action(name,id,extra={}){
+  if(busy)return;
+  busy=true;availability();
+  try{
+    const response=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json','X-Workbench-Token':token},
+       body:JSON.stringify({action:name,id,revision:state.revision,...extra})});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error);
+    state=result;dirty=false;anchor=null;$('anchor').hidden=true;paint(true);tell('已保存到母稿');
+  }catch(error){tell(error.message)}
+  finally{busy=false;availability();}
+}
+for(const field of fields){
+  const node=$(field);
+  node.addEventListener('input',()=>{dirty=true;availability()});
+  node.addEventListener('select',()=>{
+    const start=Array.from(node.value.slice(0,node.selectionStart)).length;
+    const end=Array.from(node.value.slice(0,node.selectionEnd)).length;
+    const quote=node.value.slice(node.selectionStart,node.selectionEnd);
+    anchor=quote?{field,start,end,quote}:null;
+    $('anchor').textContent=quote;$('anchor').hidden=!anchor;
+  });
+}
+$('view').onchange=()=>{
+  const view=$('view').value;
+  $('editor').hidden=view!=='editor';$('chain').hidden=view!=='chain';$('audience').hidden=view!=='audience';
+  $('discussion').hidden=view!=='editor';$('freeze').hidden=view!=='editor';$('page-state').hidden=view==='audience';
+};
+$('save').onclick=()=>action('save',selected,{fields:Object.fromEntries(fields.map(k=>[k,$(k).value]))});
+$('reload').onclick=()=>refresh(true);
+$('add').onclick=async()=>{const text=$('comment').value;if(!text.trim())return;
+  await action('note',selected,{...(anchor||{field:'body',start:0,end:0,quote:''}),text});
+  if(state.document.review.threads.some(t=>t.page_id===selected&&t.messages[0].text===text.trim()))$('comment').value='';
+};
+$('approve-page').onclick=()=>action('confirm_page',selected);
+$('approve-chapter').onclick=()=>action('confirm_chapter',chapter().id);
+$('freeze').onclick=()=>{location.href='/freeze'};
+refresh();setInterval(refresh,900);
+</script>
+</body></html>

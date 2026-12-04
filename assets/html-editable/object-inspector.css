@@ -1,0 +1,30 @@
+/* Slide-Master object property controls; no slide design defaults. */
+/* Reset only inspector descendants so author selectors such as p/label do not position UI controls. */
+#smObjectInspector :where(*),#smInspectorLauncher :where(*){all:revert}
+#smObjectInspector,#smInspectorLauncher{font:14px/1.45 system-ui,"Microsoft YaHei",sans-serif;color:#182336;box-sizing:border-box;z-index:2147482400}
+#smObjectInspector * ,#smInspectorLauncher *{box-sizing:border-box}
+#smObjectInspector[hidden],#smInspectorLauncher[hidden],#smObjectInspector [hidden]{display:none!important}
+/* The chart panel owns the lower-right action area while it is open. */
+body:has(#smChartPanel:not([hidden])) #smInspectorLauncher{display:none!important}
+#smInspectorLauncher{position:fixed;right:18px;bottom:20px;display:flex;gap:6px;flex-wrap:wrap;padding:7px;border:1px solid #c5cdd8;border-radius:10px;background:#fff;box-shadow:0 4px 20px #0002;max-width:calc(100vw - 30px)}
+#smInspectorLauncher button,#smObjectInspector button{font:inherit;color:inherit;background:#fff;border:1px solid #c5cdd8;border-radius:6px;padding:7px 10px;cursor:pointer}
+#smInspectorLauncher button:hover,#smObjectInspector button:hover{background:#eef3ff}
+#smObjectInspector{position:fixed;right:18px;top:68px;width:350px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 150px);overflow:auto;padding:14px;background:#fff;border:1px solid #b7c1ce;border-radius:12px;box-shadow:0 10px 40px #0003;text-align:left}
+#smObjectInspector header{position:sticky;top:-14px;background:#fff;padding:10px 0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#smObjectInspector header strong{font-size:17px}
+#smObjectInspector header button{font-size:20px;line-height:1;padding:4px 9px}
+#smObjectInspector fieldset{border:0;padding:8px 0 12px;margin:0;border-top:1px solid #dce2eb;display:grid;gap:8px}
+#smObjectInspector legend{font-size:13px;font-weight:700;padding:0 7px 0 0;color:#46566e}
+#smObjectInspector .sm-inspector-field{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px}
+#smObjectInspector input,#smObjectInspector select{font:inherit;color:#182336;background:#fff;border:1px solid #bac4d2;border-radius:5px;min-width:0;width:100%;height:32px;padding:4px 7px}
+#smObjectInspector input:focus,#smObjectInspector select:focus{outline:2px solid #3b6be6;outline-offset:1px}
+#smObjectInspector .sm-inspector-note{font-size:12px;line-height:1.5;color:#586a80;margin:8px 0 14px}
+#smObjectInspector footer{position:sticky;bottom:-14px;background:#fff;padding:10px 0 0;border-top:1px solid #dce2eb}
+#smObjectInspector #smInspectorMessage{font-size:12px;line-height:1.5;color:#45603d;margin:0 0 7px}
+#smObjectInspector #smInspectorMessage.is-error{color:#a32020}
+#smObjectInspector #smInspectorApply{background:#1e4fc2;color:#fff;width:100%;border-color:#1e4fc2}
+#smObjectInspector #smInspectorPart,#smObjectInspector #smInspectorChart{margin-bottom:10px;width:100%}
+body.deck-edit-mode .sm-inspector-selected{outline:2px solid #295bd6!important;outline-offset:3px}
+body.sm-inspector-picking #deck,body.sm-inspector-picking #deck *{cursor:crosshair!important}
+@media(max-width:600px){#smObjectInspector{right:8px;top:64px;width:min(350px,calc(100vw - 16px));max-height:calc(100dvh - 142px)}#smInspectorLauncher{right:8px;bottom:10px;font-size:12px}}
+@media print{#smObjectInspector,#smInspectorLauncher{display:none!important}.sm-inspector-selected{outline:none!important}}

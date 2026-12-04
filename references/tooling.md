@@ -2,7 +2,7 @@
 
 ## 独立生产原则
 
-按 [Jee PPT 主流程](../SKILL.md) 选择制作路线。普通构建使用 Python、python-pptx、Pillow 和浏览器。有复杂底纹和密表的图片稿可调用 [SlideMuse 单页后端](image-first-workflow.md#2-拆层并制作)。
+按 [Jee PPT 主流程](../SKILL.md) 选整页设计、原生构建或按图还原。常规构建使用 Python、python-pptx、Pillow 和浏览器。有复杂底纹及密表的图片稿可按 [还原说明](visual-to-editable.md#原版选图与还原) 调用 SlideMuse 单页后端。
 
 ## 当前内部入口
 
@@ -44,7 +44,7 @@
 
 - 文本对象可声明 `font`、`italic`、`bold`、`align`；PPTX和SVG/HTML渲染器均保留这些属性。
 - 原生图表可声明字体、轴/图例颜色与字号，适配浅色和深色页面；颜色对比检查不能完全模拟透明、渐变和复杂底图。
-- 六类原生风格实测证据见 [private development evidence omitted]；尚未覆盖所有摄影/生图路线与长篇整本节奏。
+- 含特殊字形和影像时，按 [图文关系校对](visual-to-editable.md#还原影响观感的图文关系) 查看当前演示的实际渲染。
 
 ## 项目治理边界
 
@@ -53,3 +53,9 @@
 ## 历史说明
 
 旧 `open-pptd-chart-pipeline`／`open-pptd` 命令、输入契约与样例只作历史研究，已按用户决定归档，绝不恢复。早期 `build.py` 曾调用旧编译器；现已改为slide-master内部编译器与原生PPTX writer。历史产物不能证明当前版本功能，所有交付须绑定本次文件哈希并重新验证。
+
+## 显式素材裁切与焦点层
+
+普通图片可选 `source_crop: [left, top, right, bottom]`，值为原图边缘裁去的比例；仅与 `fit: "stretch"` 配合，不支持 native_fragment，默认无裁切。它编译为同一 Scene crop，由 SVG/HTML 与 PPTX 使用；空区域、非有限值及 PPTX 精度下无可见区域会拒绝。裁切可能放大纹理，需要实际查看，不声称无损。
+
+需要随数据改变的重点底纹用现有原生 `primitives` 独立表达，由明确的生产数据/焦点选择重建位置与配色，不能留在图片里。此路线不是 PowerPoint 改数自动联动；本次验证限五行双期比较的第一/第五行焦点，不能据此承诺任意布局自动重排。

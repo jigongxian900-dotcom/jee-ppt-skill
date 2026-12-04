@@ -1,8 +1,14 @@
 # slide-master changelog
 
-## 0.34.10
+## 0.100.4 / 2026-12-04
 
-- 公开版加入 Oil Slide 整页提示词和可选的 SlideMuse 单页还原入口。支持用同一构图校对 HTML、PowerPoint、透明艺术字和可改字活字。
+- 用同尺寸 PowerPoint 渲染校对笔形、行距、透明边缘和层叠。艺术标题可保留为独立透明图层，也可按同一构图交付活字版。
+- 公开工作流保留 Oil Slide 整页提示词和可选的 SlideMuse 原生重建。恢复内容、图表和原生对象后，按对象核对编辑范围。
+- Windows 短暂占用验收回执时有限重试，成功后原子替换回执。
+
+## 0.100.3 / 2026-12-04
+
+- 支持从整页设计稿分层还原 HTML 和可编辑 PowerPoint。用实渲校对主物件、文字、裁切和证据；支持从原图裁出圆形或椭圆取景。
 
 ## Unreleased
 
@@ -306,7 +312,7 @@ Evidence-driven repair after rerunning previously accepted comparison pages with
 ### Validation evidence
 
 - Python syntax checks: pass.
-- Isolated upgrade worktree: 115/115 tests passed. Canonical Gongxian Workspace after promotion: 134/134 tests passed (includes additional pre-existing contract and typography tests).
+- Isolated upgrade worktree: 115/115 tests passed. Installed runtime after promotion: 134/134 tests passed (includes additional pre-existing contract and typography tests).
 - Internal build smoke: 3-slide sample produced by `scripts/build.py --pptx`; package audit passed (3 slides, 1 native table, no pictures).
 - Native chart smoke: 1-slide line-chart PPTX produced by internal writer; audit passed (1 native chart, 1 embedded workbook, 9/9 cache/workbook values matched).
 - Microsoft PowerPoint 16.0 rendered the native chart smoke to 1920×1080 PNG; Office render receipt passed. PowerPoint 16.0 edit test changed the embedded workbook cell 100→105, but after save/reopen the chart series cache remained 100; chart `data_editable` is therefore false, while source regeneration remains true.

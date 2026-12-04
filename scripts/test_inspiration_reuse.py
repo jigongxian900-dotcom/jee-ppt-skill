@@ -1,14 +1,18 @@
 import json
 import unittest
-from inspiration_search import INDEX, search, reusable
+from inspiration_search import INDEX, RESEARCH_INDEX, search, reusable, search_pages
 
 class InspirationReuseTests(unittest.TestCase):
- def test_existing_sources_preserved(self):
-  old={'slides-wiki','pptnest','gdusa-reports','iib-awards','datawrapper-dispatch','flourish-examples','pudding','siteinspire','dataviz-inspiration','from-data-to-viz','efil-brgm-case','world-bank-case'}
-  current={s['id'] for s in json.loads(INDEX.read_text(encoding='utf-8-sig'))['sources']}
-  self.assertTrue(old<=current)
+ def test_default_visual_search_stays_curated(self):
+  current={s['id'] for s in search('',None)}
+  self.assertTrue({'chuangyi-sansan-xhs','academic-identity-guides'} <= current)
+  self.assertFalse({'slides-wiki','siteinspire','pptnest','d3-examples','slidev-themes','awesome-ai-ppt-discovery','awesome-powerpoint-discovery'} & current)
+  discovery={s['id'] for s in search('',None,research=True)}
+  self.assertTrue({'slides-wiki','awesome-ai-ppt-discovery','awesome-powerpoint-discovery'} <= discovery)
+  self.assertIn('d3-examples',{s['id'] for s in search('',None,research=True)})
+  self.assertNotIn('siteinspire',{s['id'] for s in search('',None,research=True)})
  def test_public_tableau_reference_not_code(self):
-  self.assertIn('tableau-public',{s['id'] for s in search('Tableau',None,reuse='reference')})
+  self.assertIn('tableau-public',{s['id'] for s in search('Tableau',None,reuse='reference',research=True)})
   self.assertNotIn('tableau-public',{s['id'] for s in search('',None,reuse='code')})
  def test_restricted_skill_not_code(self):
   self.assertFalse(search('QIFEI',None,reuse='code'))
@@ -28,7 +32,7 @@ class InspirationReuseTests(unittest.TestCase):
   for q in ['偏差','distribution','correlation']:
    with self.subTest(q=q):self.assertTrue(search(q,'chart',5))
  def test_ids_unique_and_sources_well_formed(self):
-  rows=json.loads(INDEX.read_text(encoding='utf-8-sig'))['sources']
+  rows=json.loads(INDEX.read_text(encoding='utf-8-sig'))['sources']+json.loads(RESEARCH_INDEX.read_text(encoding='utf-8-sig'))['sources']
   self.assertEqual(len(rows),len({s['id'] for s in rows}))
   for row in rows:
    self.assertTrue(row['url'].startswith('https://'));self.assertTrue(row['examples'])
@@ -45,8 +49,33 @@ class InspirationReuseTests(unittest.TestCase):
   census=search('看板布局','report',reuse='reference',source_type='dashboard_research')
   self.assertIn('tableau-dashboard-census-2025',{row['id'] for row in census})
  def test_vizwright_code_license_does_not_clear_assets(self):
-  row=next(s for s in json.loads(INDEX.read_text(encoding='utf-8-sig'))['sources'] if s['id']=='vizwright-design-standards')
+  row=next(s for s in json.loads(RESEARCH_INDEX.read_text(encoding='utf-8-sig'))['sources'] if s['id']=='vizwright-design-standards')
   self.assertTrue(reusable(row,'code'))
   self.assertFalse(reusable(row,'assets'))
+
+ def test_page_cases_find_evidence_relationships(self):
+  cases=json.loads(INDEX.read_text(encoding='utf-8-sig'))['page_cases']
+  self.assertEqual(len(cases),len({page['id'] for page in cases}))
+  probes={
+   '固定门店日店均反转 样本覆盖':'store-pool-bridge',
+   '双十一 活动复盘 触点 截图':'wos-channel-proof',
+   '前后对照 门店改造 现场图':'wos-store-before-after',
+   '学术 蓝白 学院汇报':'xjtu-blue-white-academic',
+   '学术 红白 章节':'stanford-red-white-academic',
+  }
+  for query,want in probes.items():
+   with self.subTest(query=query):
+    match=search_pages(query,cases,1)[0]
+    self.assertEqual(match['id'],want)
+    self.assertTrue(all(match[field] for field in ('locator','focus','composition','condition','pptx','evidence')))
+  self.assertFalse(search_pages('无法配对的陌生问题',cases))
+
+ def test_retired_page_cases_are_absent_from_default_search(self):
+  catalog=json.loads(INDEX.read_text(encoding='utf-8-sig'))
+  retired=set(catalog['retired_case_ids'])
+  visible={case['id'] for case in search_pages('',catalog['page_cases'])}
+  self.assertTrue({'dense-ft-vocabulary','cn-training-budget','sale-channel'} <= retired)
+  self.assertFalse(retired & visible)
+  self.assertTrue({'wos-channel-proof','sansan-beauty-category','cn-douyin-search','store-pool-bridge'} <= visible)
 
 if __name__=='__main__':unittest.main(verbosity=2)

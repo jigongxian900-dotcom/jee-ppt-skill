@@ -19,4 +19,39 @@ class GeneralPipelineTests(unittest.TestCase):
    p=Path(td);(p/'input.json').write_text(json.dumps(d,ensure_ascii=False),encoding='utf8')
    with self.assertRaisesRegex(ValueError,'Content contract'):build(p/'input.json',p/'out',True)
    self.assertFalse((p/'out/slide-master-samples.pptx').exists())
+ def test_rebuild_legacy_primitives_and_keep_source_metadata(self):
+    deck = {
+        'schema': 'slide-master/v1',
+        'title': 'Legacy report',
+        'size': [960, 540],
+        'sources': {'locked': {'state': 'actual', 'cutoff': '2026-10-26'}},
+        'pages': [{
+            'id': 'report',
+            'title': 'Legacy report',
+            'source_ids': ['locked'],
+            'components': [{
+                'id': 'composition',
+                'type': 'primitives',
+                'ops': [
+                    {'kind': 'text', 'text': 'Legacy report', 'x': 32, 'y': 32, 'w': 240, 'h': 50, 'color': '#252525'},
+                    {'id': 'reference-bar', 'kind': 'rect', 'x': 32, 'y': 120, 'w': 240, 'h': 32, 'color': '#742035'},
+                ],
+            }],
+        }],
+    }
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        source = root / 'original.json'
+        original = json.dumps(deck).encode()
+        source.write_bytes(original)
+        output = root / 'out'
+        build(source, output, True)
+        self.assertEqual(source.read_bytes(), original)
+        manifest = json.loads((output / 'scene-v1.json').read_text(encoding='utf8'))
+        self.assertEqual(manifest['sources']['locked']['state'], 'unverified')
+        self.assertEqual(manifest['sources']['locked']['cutoff'], '2026-10-26')
+        self.assertEqual(len(manifest['pages'][0]['objects']), 2)
+        presentation = Presentation(output / 'slide-master-samples.pptx')
+        self.assertEqual([shape.name for shape in presentation.slides[0].shapes], ['0', 'reference-bar'])
+        self.assertEqual(presentation.slides[0].shapes[0].text, 'Legacy report')
 if __name__=='__main__':unittest.main()

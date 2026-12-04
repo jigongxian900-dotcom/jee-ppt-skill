@@ -1,16 +1,19 @@
+from text_runs import validated_runs
 """Native editable PPTX writer owned by Slide Master. Requires python-pptx; no Skill/backend imports."""
 from pathlib import Path
+from copy import deepcopy
 from text_baseline import is_single_line, effective_line_height
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION, XL_TICK_MARK, XL_MARKER_STYLE, XL_TICK_LABEL_POSITION
 from pptx.chart.data import CategoryChartData, XyChartData
 from pptx.oxml.ns import qn
 import io, json, math
-from engine import VECTOR_CHART_KINDS, image_op, resolve_image_paths, path_commands, point_colors, native_waterfall_data, native_waterfall_formulas
+from engine import doughnut_hole_size, image_op, resolve_image_paths, path_commands, percent_bar_rows, point_colors, native_waterfall_data, native_waterfall_formulas, scatter_domain, vector_chart_output
+from engine import category_label_interval, nested_column_gaps
 from pptx.oxml.xmlchemy import OxmlElement
 
 DPI=96
@@ -48,6 +51,8 @@ def _finish_waterfall(chart,model,spec):
     defaults=chart.plots[0]._element.find(qn('c:dLbls'))
     for i,ser in enumerate(chart.series):
         ser.format.line.fill.background()
+        if not spec.get('data_labels', True):
+            continue
         labels=OxmlElement('c:dLbls')
         if defaults is not None:
             for child in defaults:labels.append(deepcopy(child))
@@ -59,15 +64,15 @@ def _finish_waterfall(chart,model,spec):
         if following is None:labels.append(show)
         else:labels.insert(labels.index(following),show)
         if i==3 and spec.get('data_labels',True):
-            # Endpoint zero is a real total. Suppress only empty intermediate
-            # total-series positions, not a zero start or end.
+            # Endpoint zero is a real total. A page may place its own bound endpoint label.
             for index in (0,len(model['categories'])-1):
                 label=OxmlElement('c:dLbl');idx=OxmlElement('c:idx');idx.set('val',str(index));label.append(idx)
                 num=OxmlElement('c:numFmt');num.set('formatCode',fmt);num.set('sourceLinked','0');label.append(num)
                 for tag in ('txPr','dLblPos'):
                     style=defaults.find(qn('c:'+tag)) if defaults is not None else None
                     if style is not None:label.append(deepcopy(style))
-                for tag,value in [('showLegendKey','0'),('showVal','1'),('showCatName','0'),('showSerName','0'),('showPercent','0'),('showBubbleSize','0')]:
+                option = 'show_start_label' if index == 0 else 'show_end_label'
+                for tag,value in [('showLegendKey','0'),('showVal','1' if spec.get(option, True) else '0'),('showCatName','0'),('showSerName','0'),('showPercent','0'),('showBubbleSize','0')]:
                     show=OxmlElement('c:'+tag);show.set('val',value);label.append(show)
                 labels.insert(0,label)
         following=ser._element.find(qn('c:cat'));ser._element.insert(ser._element.index(following),labels)
@@ -93,13 +98,16 @@ def set_font(run,size,color,bold=False,name=FONT,italic=False):
     ea.set('typeface',name)
     run.font.size=Pt(float(size)*72/DPI);run.font.bold=bool(bold);run.font.italic=bool(italic);run.font.color.rgb=rgb(color)
 def add_text(slide,o):
+    runs=validated_runs(o)
     single=is_single_line(o)
     sh=slide.shapes.add_textbox(I(o['x']),I(o['y']),I(o['w']),I(o['h']));sh.name=o['id'];tf=sh.text_frame;tf.clear();tf.word_wrap=not single
+    if runs is not None:tf.auto_size=MSO_AUTO_SIZE.NONE
     tf.margin_left=Pt(0);tf.margin_right=Pt(0);tf.margin_top=Pt(0);tf.margin_bottom=Pt(0);tf.vertical_anchor=MSO_ANCHOR.TOP
     for j,line in enumerate(str(o.get('text','')).split('\n')):
         p=tf.paragraphs[0] if j==0 else tf.add_paragraph();p.space_before=Pt(0);p.space_after=Pt(0);p.alignment={'center':PP_ALIGN.CENTER,'right':PP_ALIGN.RIGHT}.get(o.get('align','left'),PP_ALIGN.LEFT)
         p.line_spacing=effective_line_height(o)
-        r=p.add_run();r.text=line;set_font(r,o.get('size',18),o.get('color','#292929'),o.get('bold',False),o.get('font',FONT),o.get('italic',False))
+        for spec in runs if runs is not None else [dict(text=line,color=o.get('color','#292929'),bold=o.get('bold',False),italic=o.get('italic',False))]:
+            r=p.add_run();r.text=spec['text'];set_font(r,o.get('size',18),spec['color'],spec['bold'],o.get('font',FONT),spec['italic'])
     return sh
 def clear_effects(sh):
     # Explicit empty effects override the default Office theme shadow.
@@ -178,8 +186,12 @@ def add_primitive(slide,o):
             sh.fill.solid();sh.fill.fore_color.rgb=rgb(o['fill'])
         else:
             sh.fill.background()
-        sh.line.color.rgb=rgb(o.get('color','#333333'))
-        sh.line.width=Pt(float(o.get('width',2))*72/DPI)
+        width = float(o.get('width', 2))
+        if width:
+            sh.line.color.rgb=rgb(o.get('color','#333333'))
+            sh.line.width=Pt(width*72/DPI)
+        else:
+            sh.line.fill.background()
         ln=sh._element.find(qn('p:spPr')).find(qn('a:ln'))
         for join in list(ln):
             if join.tag in (qn('a:miter'),qn('a:bevel'),qn('a:round')):ln.remove(join)
@@ -207,7 +219,7 @@ def _chart_options(spec):
         if key in spec and (not isinstance(spec[key],str) or not spec[key]):raise ValueError(f'{key} must be a non-empty string')
     positions={'above','below','best_fit','center','inside_base','inside_end','left','outside_end','right'}
     if 'data_label_position' in spec and spec['data_label_position'] not in positions:raise ValueError('Unsupported data_label_position')
-    if 'category_label_position' in spec and spec['category_label_position'] not in ('low','high','next_to_axis'):raise ValueError('Unsupported category_label_position')
+    if 'category_label_position' in spec and spec['category_label_position'] not in ('low','high','next_to_axis','none'):raise ValueError('Unsupported category_label_position')
     if 'plot_area' in spec:
         box=spec['plot_area']
         if not isinstance(box,dict) or set(box)!={'x','y','w','h'}:raise ValueError('plot_area requires x,y,w,h')
@@ -242,8 +254,25 @@ def _chart_layout_and_background(chart,spec):
             sp.append(OxmlElement('a:noFill'));line=OxmlElement('a:ln');line.append(OxmlElement('a:noFill'));sp.append(line)
 
 
+def _nest_column_plots(chart, gaps):
+    """Keep both series in the same workbook and on the same pair of axes."""
+    rear = chart.plots[0]
+    rear.gap_width = gaps[0]
+    rear.overlap = 100
+    rear_element = rear._element
+    front_element = deepcopy(rear_element)
+    rear_element.remove(rear_element.findall(qn('c:ser'))[1])
+    front_element.remove(front_element.findall(qn('c:ser'))[0])
+    front_element.find(qn('c:gapWidth')).set('val', str(int(gaps[1])))
+    rear_element.addnext(front_element)
+
+
 def add_chart(slide,comp,px,py,pw,ph):
     spec=comp['spec'];waterfall=None;original=spec
+    label_interval=category_label_interval(spec)
+    nested_gaps = nested_column_gaps(spec)
+    percent_stack='grouping' in spec
+    if percent_stack:percent_bar_rows(spec)
     if spec.get('kind')=='waterfall':
         waterfall=native_waterfall_data(spec)
         colors=spec.get('waterfall_colors',{})
@@ -256,6 +285,36 @@ def add_chart(slide,comp,px,py,pw,ph):
     data=spec.get('data',{});kind=spec.get('kind');cats=data.get('categories',data.get('periods',[]));series=data.get('series',[])
     highlights=point_colors(spec,cats,series)
     if kind=='table_chart':
+        if spec.get('presentation') == 'compact':
+            from engine import compact_table_marks, compact_table_model
+            model = compact_table_model(spec)
+            values = model['values']
+            shape = slide.shapes.add_table(len(values), len(values[0]), I(px), I(py), I(pw), I(ph))
+            shape.name = comp['id']
+            table = shape.table
+            table.first_row = False
+            table.horz_banding = False
+            for col, width in zip(table.columns, model['widths']):
+                col.width = I(width)
+            for j, row in enumerate(values):
+                table.rows[j].height = I(model['row_height'])
+                for i, value in enumerate(row):
+                    cell = table.cell(j, i)
+                    cell.text = value
+                    cell.fill.solid()
+                    cell.fill.fore_color.rgb = rgb(model['fills'][j])
+                    cell.margin_top = cell.margin_bottom = I(0)
+                    pad = model['bar_pads'][j] if i == model['signed_index'] else 0
+                    cell.margin_left = I(2)
+                    cell.margin_right = I(2+pad)
+                    cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+                    paragraph = cell.text_frame.paragraphs[0]
+                    paragraph.alignment = PP_ALIGN.RIGHT if pad else PP_ALIGN.CENTER
+                    for run in paragraph.runs:
+                        set_font(run, model['font_size'], model['colors'][j][i], j in model['bold_rows'] or i==0, model['font'])
+            for op in compact_table_marks(model,px,py,comp['id']):
+                add_primitive(slide,op)
+            return shape
         cols=data.get('columns',[]);rows=data.get('rows',[]);ncol=len(cols)+1;nrow=len(rows)+1
         if not cols:raise ValueError('table_chart requires columns')
         table=slide.shapes.add_table(nrow,ncol,I(px),I(py),I(pw),I(ph)).table
@@ -299,25 +358,42 @@ def add_chart(slide,comp,px,py,pw,ph):
     if gridlines not in ('none','subtle','major'):
         raise ValueError("gridlines must be one of: none, subtle, major")
     if kind=='scatter':
+        _, _, groups = scatter_domain(spec)
         xy=XyChartData()
-        for s in series:
-            sr=xy.add_series(s['name']);
-            for x,y in zip(s.get('x',[]),s.get('values',[])):
-                if x is not None and y is not None:sr.add_data_point(float(x),float(y))
-        chart_type=XL_CHART_TYPE.XY_SCATTER_LINES_NO_MARKERS
+        for s, pairs in zip(series, groups, strict=True):
+            sr=xy.add_series(s['name'])
+            for x,y in pairs:
+                sr.add_data_point(float(x),float(y))
+        markers_only = spec.get("scatter_mode") == "markers"
+        chart_type = XL_CHART_TYPE.XY_SCATTER if markers_only else XL_CHART_TYPE.XY_SCATTER_LINES_NO_MARKERS
         chart_shape=slide.shapes.add_chart(chart_type,I(px),I(py),I(pw),I(ph),xy);chart_shape.name=comp['id'];chart=chart_shape.chart
+        if markers_only:
+            chart.plots[0]._element.find(qn("c:scatterStyle")).set("val", "marker")
     else:
         cd=CategoryChartData();cd.categories=cats
         for s in series:cd.add_series(s.get('name','Series'),tuple(s.get('values',[])))
         chart_type={'line':XL_CHART_TYPE.LINE_MARKERS,'bar':XL_CHART_TYPE.BAR_CLUSTERED,'column':XL_CHART_TYPE.COLUMN_CLUSTERED,'pie':XL_CHART_TYPE.PIE,'doughnut':XL_CHART_TYPE.DOUGHNUT,'area':XL_CHART_TYPE.AREA}[kind]
         if waterfall is not None:chart_type=XL_CHART_TYPE.COLUMN_STACKED
+        if percent_stack:chart_type=XL_CHART_TYPE.BAR_STACKED_100
         chart_shape=slide.shapes.add_chart(chart_type,I(px),I(py),I(pw),I(ph),cd);chart_shape.name=comp['id'];chart=chart_shape.chart
     chart.has_title=bool(spec.get('title')); 
+    if 'hole_size' in spec:
+        percent = doughnut_hole_size(spec)
+        container = chart.plots[0]._element
+        hole = container.find(qn('c:holeSize'))
+        if hole is None:
+            hole = OxmlElement('c:holeSize')
+            extension = container.find(qn('c:extLst'))
+            if extension is None:
+                container.append(hole)
+            else:
+                container.insert(container.index(extension), hole)
+        hole.set('val', str(percent))
     if chart.has_title:
         chart.chart_title.text_frame.text=spec['title']
         for para in chart.chart_title.text_frame.paragraphs:
             for run in para.runs:set_font(run,spec.get('title_size',18),spec.get('title_color','#292929'),True,spec.get('font',FONT))
-    chart.has_legend=spec.get('legend',len(series)>1 or kind in ('pie','doughnut'))
+    chart.has_legend=spec.get('legend',not percent_stack and (len(series)>1 or kind in ('pie','doughnut')))
     if chart.has_legend:chart.legend.position=XL_LEGEND_POSITION.BOTTOM;chart.legend.include_in_layout=False
     if kind not in ('pie','doughnut'):
         # Editorial default: no gridlines. Only add restrained guides when the chart brief explicitly asks for them.
@@ -331,9 +407,20 @@ def add_chart(slide,comp,px,py,pw,ph):
         chart.value_axis.tick_labels.font.name=spec.get('font',FONT);chart.value_axis.tick_labels.font.size=Pt(spec.get('axis_font_size',9));chart.value_axis.tick_labels.font.color.rgb=rgb(spec.get('label_color','#444444'));chart.value_axis.tick_labels.number_format=spec.get('number_format','#,##0')
         chart.category_axis.tick_labels.font.name=spec.get('font',FONT);chart.category_axis.tick_labels.font.size=Pt(spec.get('axis_font_size',9));chart.category_axis.tick_labels.font.color.rgb=rgb(spec.get('label_color','#444444'))
         if 'category_label_position' in spec:chart.category_axis.tick_label_position=getattr(XL_TICK_LABEL_POSITION,spec['category_label_position'].upper())
-        if kind in ('bar','column'): chart.value_axis.minimum_scale=0
+        if label_interval>1:
+            skip=OxmlElement('c:tickLblSkip')
+            skip.set('val',str(label_interval))
+            chart.category_axis._element.insert_element_before(skip,'c:tickMarkSkip','c:noMultiLvlLbl','c:extLst')
+        if kind=='bar':
+            chart.value_axis.minimum_scale=min(0,min((v for s in series for v in s.get('values',[]) if v is not None),default=0))
+        elif kind=='column':
+            chart.value_axis.minimum_scale=0
         for key,attr in [('value_min','minimum_scale'),('value_max','maximum_scale'),('value_major_unit','major_unit')]:
             if key in spec:setattr(chart.value_axis,attr,spec[key])
+        if kind == "scatter":
+            for key, attr in (("x_min", "minimum_scale"), ("x_max", "maximum_scale"), ("x_major_unit", "major_unit")):
+                if key in spec:
+                    setattr(chart.category_axis, attr, spec[key])
         chart.value_axis.has_minor_gridlines=False
         chart.category_axis.has_major_gridlines=False
         chart.category_axis.has_minor_gridlines=False
@@ -342,6 +429,9 @@ def add_chart(slide,comp,px,py,pw,ph):
         chart.value_axis.minor_tick_mark=XL_TICK_MARK.NONE
         chart.category_axis.major_tick_mark=XL_TICK_MARK.NONE
         chart.category_axis.minor_tick_mark=XL_TICK_MARK.NONE
+        if 'axis_line_color' in spec:
+            for axis in (chart.value_axis, chart.category_axis):
+                axis.format.line.color.rgb = rgb(spec['axis_line_color'])
     if chart.has_legend:
         chart.legend.font.name=spec.get('font',FONT);chart.legend.font.size=Pt(spec.get('legend_font_size',8));chart.legend.font.color.rgb=rgb(spec.get('legend_color',spec.get('label_color','#444444')))
     if spec.get('data_labels',False) or selected_labels is not None:
@@ -367,7 +457,6 @@ def add_chart(slide,comp,px,py,pw,ph):
                 labels.append(label)
             # Office does not inherit showVal/formatting from plot dLbls once a
             # series dLbls exists. Copy its explicit defaults after point overrides.
-            from copy import deepcopy
             defaults=chart.plots[0]._element.find(qn('c:dLbls'))
             for child in defaults:
                 if child.tag!=qn('c:dLbl'):labels.append(deepcopy(child))
@@ -380,7 +469,10 @@ def add_chart(slide,comp,px,py,pw,ph):
         colors=spec.get('colors',['#861A32','#C8102E','#F2A9B7','#6F7075'])
         color=colors[i%len(colors)]
         if kind in ('line','scatter','area'):
-            s.format.line.color.rgb=rgb(color)
+            if kind == "scatter" and markers_only:
+                s.format.line.fill.background()
+            else:
+                s.format.line.color.rgb=rgb(color)
             if kind in ('line','scatter'):
                 if spec.get('marker_size',6)==0:s.marker.style=XL_MARKER_STYLE.NONE
                 else:
@@ -392,14 +484,25 @@ def add_chart(slide,comp,px,py,pw,ph):
             for j,category in enumerate(cats):
                 highlight=highlights.get(series[i].get('name','Series'),{}).get(str(category))
                 if highlight:
-                    s.points[j].format.fill.solid();s.points[j].format.fill.fore_color.rgb=rgb(highlight);s.points[j].format.line.fill.background()
+                    point = s.points[j]
+                    point.format.fill.solid();point.format.fill.fore_color.rgb=rgb(highlight);point.format.line.fill.background()
+                    # PowerPoint otherwise enables inversion on explicitly styled points.
+                    invert = OxmlElement('c:invertIfNegative')
+                    invert.set('val', '0')
+                    s._element.get_or_add_dPt_for_point(j).insert(1, invert)
         elif kind in ('pie','doughnut'):
             for j,point in enumerate(s.points):
                 point.format.fill.solid();point.format.fill.fore_color.rgb=rgb(colors[j%len(colors)])
     if kind in ('bar','column'):
         if 'gap_width' in spec:chart.plots[0].gap_width=spec['gap_width']
         if 'overlap' in spec:chart.plots[0].overlap=spec['overlap']
+        if percent_stack:
+            chart.plots[0].overlap=100
+            chart.category_axis.visible=False
+            chart.value_axis.visible=False
     _chart_layout_and_background(chart,spec)
+    if nested_gaps:
+        _nest_column_plots(chart, nested_gaps)
     # python-pptx's font.name sets Latin only; prevent theme CJK substitutions
     # in axes, legends and native data labels while preserving explicit runs.
     for pr in chart._chartSpace.iter(qn('a:defRPr')):
@@ -413,6 +516,9 @@ def build(deck,output):
     from design_composition import expand_design
     deck=expand_design(deck)
     prs=Presentation();w,h=deck['size'];prs.slide_width=I(w);prs.slide_height=I(h)
+    if 'office_theme' in deck:
+        from office_theme import apply_office_theme
+        apply_office_theme(prs, deck['office_theme'])
     fragment_receipts=[];fragment_styles=[];native_waterfalls=[]
     for page_index,page in enumerate(deck['pages'],1):
         sl=prs.slides.add_slide(prs.slide_layouts[6]);sl.background.fill.solid();sl.background.fill.fore_color.rgb=rgb(page.get('background','#FFFFFF'))
@@ -430,7 +536,7 @@ def build(deck,output):
                 x,y=comp.get('at',[0,0]); kind=comp.get('spec',{}).get('kind')
                 if 'native_waterfall' in comp.get('spec',{}) and type(comp['spec']['native_waterfall']) is not bool:raise ValueError('native_waterfall must be boolean')
                 if comp.get('spec',{}).get('native_waterfall') and kind!='waterfall':raise ValueError('native_waterfall requires waterfall kind')
-                if kind in VECTOR_CHART_KINDS and not (kind=='waterfall' and comp['spec'].get('native_waterfall')):
+                if vector_chart_output(comp['spec']):
                     from engine import component
                     ops,_=component(comp)
                     for op in ops:add_primitive(sl,op)
@@ -448,6 +554,12 @@ def build(deck,output):
                 else:
                     sh=sl.shapes.add_picture(comp['path'],I(im['x']),I(im['y']),I(im['w']),I(im['h']));sh.name=comp['id']
                     sh.crop_left,sh.crop_top,sh.crop_right,sh.crop_bottom=im['crop']
+                    if im['frame_shape']=='ellipse':
+                        sh._pic.spPr.prstGeom.set('prst','ellipse')
+                    border=im['frame_border']
+                    if border:
+                        sh.line.color.rgb=rgb(border['color'])
+                        sh.line.width=I(border['width'])
             else:raise ValueError('Unsupported component type: '+str(typ))
         if page.get('notes'):
             sl.notes_slide.notes_text_frame.text=str(page['notes'])

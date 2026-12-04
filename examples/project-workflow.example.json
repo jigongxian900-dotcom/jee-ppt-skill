@@ -3,13 +3,26 @@
   "project_id": "sample-project",
   "task_mode": "full_deck",
   "owner": "Owner",
+  "decisions": [
+    {
+      "id": "chart-palette",
+      "text": "目标用浅色宽柱，实际用深色窄柱，两者共用坐标轴。",
+      "source": "示例用户确认 1",
+      "status": "confirmed",
+      "stages": ["design", "build", "review"]
+    }
+  ],
   "content": {
     "freeze_id": "content-freeze-001",
     "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "approved": true,
     "approved_by": "Owner",
     "record_id": "content-approval-001",
-    "approved_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    "approved_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "presented": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locations": ["示例对话位置 · 内容 v1 · 第 1 章"]
+    }
   },
   "design": {
     "version": "design-v1",

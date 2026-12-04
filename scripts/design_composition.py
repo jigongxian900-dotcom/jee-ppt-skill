@@ -244,7 +244,7 @@ def contour(component, page, canvas):
 
 
 def expand_design(deck):
-    """Return a deep-copied ordinary deck; existing primitives are unchanged.
+    """Return a deep-copied ordinary deck with IDs for legacy primitives.
 
     The function is idempotent on already-expanded content. Receipts are data,
     not approvals, and leave typography/geometry quality to actual rendering.
@@ -280,6 +280,10 @@ def expand_design(deck):
                 raise ValueError('Duplicate component id: '+cid)
             seen.add(cid)
             typ=comp.get('type')
+            if typ=='primitives':
+                # Older inputs used the renderer's position-based default.
+                for index, op in enumerate(comp.get('ops', [])):
+                    op.setdefault('id', str(index))
             if typ=='text_group':
                 ops,receipt=text_group(comp,page,page_typography,canvas)
             elif typ=='contour':

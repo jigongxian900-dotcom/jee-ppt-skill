@@ -6,6 +6,14 @@ class WorkflowGateTests(unittest.TestCase):
  def test_valid_production_gate_passes(self):self.assertEqual(validate(self.base(),'production')['status'],'pass')
  def test_missing_content_freeze_fails(self):
   p=self.base();p['content']['approved']=False;self.assertEqual(validate(p,'production')['status'],'fail')
+ def test_conversation_preview_must_match_the_frozen_content(self):
+  p=self.base()
+  p['content']['presented']={'sha256':'a'*64,'locations':['draft v1, chapter 1','draft v1, chapter 2']}
+  self.assertEqual(validate(p,'content')['status'],'pass')
+  p['content']['presented']['sha256']='b'*64
+  self.assertIn('content_presentation_stale',[x['code'] for x in validate(p,'production')['errors']])
+  p['content']['presented']['locations']=[]
+  self.assertIn('content_presentation_missing',[x['code'] for x in validate(p,'content')['errors']])
  def test_standalone_module_uses_light_calibration(self):
   p=self.base();p['task_mode']='standalone_module';p['design']['calibration']={'profile':'module','sample_count':1,'sample_types':['representative'],'approved':True,'approved_by':'Owner','record_id':'cal-1'}
   self.assertEqual(validate(p,'design')['status'],'pass')

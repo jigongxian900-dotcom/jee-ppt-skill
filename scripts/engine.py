@@ -8,6 +8,58 @@ def finite(v):
     return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
 
 
+def vector_chart_output(spec):
+    kind = spec.get("kind")
+    if kind == "line" and spec.get("presentation") in ("direct", "paired"):
+        return True
+    return kind in VECTOR_CHART_KINDS and not (kind == "waterfall" and spec.get("native_waterfall"))
+
+
+def nested_column_gaps(spec):
+    """Return per-plot gaps for a reference column behind an observed column."""
+    if 'nested_gap_width' not in spec:
+        return None
+    background = spec.get('gap_width', 70)
+    foreground = spec['nested_gap_width']
+    series = spec.get('data', {}).get('series', [])
+    if spec.get('kind') != 'column' or len(series) != 2 or 'grouping' in spec:
+        raise ValueError('Nested columns require a reference series and an observed series')
+    if any(not finite(gap) or int(gap) != gap for gap in (background, foreground)):
+        raise ValueError('Nested column gaps must be integers')
+    if not 0 <= background < foreground <= 500:
+        raise ValueError('Nested columns need a larger gap for the foreground plot')
+    bounds = spec.get('value_min', 0), spec.get('value_max', 0)
+    if not all(finite(value) for value in bounds) or bounds[0] > 0 or bounds[1] < 0:
+        raise ValueError('Nested columns require a value axis that includes zero')
+    return int(background), int(foreground)
+
+
+def scatter_domain(spec):
+    """Return a checked X domain and paired points for both preview and Office."""
+    groups = []
+    for series in spec.get("data", {}).get("series", []):
+        x_values, y_values = series.get("x", []), series.get("values", [])
+        if len(x_values) != len(y_values):
+            raise ValueError("Scatter X and Y must have the same length")
+        pairs = [(x, y) for x, y in zip(x_values, y_values) if x is not None and y is not None]
+        if not pairs or any(not finite(x) or not finite(y) for x, y in pairs):
+            raise ValueError("Scatter needs finite, paired X and Y observations")
+        groups.append(pairs)
+    if not groups:
+        raise ValueError("Scatter needs at least one series")
+    minimum = min(x for pairs in groups for x, _ in pairs)
+    maximum = max(x for pairs in groups for x, _ in pairs)
+    lo, hi = spec.get("x_min", minimum), spec.get("x_max", maximum if maximum > minimum else minimum + 1)
+    if not finite(lo) or not finite(hi) or not lo < hi or lo > minimum or hi < maximum:
+        raise ValueError("Scatter X range must contain all paired observations")
+    step = spec.get("x_major_unit")
+    if step is not None and (not finite(step) or step <= 0 or (hi-lo)/step > 100):
+        raise ValueError("Scatter x_major_unit must be positive and yield at most 101 ticks")
+    if spec.get("scatter_mode", "lines") not in ("lines", "markers"):
+        raise ValueError("scatter_mode must be lines or markers")
+    return lo, hi, groups
+
+
 def native_waterfall_data(spec):
     """Bounded, nonnegative-cumulative waterfall as native stacked columns.
 
@@ -38,6 +90,9 @@ def native_waterfall_data(spec):
         raise ValueError('native waterfall axis must start at zero and contain all cumulative values')
     decimals=spec.get('value_decimals',0)
     if type(decimals) is not int or not 0<=decimals<=6:raise ValueError('waterfall value_decimals must be 0..6')
+    for option in ('show_start_label', 'show_end_label'):
+        if type(spec.get(option, True)) is not bool:
+            raise ValueError(f'waterfall {option} must be boolean')
     unsupported=('point_colors','data_label_points','colors','data_label_number_format','line_width','marker_size','axis_min','axis_max')
     if any(k in spec for k in unsupported) or any('color' in z for z in changes):
         raise ValueError('native waterfall uses semantic waterfall_colors, not point/series overrides')
@@ -162,15 +217,26 @@ def _kpi(spec,at,palette):
 
 
 
+def doughnut_hole_size(spec):
+    percent = spec.get('hole_size', 50)
+    if 'hole_size' in spec and spec.get('kind') != 'doughnut':
+        raise ValueError('hole_size requires a doughnut chart')
+    if type(percent) is not int or not 10 <= percent <= 90:
+        raise ValueError('hole_size must be an integer from 10 through 90')
+    return percent
+
+
 def _circular_chart_preview(spec, at):
-    """Bounded circular preview: same clockwise values and 50% hole as native Office.
+    """Bounded circular preview: same clockwise values and hole as native Office.
     Labels/legends need explicit native parity; never silently draw a line chart.
     """
     data=spec.get('data',{}); series=data.get('series',[]); cats=data.get('categories',[])
-    if len(series)!=1:raise ValueError('circular preview requires exactly one series')
-    vals=series[0].get('values',[])
-    if not vals or len(vals)!=len(cats) or any(not finite(v) or v<0 for v in vals) or sum(vals)<=0:
-        raise ValueError('circular preview requires nonnegative finite values and positive total')
+    if not series or (spec['kind']=='pie' and len(series)!=1):
+        raise ValueError('pie requires one series; doughnut needs at least one ring')
+    rings=[item.get('values',[]) for item in series]
+    for vals in rings:
+        if not vals or len(vals)!=len(cats) or any(not finite(v) or v<0 for v in vals) or sum(vals)<=0:
+            raise ValueError('circular preview requires nonnegative finite values and positive total in each ring')
     if spec.get('legend',True) or spec.get('data_labels',False):
         raise ValueError('circular HTML preview currently requires legend=false and data_labels=false')
     w=spec.get('width',1600);h=spec.get('height',900)
@@ -180,7 +246,10 @@ def _circular_chart_preview(spec, at):
     cx=at[0]+w*(pa['x']+pa['w']/2);cy=at[1]+h*(pa['y']+pa['h']/2)
     radius=min(w*pa['w'],h*pa['h'])/2
     if radius<=0:raise ValueError('invalid circular chart size')
-    inner=radius*.5 if spec['kind']=='doughnut' else 0
+    hole=radius*doughnut_hole_size(spec)/100 if spec['kind']=='doughnut' else 0
+    if spec['kind']=='pie' and 'hole_size' in spec:
+        doughnut_hole_size(spec)
+    thickness=(radius-hole)/len(rings)
     colors=spec.get('colors') or ['#C8102E','#4472C4','#FFC000','#70AD47','#7030A0']
     if not isinstance(colors,list) or not colors:raise ValueError('circular colors must be a list')
     def point(r,t):return [cx+r*math.cos(t),cy+r*math.sin(t)]
@@ -191,24 +260,394 @@ def _circular_chart_preview(spec, at):
             u=point(r,a);v=point(r,b)
             result.append(['C',u[0]-k*r*math.sin(a),u[1]+k*r*math.cos(a),v[0]+k*r*math.sin(b),v[1]-k*r*math.cos(b),*v])
         return result
-    ops=[];start=-math.pi/2;total=sum(vals)
-    for i,v in enumerate(vals):
-        end=start+2*math.pi*v/total
-        if v:
-            cmds=[['M',*point(radius,start)]]+arc(radius,start,end)
-            if inner:cmds += [['L',*point(inner,end)]]+arc(inner,end,start)
-            else:cmds += [['L',cx,cy]]
-            cmds += [['Z']]
-            color=colors[i%len(colors)]
-            ops.append({'id':f'sector-{i}','kind':'path','commands':cmds,'fill':color,'color':color,'width':0})
-        start=end
+    ops=[]
+    for ring, vals in enumerate(rings):
+        inner=hole+ring*thickness
+        outer=inner+thickness
+        start=-math.pi/2
+        total=sum(vals)
+        for i,v in enumerate(vals):
+            end=start+2*math.pi*v/total
+            if v:
+                cmds=[['M',*point(outer,start)]]+arc(outer,start,end)
+                if inner:cmds += [['L',*point(inner,end)]]+arc(inner,end,start)
+                else:cmds += [['L',cx,cy]]
+                cmds += [['Z']]
+                color=colors[i%len(colors)]
+                name=f'sector-{i}' if len(rings)==1 else f'ring-{ring}-sector-{i}'
+                ops.append({'id':name,'kind':'path','commands':cmds,'fill':color,'color':color,'width':0})
+            start=end
     return ops
+
+def percent_bar_rows(spec):
+    """Validate percent-bar options and return validated rows in workbook order."""
+    if spec.get('kind')!='bar' or spec.get('grouping')!='percent_stacked':
+        raise ValueError('grouping supports only percent_stacked bar')
+    if spec.get('legend',False) or spec.get('data_labels',False):
+        raise ValueError('percent_stacked bar uses direct editable labels and no legend')
+    if any(k in spec for k in ('value_min','value_max','value_major_unit','overlap','point_colors','data_label_points')):
+        raise ValueError('percent_stacked bar uses the full 0–100% scale and fixed overlap')
+    data=spec.get('data',{})
+    categories=data.get('categories',[])
+    series=data.get('series',[])
+    if not categories or not series or any(len(s.get('values',[]))!=len(categories) for s in series):
+        raise ValueError('100% stacked bar requires categories and complete series')
+    rows=list(zip(*(s['values'] for s in series),strict=True))
+    if any(any(not finite(v) or v<0 for v in values) or sum(values)<=0 for values in rows):
+        raise ValueError('100% stacked rows require nonnegative data and a positive total')
+    return rows
+
+
+def _percent_bar_preview(spec, at):
+    """Read each native 100% stacked row on a shared 0–100% scale."""
+    rows=percent_bar_rows(spec)
+    colors=spec.get('colors',['#861A32','#C8102E','#F2A9B7','#6F7075'])
+    width,height=spec['width'],spec['height']
+    plot=spec.get('plot_area',{'x':0,'y':0,'w':1,'h':1})
+    x,y=at[0]+width*plot['x'],at[1]+height*plot['y']
+    plot_width=width*plot['w']
+    slot=height*plot['h']/len(rows)
+    bar_height=slot/(1+spec.get('gap_width',150)/100)
+    ops=[]
+    for index,values in enumerate(rows):
+        left=x
+        row_y=y+slot*(len(rows)-index-.5)-bar_height/2
+        total=sum(values)
+        for j,value in enumerate(values):
+            segment=plot_width*value/total
+            if value:
+                ops.append(dict(id=f'bar-{index}-{j}',kind='rect',x=left,y=row_y,
+                                w=segment,h=bar_height,color=colors[j%len(colors)]))
+            left+=segment
+    return ops
+
+
+def compact_table_model(spec):
+    """Resolve a dashboard grid once for the native table and its page preview."""
+    data = spec.get('data', {})
+    cols, rows = data.get('columns', []), data.get('rows', [])
+    width, height = spec['width'], spec['height']
+    weights = spec.get('column_weights', [1] * (len(cols) + 1))
+    if not cols or len(weights) != len(cols) + 1 or any(
+        isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 for v in weights
+    ):
+        raise ValueError('Compact table requires one positive column weight per visible column')
+    if not all(math.isfinite(v) and v > 0 for v in (width, height)):
+        raise ValueError('Compact table requires positive width and height')
+    row_height = height / (len(rows) + 1)
+    body_size = spec.get('font_size', 17)
+    if not 8 <= body_size <= row_height * .7:
+        raise ValueError('Compact table font size exceeds the cell height')
+    widths = [width * w / sum(weights) for w in weights]
+    values = [[data.get('row_label', '')] + [c.get('label', c['id']) for c in cols]]
+    for row in rows:
+        values.append([row.get('name', '')] + [row.get('values', {}).get(c['id']) for c in cols])
+    signed_column = spec.get('signed_column')
+    column_ids = [c['id'] for c in cols]
+    if signed_column is not None and signed_column not in column_ids:
+        raise ValueError('Compact table signed_column must name a data column')
+    signed_index = column_ids.index(signed_column) + 1 if signed_column is not None else -1
+    colors = [[spec.get('text_color', '#202B32')] * len(values[0]) for _ in values]
+    if signed_index > 0:
+        for j, row in enumerate(values[1:], 1):
+            value = str(row[signed_index])
+            if value.startswith(('-', '−')):
+                colors[j][signed_index] = '#8F233D'
+            elif value.startswith('+'):
+                colors[j][signed_index] = '#35654C'
+    fills = [spec.get('header_fill', '#EFE1E4')] + [row.get('fill', '#F0DCE1' if row.get('total') else
+                                  '#FFFFFF' if i % 2 else '#F8F5F2') for i, row in enumerate(rows)]
+    microbars = spec.get('microbars', False)
+    if microbars and signed_index < 0:
+        raise ValueError('Compact table microbars need a signed_column')
+    span = min(29, widths[signed_index] * .18) if microbars else 0
+    reserve = 2 * span + 13 if microbars else 0
+    if microbars and widths[signed_index] - reserve < 3 * body_size:
+        raise ValueError('Compact table signed column needs room for both value and microbar')
+    bar_values = [None] * len(values)
+    if microbars:
+        for j, row in enumerate(values[1:], 1):
+            raw = row[signed_index]
+            if raw in (None, '', '—'):
+                continue
+            value = float(str(raw).replace('−','-').replace(',','').removesuffix('%'))
+            if not math.isfinite(value):
+                raise ValueError('Compact table microbar values must be finite')
+            bar_values[j] = value
+    scale = max((abs(v) for v in bar_values if v is not None), default=0) or 1
+    bar_pads = [0 if v is None else span+13+span*abs(min(v,0))/scale for v in bar_values]
+    return {
+        'widths': widths, 'row_height': row_height, 'font_size': body_size,
+        'values': [['—' if v is None else str(v) for v in row] for row in values],
+        'fills': fills, 'colors': colors, 'bold_rows': {0, *(i for i, row in enumerate(rows, 1) if row.get('total'))},
+        'font': spec.get('font', 'Microsoft YaHei'),
+        'signed_index': signed_index, 'bar_span': span, 'bar_pads': bar_pads,
+        'bar_values': bar_values, 'bar_scale': scale,
+        'row_markers': [None] + [row.get('marker_color') for row in rows],
+    }
+
+
+def compact_table_marks(table, x, y, prefix):
+    """Place editable graphics against the exact cell grid used for the numbers."""
+    row_h = table['row_height']
+    for j, marker in enumerate(table['row_markers']):
+        if marker:
+            yield _rect(f'{prefix}-market-{j}', x+4, y+j*row_h+row_h*.24, 5, row_h*.52, marker)
+    if not table['bar_span']:
+        return
+    span = table['bar_span']
+    axis = x + sum(table['widths'][:table['signed_index']+1]) - span - 6
+    for j, value in enumerate(table['bar_values']):
+        if value is None:
+            continue
+        mid = y + (j+.5)*row_h
+        yield _rect(f'{prefix}-zero-{j}', axis-.5, mid-6, 1, 12, '#BCB0AD')
+        if value:
+            extent = span*value/table['bar_scale']
+            color = '#A1304A' if value < 0 else '#4B8067'
+            yield _rect(f'{prefix}-bar-{j}', axis+min(0,extent), mid-3.6, abs(extent), 7.2, color)
+
+
+def category_label_interval(spec):
+    """Space the axis labels independently from the number of data points."""
+    interval = spec.get('category_label_interval', 1)
+    if type(interval) is not int or interval < 1:
+        raise ValueError('category_label_interval must be a positive integer')
+    if 'category_label_interval' in spec and spec.get('kind') not in ('bar', 'column', 'line', 'area'):
+        raise ValueError('category_label_interval requires a category axis')
+    return interval
+
+
+def _direct_line_ops(spec, at):
+    """Project the source series into the declared box and label actual marks."""
+    import re
+
+    data = spec.get("data", {})
+    periods = data.get("periods", data.get("categories", []))
+    series = data.get("series", [])
+    if not isinstance(periods, list) or len(periods) < 2 or not isinstance(series, list) or len(series) != 1:
+        raise ValueError("A direct line needs two or more ordered periods and one series")
+    period_labels = [str(period) for period in periods]
+    if any(not label.strip() for label in period_labels) or len(set(period_labels)) != len(periods):
+        raise ValueError("Direct-line period labels must be non-empty and distinct")
+    values = series[0].get("values", [])
+    if len(values) != len(periods) or any(v is not None and not finite(v) for v in values):
+        raise ValueError("A direct line needs one finite number or null for every period")
+    present = [v for v in values if v is not None]
+    if not present:
+        raise ValueError("A direct line needs an observed value")
+    lo, hi = spec.get("value_min"), spec.get("value_max")
+    if not finite(lo) or not finite(hi) or hi <= lo or not finite(hi - lo) or any(v < lo or v > hi for v in present):
+        raise ValueError("Direct-line bounds must be finite, increasing, and contain every observed value")
+
+    w, h = spec.get("width"), spec.get("height")
+    line_width = spec.get("line_width", 2.5)
+    marker = spec.get("marker_size", 10)
+    value_size = spec.get("data_label_size", 28)
+    period_size = spec.get("axis_font_size", 18)
+    if not all(finite(v) and v > 0 for v in (w, h, line_width, marker, value_size, period_size)):
+        raise ValueError("Direct-line plot and type dimensions must be positive and finite")
+    color = spec.get("line_color", "#FFFFFF")
+    label_color = spec.get("data_label_color", color)
+    period_color = spec.get("label_color", label_color)
+    halo = spec.get("halo_color")
+    palette = [color, label_color, period_color] + ([halo] if halo is not None else [])
+    if not all(isinstance(v, str) and re.fullmatch(r"#[0-9A-Fa-f]{6}", v) for v in palette):
+        raise ValueError("Direct-line colors must use #RRGGBB")
+    fmt_prefix, fmt_suffix = spec.get("value_prefix", ""), spec.get("value_suffix", "")
+    if not isinstance(fmt_prefix, str) or not isinstance(fmt_suffix, str):
+        raise ValueError("Direct-line value prefix and suffix must be text")
+    x, y = at
+    stride = w / (len(values) - 1)
+    lines, labels = [], []
+    previous = None
+    font = spec.get("font")
+    label_width = max(36, stride * 0.88)
+    for i, (period, value) in enumerate(zip(period_labels, values)):
+        if value is None:
+            previous = None
+            continue
+        px = x + stride * i
+        py = y + h * ((hi - value) / (hi - lo))
+        if previous is not None:
+            start_x, start_y = previous
+            if halo:
+                lines.append(_line(f"halo-{i}", start_x, start_y, px, py, halo, line_width + 2))
+            lines.append(_line(f"segment-{i}", start_x, start_y, px, py, color, line_width))
+        previous = (px, py)
+        text_value = str(value)
+        if isinstance(value, float) and value.is_integer():
+            text_value = str(int(value))
+        text_value = fmt_prefix + text_value + fmt_suffix
+        if halo:
+            rim = marker + 3
+            labels.append({"id": f"point-halo-{i}", "kind": "dot", "x": px-rim/2, "y": py-rim/2,
+                           "w": rim, "h": rim, "color": halo})
+        labels.append({"id": f"point-{i}", "kind": "dot", "x": px-marker/2, "y": py-marker/2,
+                       "w": marker, "h": marker, "color": color})
+        adjacent = values[max(0, i-1):i] + values[i+1:i+2]
+        nearby_peak = max([value] + [v for v in adjacent if v is not None])
+        half_text_width = min(label_width/2, max(len(text_value)*value_size, len(period)*period_size)*0.35)
+        line_rise = h * ((nearby_peak-value)/(hi-lo)) * half_text_width/stride
+        baseline = py - max(marker/2, line_rise) - 10
+        label_x = px - label_width / 2
+        labels.append(_text(f"period-{i}", period, label_x, baseline-value_size-period_size-6,
+                            label_width, period_size+4, period_size, period_color, False, "center", font))
+        labels.append(_text(f"value-{i}", text_value, label_x, baseline-value_size,
+                            label_width, value_size+4, value_size, label_color, True, "center", font))
+    return lines + labels
+
+
+def _paired_line_ops(spec, at):
+    """Draw two measured series over one date rail, with labels on the outer sides."""
+    import re
+
+    data = spec.get("data", {})
+    periods = data.get("categories", [])
+    series = data.get("series", [])
+    if not isinstance(periods, list) or len(periods) < 2 or any(not isinstance(p, str) or not p.strip() for p in periods):
+        raise ValueError("A paired line needs two or more ordered period labels")
+    if (len(set(periods)) != len(periods) or not isinstance(series, list) or len(series) != 2
+            or any(not isinstance(track, dict) for track in series)):
+        raise ValueError("A paired line needs distinct periods and two series")
+
+    lo, hi = spec.get("value_min"), spec.get("value_max")
+    if not finite(lo) or not finite(hi) or hi <= lo or not finite(hi - lo):
+        raise ValueError("A paired line needs a finite shared value domain")
+    values = [track.get("values", []) for track in series]
+    for track in values:
+        if not isinstance(track, list) or len(track) != len(periods) or all(v is None for v in track):
+            raise ValueError("Each paired line series needs observations and one entry per period")
+        if any(v is not None and (not finite(v) or not lo <= v <= hi) for v in track):
+            raise ValueError("Paired line values must fit the shared value domain")
+
+    width, height = spec.get("width"), spec.get("height")
+    marker = spec.get("marker_size", 7)
+    line_width = spec.get("line_width", 2.8)
+    data_size = spec.get("data_label_size", 18)
+    axis_size = spec.get("axis_font_size", 17)
+    if any(not finite(v) or v <= 0 for v in (width, height, marker, line_width, data_size, axis_size)):
+        raise ValueError("Paired line plot and type dimensions must be positive and finite")
+    decimals = spec.get("value_decimals", 0)
+    if type(decimals) is not int or not 0 <= decimals <= 6:
+        raise ValueError("Paired line value_decimals must be 0..6")
+    end_labels = spec.get("end_labels", False)
+    if type(end_labels) is not bool:
+        raise ValueError("Paired line end_labels must be boolean")
+    if end_labels and any(not isinstance(track.get("name"), str) or not track["name"].strip() for track in series):
+        raise ValueError("Paired line end labels need both series names")
+    colors = spec.get("colors", ["#646A73", "#781B35"])
+    axis_color = spec.get("label_color", "#555861")
+    band_color = spec.get("difference_fill")
+    if not isinstance(colors, list) or len(colors) != 2 or any(
+        not isinstance(color, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", color)
+        for color in [*colors, axis_color, *([band_color] if band_color is not None else [])]
+    ) or colors[0].upper() == colors[1].upper():
+        raise ValueError("Paired line colors must use #RRGGBB and distinguish the two series")
+    ticks = spec.get("value_ticks", [])
+    if not isinstance(ticks, list) or any(not finite(t) or not lo <= t <= hi for t in ticks) or sorted(set(ticks)) != ticks:
+        raise ValueError("Paired line ticks must be ascending and inside the value domain")
+    x, y = at
+    stride = width / (len(periods) - 1)
+    label_width = stride * 0.90
+    font = spec.get("font", "Microsoft YaHei")
+
+    def value_y(value):
+        return y + height * (hi - value) / (hi - lo)
+
+    def value_text(value):
+        return f"{value:,.{decimals}f}"
+
+    points = [
+        [None if v is None else [x + i * stride, value_y(v)] for i, v in enumerate(track)]
+        for track in values
+    ]
+    bands = []
+    if band_color:
+        start = None
+        for i, pair in enumerate([*zip(*points), (None, None)]):
+            if all(point is not None for point in pair):
+                if start is None:
+                    start = i
+            elif start is not None:
+                if i - start >= 2:
+                    bands.append({
+                        "id": f"gap-{start}", "kind": "path",
+                        "points": points[0][start:i] + points[1][start:i][::-1],
+                        "color": band_color, "width": 0, "fill": band_color,
+                    })
+                start = None
+
+    axes = [
+        _text(f"tick-{i}", value_text(tick), x - 82, value_y(tick) - axis_size * .68, 64, math.ceil(axis_size * 1.55),
+              axis_size, axis_color, False, "right", font)
+        for i, tick in enumerate(ticks)
+    ]
+    for i, period in enumerate(periods):
+        axes.append(_text(f"period-{i}", period, x + i * stride - label_width / 2,
+                          y + height + data_size + 13, label_width, math.ceil(axis_size * 1.55),
+                          axis_size, axis_color, False, "center", font))
+
+    lines, markers, labels = [], [], []
+    for track, track_points in enumerate(points):
+        color = colors[track]
+        for i, point in enumerate(track_points):
+            if point is None:
+                continue
+            px, py = point
+            if i and track_points[i - 1] is not None:
+                lines.append(_line(f"track-{track}-segment-{i}", *track_points[i - 1], px, py, color, line_width))
+            markers.append({"id": f"track-{track}-point-{i}", "kind": "dot",
+                            "x": px - marker / 2, "y": py - marker / 2,
+                            "w": marker, "h": marker, "color": color})
+            other = points[1 - track][i]
+            above = track == 0 if other is None or py == other[1] else py < other[1]
+            neighbors = [p[1] for p in track_points[max(i-1, 0):i] + track_points[i+1:i+2] if p is not None]
+            adjacent = min([py, *neighbors]) if above else max([py, *neighbors])
+            offset = max(marker / 2, abs(adjacent - py) * .36) + 3
+            label_y = py - offset - data_size if above else py + offset
+            labels.append(_text(f"track-{track}-value-{i}", value_text(values[track][i]),
+                                px - label_width / 2, label_y, label_width, math.ceil(data_size * 1.55), data_size,
+                                color, True, "center", font))
+            if end_labels and i == len(periods) - 1:
+                name = series[track]["name"]
+                label_center = py
+                if other is not None and abs(py - other[1]) < axis_size * 1.45:
+                    label_center = (py + other[1]) / 2 + (-1 if above else 1) * axis_size * .82
+                label_left = px + max(marker + 8, label_width * .48)
+                lines.append(_line(f"track-{track}-leader", px + marker / 2, py,
+                                   label_left - 5, label_center, color, 1))
+                labels.append(_text(f"track-{track}-name", name, label_left, label_center - axis_size * .75,
+                                    max(62, len(name)*axis_size + 6), math.ceil(axis_size * 1.55),
+                                    axis_size, color, True, "left", font))
+    return bands + axes + lines + markers + labels
+
 
 def _chart_ops(spec,at):
     # HTML/SVG preview fallback for supported simple chart kinds. Native PPT charts are emitted by native_pptx.py.
     x,y=at; data=spec.get('data',{}); kind=spec.get('kind'); ops=[]
+    if kind == "line" and spec.get("presentation") == "direct":
+        return _direct_line_ops(spec, at)
+    if kind == "line" and spec.get("presentation") == "paired":
+        return _paired_line_ops(spec, at)
+    label_interval=category_label_interval(spec)
+    if 'grouping' in spec:return _percent_bar_preview(spec,at)
     if kind in ('pie','doughnut'):return _circular_chart_preview(spec,at)
     if kind=='table_chart':
+        if spec.get('presentation') == 'compact':
+            table = compact_table_model(spec)
+            h = table['row_height']
+            for j, row in enumerate(table['values']):
+                left = x
+                for i, (width, label) in enumerate(zip(table['widths'], row)):
+                    ops.append(_rect(f'fill-{j}-{i}', left, y+j*h, width, h, table['fills'][j]))
+                    pad = table['bar_pads'][j] if i == table['signed_index'] else 0
+                    ops.append(_text(f'cell-{j}-{i}', label, left+2, y+j*h, width-4-pad, h,
+                                     table['font_size'], table['colors'][j][i], j in table['bold_rows'] or i==0,
+                                     'right' if pad else 'center', table['font']))
+                    left += width
+            ops.extend(compact_table_marks(table,x,y,'compact'))
+            return ops
         cols=data.get('columns',[]); rows=data.get('rows',[]); width=1400; row_h=76; col_w=width/max(1,len(cols)+1)
         ops.append(_text('chart-title',spec.get('metadata',{}).get('title',''),x,y,width,38,26,'#292929',True))
         for j,c in enumerate(cols):ops.append(_text(f'h{j}',c.get('label',c.get('id','')),x+col_w*(j+1),y+54,col_w-10,50,18,'#861A32',True))
@@ -256,13 +695,25 @@ def _chart_ops(spec,at):
             computed=start+sum(z['value'] for z in changes)
             if end is not None and (not finite(end) or not math.isclose(computed,end,rel_tol=1e-9,abs_tol=1e-9)): raise ValueError('waterfall end does not reconcile')
             end=computed if end is None else end; vals=[start]+[z['value'] for z in changes]+[end]; names=[d.get('start_label','起点')]+[z.get('name',f'变化{i+1}') for i,z in enumerate(changes)]+[d.get('end_label','终点')]
-            lows=[0]; highs=[start]; cur=start
+            lows=[min(0,start)]; highs=[max(0,start)]; cur=start
             for z in changes:
                 nxt=cur+z['value']; lows.append(min(cur,nxt)); highs.append(max(cur,nxt)); cur=nxt
-            lows.append(0); highs.append(end); vmin=min(0,min(lows)); vmax=max(highs); vmax=vmax if vmax>vmin else vmin+1
+            lows.append(min(0,end)); highs.append(max(0,end)); vmin=min(0,min(lows)); vmax=max(highs); vmax=vmax if vmax>vmin else vmin+1
             vmin=spec.get('value_min',vmin);vmax=spec.get('value_max',vmax)
             if not finite(vmin) or not finite(vmax) or vmax<=vmin or vmin>min(0,min(lows)) or vmax<max(highs):raise ValueError('waterfall axis bounds invalid or exclude data')
-            axis_ticks(vmin,vmax,d.get('unit',''))
+            step=nice_step((vmax-vmin)/4)
+            if 'value_min' not in spec:vmin=math.floor(vmin/step)*step
+            if 'value_max' not in spec:vmax=math.ceil(vmax/step)*step
+            L('axis-line',px,py,px,py+ph,'#B9BBC0',1)
+            tick=math.ceil(vmin/step)*step; j=0
+            while tick<=vmax+step*1e-8 and j<20:
+                ty=py+ph-(tick-vmin)/(vmax-vmin)*ph
+                value=0 if abs(tick)<step*1e-8 else tick
+                T(f'axis-{j}',f'{value:g}'+d.get('unit',''),x+2,ty-10,82,22,12,muted)
+                L(f'axis-mark-{j}',px-5,ty,px,ty,'#B9BBC0',1)
+                tick+=step; j+=1
+            zero_y=py+ph-(0-vmin)/(vmax-vmin)*ph
+            L('zero-baseline',px,zero_y,px+pw,zero_y,'#7B818A',1.6)
             n=len(vals); slot=pw/n; bw=min(88,slot*.56)
             def yy(v): return py+ph-(v-vmin)/(vmax-vmin)*ph
             if len(vals)>2: L('connector-start',px+slot*.5+bw/2,yy(start),px+slot*1.5-bw/2,yy(start),'#B9BBC0',1)
@@ -271,7 +722,11 @@ def _chart_ops(spec,at):
                 color=(semantic.get('total',dark) if i in (0,n-1) else changes[i-1].get('color',semantic.get('increase',red) if val>=0 else semantic.get('decrease','#777777')))
                 decimals=spec.get('value_decimals',0)
                 if type(decimals) is not int or not 0<=decimals<=6:raise ValueError('waterfall value_decimals must be 0..6')
-                R(f'bar-{i}',cx-bw/2,top,bw,max(0,bottom-top),color); T(f'value-{i}',f'{val:+,.{decimals}f}' if 0<i<n-1 else f'{val:,.{decimals}f}',cx-slot*.55,top-27,slot*1.1,22,13,color,True,'center'); T(f'label-{i}',name,cx-slot*.52,py+ph+12,slot*1.04,34,13,muted,False,'center')
+                R(f'bar-{i}',cx-bw/2,top,bw,max(0,bottom-top),color)
+                endpoint_label = 'show_start_label' if i == 0 else 'show_end_label' if i == n-1 else None
+                if endpoint_label is None or spec.get(endpoint_label, True):
+                    T(f'value-{i}',f'{val:+,.{decimals}f}' if 0<i<n-1 else f'{val:,.{decimals}f}',cx-slot*.55,top-27,slot*1.1,22,13,color,True,'center')
+                T(f'label-{i}',name,cx-slot*.52,py+ph+12,slot*1.04,34,13,muted,False,'center')
                 if 0<i<n-1:
                     prev=hi if val>=0 else lo; L(f'connector-{i}',cx+bw/2,yy(prev),px+slot*(i+1.5)-bw/2,yy(prev),'#B9BBC0',1)
             return ops
@@ -598,13 +1053,41 @@ def _chart_ops(spec,at):
             if not cats or not left.get('values') or not right.get('values'): raise ValueError('butterfly requires categories and left/right values')
             if len(left['values'])!=len(cats) or len(right['values'])!=len(cats): raise ValueError('butterfly series must match categories')
             vals=[v for v in left['values']+right['values'] if v is not None]
-            vmax=max([abs(v) for v in vals] or [1]); cx=px+pw/2; half=pw/2-40; slot=ph/len(cats); bh=min(24,slot*0.5)
+            if any(not finite(v) for v in vals): raise ValueError('butterfly values must be finite or null')
+            observed=max([abs(v) for v in vals] or [0]); vmax=spec.get('axis_max',observed or 1)
+            if not finite(vmax) or vmax<=0 or vmax<observed: raise ValueError('butterfly axis_max must be positive and contain all magnitudes')
+            cx=px+pw/2; half=pw/2-40; slot=ph/len(cats); bh=min(24,slot*0.5)
+            show_values=spec.get('show_value_labels',False)
+            if type(show_values) is not bool:raise ValueError('butterfly show_value_labels must be boolean')
+            if show_values:
+                # Conservative candidate boundary. Do not silently collide or shrink text.
+                if half<=0 or slot<76:
+                    raise ValueError('butterfly label rows need at least 76 px: paginate or increase chart height')
+                def fits_label(text,width,size):
+                    import unicodedata
+                    text=str(text)
+                    if '\n' in text or '\r' in text:return False
+                    # Deliberately conservative width envelope, not font-metrics proof.
+                    units=sum(1 if unicodedata.east_asian_width(c) in ('W','F') else 0.9 for c in text)
+                    return units*size<=width-4
+                if any(not fits_label(c,80,12) for c in cats):
+                    raise ValueError('butterfly category label too wide: use a detail table or wider label layout')
+                if any(not fits_label(z.get('name',''),half,13) for z in (left,right)):
+                    raise ValueError('butterfly series header too wide: shorten header or widen chart')
+                if any(not fits_label(str(v),76,13) for v in vals):
+                    raise ValueError('butterfly value label too wide: explicitly rescale units or use a detail table')
             L('center',cx,py,cx,py+ph,'#D9DADD',1)
             for i,cat in enumerate(cats):
                 yy=py+slot*(i+.5)
                 lv=left['values'][i]; rv=right['values'][i]
                 if lv is not None: R(f'lb-{i}',cx-half*abs(lv)/vmax,yy-bh/2,half*abs(lv)/vmax,bh,dark)
                 if rv is not None: R(f'rb-{i}',cx,yy-bh/2,half*abs(rv)/vmax,bh,red)
+                if show_values:
+                    # Labels retain original sign; bar lengths encode magnitude.
+                    for side,value,col in [('left',lv,dark),('right',rv,red)]:
+                        label='—' if value is None else str(value)
+                        anchor=cx if value is None else cx+(-1 if side=='left' else 1)*half*abs(value)/vmax
+                        T(f'{side}-value-{i}',label,anchor-80 if side=='left' else anchor+4,yy-bh/2-25,76,22,13,col,True,'right' if side=='left' else 'left')
                 T(f'cat-{i}',cat,cx-40,yy+bh/2+4,80,18,12,muted,True,'center')
             T('lhead',left.get('name','左'),px,py-30,half,22,13,dark,True,'center')
             T('rhead',right.get('name','右'),cx,py-30,half,22,13,red,True,'center')
@@ -639,12 +1122,16 @@ def _chart_ops(spec,at):
             T('ylabel',d.get('y_label','频数'),x+2,py+4,70,20,12,muted)
             return ops
         if kind=='bubble':
+            if spec.get('detail_view') is True:
+                from risk_detail import render
+                return render(spec,at)
             d=spec.get('data',{}); points=d.get('points',[])
             if not points: raise ValueError('bubble requires points')
             xs=[p.get('x') for p in points]; ys=[p.get('y') for p in points]
             if any(not finite(v) for v in xs+ys): raise ValueError('bubble points need finite x and y')
             xmin=spec.get('x_min',min(xs)); xmax=spec.get('x_max',max(xs)); ymin=spec.get('y_min',min(ys)); ymax=spec.get('y_max',max(ys))
-            if xmax<=xmin or ymax<=ymin: raise ValueError('bubble axis bounds invalid')
+            if any(not finite(v) for v in (xmin,xmax,ymin,ymax)) or xmax<=xmin or ymax<=ymin: raise ValueError('bubble axis bounds invalid')
+            if min(xs)<xmin or max(xs)>xmax or min(ys)<ymin or max(ys)>ymax: raise ValueError('bubble axis bounds must cover all points')
             szs=[p.get('size',1) for p in points]
             if any(not finite(v) or v<0 for v in szs): raise ValueError('bubble sizes must be finite and non-negative')
             smax=max(szs) or 1
@@ -949,13 +1436,19 @@ def _chart_ops(spec,at):
     if not cats or not series:raise ValueError('Chart requires categories/periods and series')
     values=[v for s in series for v in s.get('values',[]) if v is not None]
     if not values:raise ValueError('Chart has no numeric values')
-    lo=spec.get('value_min',min(0,min(values))); hi=spec.get('value_max',max(values))
+    lo=spec.get('value_min',min(0,min(values)))
+    hi=spec.get('value_max',max(0,max(values)) if kind=='bar' else max(values))
     if not finite(lo) or not finite(hi):raise ValueError('Chart preview axis bounds must be finite')
     if hi<=lo:
         if 'value_min' in spec or 'value_max' in spec:raise ValueError('Chart preview axis bounds are invalid')
         hi=lo+1
     if min(values)<lo or max(values)>hi:raise ValueError('Chart preview axis bounds exclude data')
     W,H=spec.get("width",1100),spec.get("height",470); plot_x=x+70;plot_y=y+58;plot_w=W-100;plot_h=H-115
+    nested_gaps = nested_column_gaps(spec)
+    if nested_gaps and 'plot_area' in spec:
+        area = spec['plot_area']
+        plot_x, plot_y = x + W * area['x'], y + H * area['y']
+        plot_w, plot_h = W * area['w'], H * area['h']
     ops.append(_text('chart-title',spec.get('title',''),x,y,W,40,24,'#292929',True))
     gridlines=spec.get('gridlines','none')
     if gridlines not in ('none','subtle','major'):raise ValueError('gridlines must be none, subtle or major')
@@ -982,23 +1475,140 @@ def _chart_ops(spec,at):
     else:tick_values=[dhi-(dhi-dlo)*t/4 for t in range(5)]
     labels=[format_value(v,spec.get('number_format')) for v in tick_values]
     if len(set(labels))!=len(labels):raise ValueError('HTML chart number_format hides distinct axis ticks; increase precision or value_major_unit')
+    colors=['#861A32','#C8102E','#F2A9B7','#6F7075']
+    if kind=='bar':
+        from unicodedata import east_asian_width
+
+        font=spec.get('font')
+        axis_size=spec.get('axis_font_size',9)*4/3
+        value_size=spec.get('data_label_size',9)*4/3
+        axis_color=spec.get('label_color','#444444')
+        value_color=spec.get('data_label_color',axis_color)
+        line_color=spec.get('axis_line_color','#B4B7BD')
+        palette=spec.get('colors',colors)
+        category_position=spec.get('category_label_position')
+        selected=spec.get('data_label_points')
+        show_values=spec.get('data_labels',False) or selected is not None
+        legend=spec.get('legend',len(series)>1)
+        number_format=spec.get('data_label_number_format',spec.get('number_format'))
+
+        def label_width(label,size):
+            return size*sum(1 if east_asian_width(char) in ('W','F') else .65 for char in str(label))+12
+
+        category_width=max(label_width(c,axis_size) for c in cats) if category_position!='none' else 0
+        tick_padding=max(label_width(label,axis_size) for label in labels)/2
+        value_width=max(label_width(format_value(v,number_format),value_size) for v in values) if show_values else 0
+        left_padding=max(tick_padding,value_width+6 if lo<0 else 0)
+        right_padding=max(tick_padding,value_width+6 if hi>0 else 0)
+        header_height=45 if spec.get('title') else 10
+        bottom_padding=axis_size*2.1+(30 if legend else 0)
+        area=spec.get('plot_area',{'x':0,'y':0,'w':1,'h':1})
+        left=max(x+W*area['x'],x+left_padding+(0 if category_position=='high' else category_width))
+        right=min(left+W*area['w'],x+W-right_padding-(category_width if category_position=='high' else 0))
+        top=max(y+H*area['y'],y+header_height)
+        bottom=min(y+H*(area['y']+area['h']),y+H-bottom_padding)
+        if right<=left or bottom<=top:raise ValueError('HTML bar chart needs room for the plot and labels')
+
+        def x_pos(value):
+            return left+(right-left)*(value-lo)/(hi-lo)
+
+        base=x_pos(max(lo,min(0,hi)))
+        for t,(val,label) in enumerate(zip(tick_values,labels)):
+            tick=x_pos(float(val))
+            if gridlines=='major' or (gridlines=='subtle' and t in (0,len(tick_values)//2,len(tick_values)-1)):
+                ops.append(_line(f'grid{t}',tick,top,tick,bottom,'#ECEDEF' if gridlines=='subtle' else '#D9DADD',1))
+            ops.append(_text(f'axis-{t}',label,tick-tick_padding,bottom+5,2*tick_padding,axis_size*1.5,axis_size,axis_color,align='center',font=font))
+        ops.extend([_line('x-axis',left,bottom,right,bottom,line_color,1),_line('zero-axis',base,top,base,bottom,line_color,1)])
+        row_height=(bottom-top)/len(cats)
+        overlap=spec.get('overlap',0)/100
+        bar_height=row_height/(len(series)-(len(series)-1)*overlap+spec.get('gap_width',150)/100)
+        step_between_bars=bar_height*(1-overlap)
+        highlights=point_colors(spec,cats,series)
+        for i,category in enumerate(cats):
+            row_center=bottom-row_height*(i+.5)
+            if category_position!='none' and i%label_interval==0:
+                after=category_position=='high'
+                cat_x=right+right_padding if after else left-left_padding-category_width
+                ops.append(_text(f'cat-{i}',category,cat_x,row_center-axis_size*.75,category_width,axis_size*1.5,axis_size,axis_color,align='left' if after else 'right',font=font))
+            for si,s in enumerate(series):
+                vals=s.get('values',[])
+                if i>=len(vals) or vals[i] is None:continue
+                value=vals[i]
+                name=s.get('name','Series')
+                color=highlights.get(name,{}).get(str(category),palette[si%len(palette)])
+                tip=x_pos(value)
+                cy=row_center+(si-(len(series)-1)/2)*step_between_bars
+                if tip!=base:
+                    ops.append(_rect(f's{si}-bar{i}',min(base,tip),cy-bar_height/2,abs(tip-base),bar_height,color))
+                if (category in selected.get(name,[]) if selected is not None else show_values):
+                    label=format_value(value,number_format)
+                    width=label_width(label,value_size)
+                    positive=value>=0
+                    start=tip+6 if positive else tip-width-6
+                    position=spec.get('data_label_position')
+                    if abs(tip-base)>=width+8:
+                        if position=='center':start=(base+tip-width)/2
+                        elif position=='inside_end':start=tip-width-4 if positive else tip+4
+                        elif position=='inside_base':start=base+4 if positive else base-width-4
+                    ops.append(_text(f'value-{si}-{i}',label,start,cy-value_size*.75,width,value_size*1.5,value_size,value_color,align='left' if positive else 'right',font=font))
+        if legend:
+            legend_x=left
+            legend_y=y+H-axis_size*1.5-4
+            for si,s in enumerate(series):
+                name=s.get('name','Series')
+                width=label_width(name,axis_size)
+                ops.append(_rect(f'key-{si}',legend_x,legend_y+4,10,10,palette[si%len(palette)]))
+                ops.append(_text(f'legend-{si}',name,legend_x+16,legend_y,width,axis_size*1.5,axis_size,spec.get('legend_color',axis_color),font=font))
+                legend_x+=width+24
+        return ops
     for t,(val,label) in enumerate(zip(tick_values,labels)):
         yy=plot_y+plot_h*(hi-float(val))/(hi-lo)
         if gridlines=='major' or (gridlines=='subtle' and t in (0,len(tick_values)//2,len(tick_values)-1)):
             color='#ECEDEF' if gridlines=='subtle' else '#D9DADD'
             ops.append(_line(f'grid{t}',plot_x,yy,plot_x+plot_w,yy,color,1))
-        ops.append(_text(f'tick{t}',label,x,yy-10,62,22,13,'#777777'))
-    colors=['#861A32','#C8102E','#F2A9B7','#6F7075']
+        if nested_gaps:
+            axis_size=spec.get('axis_font_size', 9)*4/3
+            ops.append(_text(f'tick{t}',label,x,yy-11,max(1,plot_x-x-8),25,axis_size,spec.get('label_color','#666666'),align='right',font=spec.get('font','Microsoft YaHei')))
+        else:
+            ops.append(_text(f'tick{t}',label,x,yy-10,62,22,13,'#777777'))
+    if nested_gaps:
+        zero = plot_y+plot_h*hi/(hi-lo)
+        ops.append(_line('zero-axis',plot_x,zero,plot_x+plot_w,zero,spec.get('axis_line_color','#B4B7BD'),1))
+    if kind == "scatter":
+        xlo, xhi, groups = scatter_domain(spec)
+        xstep = spec.get("x_major_unit", (xhi-xlo)/4)
+        label_color = spec.get("label_color", "#666666")
+        x_position = lambda v: plot_x + plot_w*(v-xlo)/(xhi-xlo)
+        for i in range(int((xhi-xlo)/xstep + 1e-9)+1):
+            v, xx = xlo+i*xstep, x_position(xlo+i*xstep)
+            ops.append(_text(f"x-tick-{i}", f"{v:g}", xx-24, plot_y+plot_h+9, 48, 24, 13, label_color, align="center"))
+        ops.append(_line("x-axis", plot_x, plot_y+plot_h, plot_x+plot_w, plot_y+plot_h, "#C1CBD6", 1))
+        for i, pairs in enumerate(groups):
+            palette = spec.get("colors", colors)
+            color = palette[i % len(palette)]
+            pts = [[x_position(xv), plot_y+plot_h*(hi-yv)/(hi-lo)] for xv, yv in pairs]
+            if spec.get("scatter_mode", "lines") == "lines" and len(pts) > 1:
+                ops.append({"id":f"s{i}-line","kind":"path","points":pts,"color":color,"width":spec.get("line_width", 2),"fill":None})
+            diameter = spec.get("marker_size", 6)*4/3
+            if diameter:
+                for j, (xx, yy) in enumerate(pts):
+                    ops.append({"id":f"s{i}-p{j}","kind":"dot","x":xx-diameter/2,"y":yy-diameter/2,"w":diameter,"h":diameter,"color":color})
+        return ops
     highlights=point_colors(spec,cats,series)
     for si,s in enumerate(series):
         color=spec.get('colors',colors)[si%len(spec.get('colors',colors))]
-        if kind in ('bar','column'):
+        if kind=='column':
             vals=s.get('values',[]); slot=plot_w/max(1,len(cats)); bw=min(58,slot*.62/max(1,len(series)))
+            offset=(si-(len(series)-1)/2)*bw
+            if nested_gaps:
+                bw=slot/(1+nested_gaps[si]/100)
+                offset=0
             for i,v in enumerate(vals):
                 if v is None:continue
-                xx=plot_x+slot*(i+.5)+(si-(len(series)-1)/2)*bw; yy=plot_y+plot_h*(hi-v)/(hi-lo); base=plot_y+plot_h*(hi-0)/(hi-lo)
+                xx=plot_x+slot*(i+.5)+offset; yy=plot_y+plot_h*(hi-v)/(hi-lo); base=plot_y+plot_h*(hi-0)/(hi-lo)
                 point_color=highlights.get(s.get('name','Series'),{}).get(str(cats[i]),color)
-                ops.append({'id':f's{si}-bar{i}','kind':'rect','x':xx-bw/2,'y':min(yy,base),'w':bw,'h':max(2,abs(base-yy)),'color':point_color})
+                if not nested_gaps or v!=0:
+                    ops.append({'id':f's{si}-bar{i}','kind':'rect','x':xx-bw/2,'y':min(yy,base),'w':bw,'h':abs(base-yy) if nested_gaps else max(2,abs(base-yy)),'color':point_color})
                 if spec.get('data_labels'):ops.append(_text(f's{si}-label{i}',format_value(v,spec.get('data_label_number_format',spec.get('number_format'))),xx-35,yy-22,70,18,12,color,True))
         else:
             pts=[]
@@ -1006,9 +1616,11 @@ def _chart_ops(spec,at):
                 if v is None:continue
                 px=plot_x+(plot_w*i/max(1,len(cats)-1));py=plot_y+plot_h*(hi-v)/(hi-lo);pts.append([px,py]);ops.append({'id':f's{si}-p{i}','kind':'dot','x':px-5,'y':py-5,'w':10,'h':10,'color':color})
             if len(pts)>1:ops.append({'id':f's{si}-line','kind':'path','points':pts,'color':color,'width':3,'fill':None})
-    for i,c in enumerate(cats):
-        cx=plot_x+plot_w*((i+.5)/len(cats) if kind in ('bar','column') else i/max(1,len(cats)-1))
-        ops.append(_text(f'cat{i}',c,cx-35,plot_y+plot_h+12,70,24,13,'#666666',align='center'))
+    if spec.get('category_label_position') != 'none':
+        for i in range(0,len(cats),label_interval):
+            c=cats[i]
+            cx=plot_x+plot_w*((i+.5)/len(cats) if kind=='column' else i/max(1,len(cats)-1))
+            ops.append(_text(f'cat{i}',c,cx-35,plot_y+plot_h+12,70,24,13,'#666666',align='center'))
     return ops
 
 
@@ -1059,6 +1671,21 @@ def image_op(item):
         raise ValueError('Image format must be PNG or JPEG: '+str(fmt))
     fit=item.get('fit','stretch')
     if fit not in ('stretch','contain','cover'):raise ValueError('image fit must be stretch, contain or cover')
+    frame_shape=item.get('frame_shape','rectangle')
+    if frame_shape not in ('rectangle','ellipse'):
+        raise ValueError('image frame_shape must be rectangle or ellipse')
+    if frame_shape!='rectangle' and item.get('native_fragment'):
+        raise ValueError('image frame_shape requires an ordinary editable picture')
+    frame_border=item.get('frame_border')
+    if frame_border is not None:
+        color=frame_border.get('color') if isinstance(frame_border,dict) else None
+        width=frame_border.get('width') if isinstance(frame_border,dict) else None
+        if (not isinstance(color,str) or len(color)!=7 or color[0]!='#'
+                or any(ch not in '0123456789abcdefABCDEF' for ch in color[1:])
+                or not finite(width) or width<=0):
+            raise ValueError('image frame_border requires a #RRGGBB color and positive width')
+        if item.get('native_fragment'):
+            raise ValueError('image frame_border requires an ordinary editable picture')
     focal=item.get('focal_point',[.5,.5])
     if 'focal_point' in item and fit!='cover':raise ValueError('image focal_point requires cover')
     if not isinstance(focal,(list,tuple)) or len(focal)!=2 or any(not finite(v) or not 0<=v<=1 for v in focal):
@@ -1084,9 +1711,22 @@ def image_op(item):
             # SVG uses float remainders; PPTX srcRect rounds to 1/100000 units.
             if 1-first-last<=0 or 100000-round(first*100000)-round(last*100000)<=0:
                 raise ValueError('image cover crop leaves no visible area at PPTX precision')
+    if 'source_crop' in item:
+        # Explicit fractions in original-pixel space, shared by SVG and PPTX.
+        # Stretch is deliberate: cover/focal-point composition stays a separate route.
+        if fit != 'stretch' or item.get('native_fragment'):
+            raise ValueError('source_crop requires an ordinary image with fit=stretch')
+        requested=item['source_crop']
+        if not isinstance(requested,(list,tuple)) or len(requested)!=4 or any(not finite(v) or not 0<=v<1 for v in requested):
+            raise ValueError('source_crop requires four finite fractions in [0,1)')
+        for first,last in ((requested[0],requested[2]),(requested[1],requested[3])):
+            if 1-first-last<=0 or 100000-round(first*100000)-round(last*100000)<=0:
+                raise ValueError('source_crop leaves no visible area at PPTX precision')
+        crop=list(requested)
     mime='image/png' if fmt=='PNG' else 'image/jpeg'
     return {'id':'image','kind':'image','path':str(path),'x':x,'y':y,
-            'w':w,'h':h,'fit':fit,'crop':crop,'data_uri':'data:'+mime+';base64,'+base64.b64encode(raw).decode('ascii'),
+            'w':w,'h':h,'fit':fit,'crop':crop,'frame_shape':frame_shape,'frame_border':frame_border,
+            'data_uri':'data:'+mime+';base64,'+base64.b64encode(raw).decode('ascii'),
             'alt':str(item.get('alt',''))}
 
 

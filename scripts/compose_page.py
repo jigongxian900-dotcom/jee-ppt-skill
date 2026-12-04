@@ -20,6 +20,8 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import re
+import mimetypes
 import sys
 from pathlib import Path
 
@@ -83,12 +85,13 @@ def validate(page: dict) -> list[str]:
 
 def render_html(page: dict, bg_b64: str, out: Path):
     W, H = page["canvas"]["width"], page["canvas"]["height"]
+    mime = mimetypes.guess_type(page.get('background',''))[0] or 'image/png'
     parts = []
     for t in page.get("texts", []):
         ls = t.get("line_height", 1.35)
         align = t.get("align", "left")
-        weight = "800" if t.get("bold") else "400"
-        fam = t.get("font", "HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif")
+        weight = "700" if t.get("bold") else "400"
+        fam = t.get("font", "Microsoft YaHei, sans-serif")
         parts.append(
             f'<div style="position:absolute;left:{t["x"]}px;top:{t["y"]}px;width:{t["w"]}px;'
             f'height:{t["h"]}px;font-size:{t["size"]}px;line-height:{ls};color:{t["color"]};'
@@ -103,7 +106,7 @@ def render_html(page: dict, bg_b64: str, out: Path):
         f'<style>*{{margin:0;padding:0;box-sizing:border-box}}'
         f'body{{background:#ccc;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px}}'
         f'.slide{{width:{W}px;height:{H}px;position:relative;overflow:hidden;'
-        f'background-image:url(data:image/png;base64,{bg_b64});background-size:cover;background-position:center}}'
+        f'background-image:url(data:{mime};base64,{bg_b64});background-size:cover;background-position:center}}'
         f'</style></head><body><div class="slide">{"".join(parts)}</div></body></html>')
     out.write_text(html, encoding="utf-8")
 
@@ -113,6 +116,8 @@ def render_pptx(page: dict, bg_path: Path, out: Path):
     from pptx.util import Emu, Pt
     from pptx.dml.color import RGBColor
     from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+    from pptx.oxml.xmlchemy import OxmlElement
+    from PIL import Image
     EMU = 9525
     W, H = page["canvas"]["width"], page["canvas"]["height"]
 
@@ -120,27 +125,57 @@ def render_pptx(page: dict, bg_path: Path, out: Path):
         h = h.lstrip("#")
         return RGBColor(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
 
+    def fill_css(shape, value):
+        # Supported contract: #RGB/#RRGGBB and numeric rgb()/rgba().
+        value = value.strip()
+        alpha = 1.0
+        if value.startswith("#"):
+            h = value[1:]
+            if len(h) == 3: h = "".join(c * 2 for c in h)
+            if not re.fullmatch(r"[0-9a-fA-F]{6}", h): raise ValueError("Invalid hex color")
+        else:
+            m = re.fullmatch(r"rgba?\(([^)]+)\)", value)
+            if not m: raise ValueError("Unsupported track color: " + value)
+            parts = [float(x.strip()) for x in m.group(1).split(",")]
+            if len(parts) not in (3, 4) or any(x < 0 or x > 255 for x in parts[:3]):
+                raise ValueError("Invalid RGB color")
+            if len(parts) == 4: alpha = parts[3]
+            if not 0 <= alpha <= 1: raise ValueError("Invalid alpha")
+            h = "".join(f"{round(x):02X}" for x in parts[:3])
+        shape.fill.solid(); shape.fill.fore_color.rgb = C(h)
+        color = shape.fill._xPr.solidFill.srgbClr
+        a = OxmlElement("a:alpha"); a.set("val", str(round(alpha * 100000))); color.append(a)
+
     prs = Presentation()
     prs.slide_width, prs.slide_height = Emu(W * EMU), Emu(H * EMU)
     s = prs.slides.add_slide(prs.slide_layouts[6])
-    s.shapes.add_picture(str(bg_path), 0, 0, Emu(W * EMU), Emu(H * EMU))
+    picture = s.shapes.add_picture(str(bg_path), 0, 0, Emu(W * EMU), Emu(H * EMU))
+    with Image.open(bg_path) as im: iw, ih = im.size
+    if iw / ih > W / H:
+        crop = (1 - (W / H) / (iw / ih)) / 2
+        picture.crop_left = picture.crop_right = crop
+    else:
+        crop = (1 - (iw / ih) / (W / H)) / 2
+        picture.crop_top = picture.crop_bottom = crop
     for t in page.get("texts", []):
         tb = s.shapes.add_textbox(Emu(t["x"] * EMU), Emu(t["y"] * EMU), Emu(t["w"] * EMU), Emu(t["h"] * EMU))
-        tf = tb.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.TOP
+        tf = tb.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.TOP
         for i, ln in enumerate(t["text"].split("\n")):
             p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
             p.text = ln
             p.alignment = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT}[t.get("align", "left")]
-            p.line_spacing = t.get("line_height", 1.35)
+            p.line_spacing = Pt(t["size"] * t.get("line_height", 1.35) * 72 / 96)
+            p.space_before = p.space_after = Pt(0)
             for r in p.runs:
-                r.font.name = t.get("font", "微软雅黑")
-                r.font.size = Pt(t["size"]); r.font.bold = bool(t.get("bold"))
+                r.font.name = t.get("font", "Microsoft YaHei").split(",")[0].strip().strip("'\"")
+                ea = OxmlElement("a:ea"); ea.set("typeface", r.font.name); r._r.get_or_add_rPr().append(ea)
+                r.font.size = Pt(t["size"] * 72 / 96); r.font.bold = bool(t.get("bold"))
                 r.font.color.rgb = C(t["color"])
     for b in page.get("bars", []):
         tr = s.shapes.add_shape(1, Emu(b["x"] * EMU), Emu(b["y"] * EMU), Emu(b["w"] * EMU), Emu(b["h"] * EMU))
-        tr.fill.solid(); tr.fill.fore_color.rgb = C("#3A4A38"); tr.line.fill.background()
-        fl = s.shapes.add_shape(1, Emu(b["x"] * EMU), Emu(b["y"] * EMU), Emu(int(b["w"] * b["pct"] / 100) * EMU), Emu(b["h"] * EMU))
-        fl.fill.solid(); fl.fill.fore_color.rgb = C(b.get("color", "#C9A961")); fl.line.fill.background()
+        fill_css(tr, b.get("track", "rgba(255,255,255,.14)")); tr.line.fill.background(); tr._element.spPr.append(OxmlElement("a:effectLst"))
+        fl = s.shapes.add_shape(1, Emu(b["x"] * EMU), Emu(b["y"] * EMU), Emu(round(b["w"] * b["pct"] / 100 * EMU)), Emu(b["h"] * EMU))
+        fl.fill.solid(); fl.fill.fore_color.rgb = C(b.get("color", "#C9A961")); fl.line.fill.background(); fl._element.spPr.append(OxmlElement("a:effectLst"))
     prs.save(str(out))
 
 

@@ -309,6 +309,8 @@ def _analysis_check(item, sources):
             'scope': scopes[0]}, [numerator, denominator, shown], []
 
 
+from audit_coverage import copy_coverage
+
 def audit_copy(deck):
     findings = []
     analysis_results = []
@@ -481,7 +483,7 @@ def audit_copy(deck):
                         '数值和引用一致不等于因果或推断成立。需要读者核对论证、样本与适用范围。')
 
     status = 'fail' if any(f['severity'] == 'fail' for f in findings) else 'review' if findings else 'pass'
-    return {'schema': SCHEMA, 'status': status,
+    return {'coverage': copy_coverage(deck), 'schema': SCHEMA, 'status': status,
             'contract_status': 'checked' if checks['contract_pages'] else 'not_requested',
             'findings': findings, 'checks': checks, 'analysis_results': analysis_results,
             'limitations': ['analysis仅验证显式声明的运算；未自动绑定文案语义，需人工确认关系与可见主张相符。scope一致仅检查声明，不证明真实业务口径相同。',

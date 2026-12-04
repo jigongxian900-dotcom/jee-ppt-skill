@@ -1,0 +1,58 @@
+[
+  {
+    "id": "wikimedia-annual-2024",
+    "title": "Wikimedia Foundation｜年度计划与财务模型",
+    "topic": "经营分析",
+    "style": "财务汇报",
+    "purpose": "预算与结构",
+    "kind": "开放许可原稿 · 在线",
+    "desc": "公开报表原稿第 11–13 页，用来对照财务结构、计划与资金分配。免费阅览；不是模板订阅。",
+    "author": "Wikimedia Foundation",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/FY2024_Annual_Plan_Summary_Slides_English.pdf#page=11",
+    "domain": "presentation"
+  },
+  {
+    "id": "wikimedia-metrics-2016",
+    "title": "Wikimedia Foundation｜月度指标复盘",
+    "topic": "经营分析",
+    "style": "真实运营报告",
+    "purpose": "渠道指标",
+    "kind": "开放许可原稿 · 在线",
+    "desc": "原稿第 15 页为线上渠道拆分；可参考一条总量如何与各渠道构成相连。",
+    "author": "Wikimedia Foundation staff",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/September_2016_Monthly_Metrics_Meeting.pdf#page=15",
+    "domain": "presentation"
+  },
+  {
+    "id": "cue-open-slides",
+    "title": "Cue Slides｜开放样式示例",
+    "topic": "通用",
+    "style": "结构化排版",
+    "purpose": "模板与图版",
+    "kind": "开放许可模板 · 在线",
+    "desc": "仓库内开放的 20 套、92 页 HTML 幻灯片。只收录仓库开放部分；数据为占位，不作为真实经营报告。",
+    "author": "Cue Slides",
+    "license": "CC BY 4.0",
+    "license_url": "https://github.com/Sophon-LLC/awesome-slide-templates/blob/main/LICENSE",
+    "url": "https://github.com/Sophon-LLC/awesome-slide-templates#open-decks",
+    "domain": "presentation"
+  },
+  {
+    "id": "decklet-mit",
+    "title": "Decklet｜HTML 幻灯片",
+    "topic": "通用",
+    "style": "组件排版",
+    "purpose": "图表与布局",
+    "kind": "开源示例 · 在线",
+    "desc": "作者自己的报告原件可直接看；仓库采用 MIT。它是参考页和生成器，不是外部案例检索 MCP。",
+    "author": "grunion-ai",
+    "license": "MIT",
+    "license_url": "https://github.com/grunion-ai/decklet/blob/main/LICENSE",
+    "url": "https://grunion-ai.github.io/decklet/deck.html",
+    "domain": "presentation"
+  }
+]

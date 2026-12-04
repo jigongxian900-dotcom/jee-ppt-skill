@@ -290,8 +290,8 @@ class SafeRefreshTests(unittest.TestCase):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as td:
             p,s=self.make(td);raw=p.read_bytes();out=Path(td)/'out.pptx'
-            with patch('chart_bindings.os.replace',side_effect=OSError('injected')):
-                with self.assertRaises(OSError):refresh_pptx(p,out=out)
+            with patch('chart_bindings.os.link',side_effect=OSError('injected')):
+                with self.assertRaises(BindingError):refresh_pptx(p,out=out)
             self.assertFalse(out.exists());self.assertEqual(p.read_bytes(),raw)
             self.assertEqual(list(Path(td).glob('.out-*.pptx')),[])
     def test_source_changed_before_commit_rejects(self):

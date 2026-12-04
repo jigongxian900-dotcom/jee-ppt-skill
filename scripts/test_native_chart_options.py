@@ -27,6 +27,45 @@ class NativeChartOptionsTests(unittest.TestCase):
     def test_line_styling_and_axis_precision(self):
         root,_=self.render('line',line_width=2.5,marker_size=0,value_min=.5,value_max=1.5,number_format='0.00')
         self.assertEqual(root.xpath('//c:ser/c:spPr/a:ln/@w',namespaces=NS),['31750','31750']);self.assertEqual(root.xpath('//c:marker/c:symbol/@val',namespaces=NS),['none','none'])
+
+    def test_waterfall_with_labels_disabled_omits_label_groups(self):
+        root, _ = self.render('waterfall', native_waterfall=True, data_labels=False,
+                              data={'start': 100, 'changes': [{'name': 'Jan', 'value': -15}], 'end': 85})
+        self.assertFalse(root.xpath('//c:dLbls', namespaces=NS))
+        self.assertEqual(len(root.xpath('//c:barChart/c:ser', namespaces=NS)), 4)
+    def test_nested_columns_keep_same_axis_and_workbook(self):
+        from engine import _chart_ops
+
+        root, workbook = self.render(gap_width=70, nested_gap_width=230, value_max=30)
+        plots = root.xpath('//c:barChart', namespaces=NS)
+        self.assertEqual([p.xpath('c:gapWidth/@val', namespaces=NS) for p in plots], [['70'], ['230']])
+        self.assertEqual(plots[0].xpath('c:axId/@val', namespaces=NS), plots[1].xpath('c:axId/@val', namespaces=NS))
+        self.assertEqual([len(p.xpath('c:ser', namespaces=NS)) for p in plots], [1, 1])
+        self.assertEqual(tuple(workbook.active.values)[1:], (('Jan', 10, 9), ('Feb', 20, None)))
+
+        data = {'categories': ['Jan', 'Feb'], 'series': [{'name': 'Target', 'values': [10, 20]},
+                                                          {'name': 'Actual', 'values': [9, None]}]}
+        ops = {op['id']: op for op in _chart_ops({'kind': 'column', 'nested_gap_width': 230, 'data': data}, [0, 0])}
+        rear, front = ops['s0-bar0'], ops['s1-bar0']
+        self.assertAlmostEqual(rear['x'] + rear['w'] / 2, front['x'] + front['w'] / 2)
+        self.assertLess(front['w'], rear['w'])
+        self.assertNotIn('s1-bar1', ops)
+        with self.assertRaises(ValueError):
+            self.render(gap_width=80, nested_gap_width=60)
+    def test_month_label_interval_keeps_every_data_point(self):
+        from engine import _chart_ops
+
+        data={'categories':[f'{month}月' for month in range(1, 11)],
+              'series':[{'name':'营业额','values':list(range(1, 11))}]}
+        spec={'kind':'line','data':data,'category_label_interval':3}
+        root, workbook = self.render(**spec)
+        self.assertEqual(root.xpath('//c:catAx/c:tickLblSkip/@val',namespaces=NS), ['3'])
+        self.assertEqual(workbook.active.max_row, 11)
+        ops = _chart_ops(spec,[0,0])
+        self.assertEqual([op['text'] for op in ops if op['id'].startswith('cat')],['1月','4月','7月','10月'])
+        self.assertEqual(len([op for op in ops if op['id'].startswith('s0-p')]),10)
+        with self.assertRaises(ValueError):
+            self.render('line',category_label_interval=True)
     def test_invalid_options_fail(self):
         cases=[{'legend':'false'},{'value_min':2,'value_max':1},{'value_major_unit':0},{'gap_width':501},{'overlap':-101},{'marker_size':1},{'data_label_position':'garbage'},{'plot_area':{'x':.8,'y':0,'w':.5,'h':1}},{'plot_area':{'x':0,'y':0,'w':float('nan'),'h':1}}]
         for opts in cases:
@@ -37,6 +76,42 @@ class NativeChartOptionsTests(unittest.TestCase):
         self.assertEqual(root.xpath('//c:catAx/c:tickLblPos/@val',namespaces=NS),['low'])
     def test_legacy_defaults_retained(self):
         root,_=self.render();self.assertTrue(root.xpath('//c:legend',namespaces=NS));self.assertEqual(root.xpath('//c:valAx/c:scaling/c:min/@val',namespaces=NS),['0.0'])
+    def test_bar_preview_shares_office_orientation_and_preserves_signed_values(self):
+        from engine import _chart_ops
+
+        data={'categories':['缺测','持平','下滑','增长'],
+              'series':[{'name':'变化','values':[None,0,-10,20]}]}
+        spec=dict(kind='bar',width=600,height=280,data=data,value_max=20,
+                  value_major_unit=10,data_labels=True,number_format='0')
+        root,wb=self.render(**spec)
+        self.assertEqual(root.xpath('//c:barDir/@val',namespaces=NS),['bar'])
+        self.assertEqual(root.xpath('//c:valAx/c:scaling/c:min/@val',namespaces=NS),['-10.0'])
+        self.assertEqual([row[1] for row in wb.active.iter_rows(min_row=2,values_only=True)],[None,0,-10,20])
+        ops={op['id']:op for op in _chart_ops(spec,[0,0])}
+        positive,negative=ops['s0-bar3'],ops['s0-bar2']
+        zero_x=ops['zero-axis']['points'][0][0]
+        self.assertLess(positive['y'],negative['y'])
+        self.assertAlmostEqual(positive['x'],zero_x)
+        self.assertAlmostEqual(negative['x']+negative['w'],zero_x)
+        self.assertAlmostEqual(positive['w'],2*negative['w'])
+        self.assertNotIn('s0-bar0',ops)
+        self.assertNotIn('s0-bar1',ops)
+        self.assertEqual(ops['value-0-1']['text'],'0')
+        self.assertNotIn('value-0-0',ops)
+    def test_percent_stack_preserves_source_units_and_hides_axes(self):
+        from engine import _chart_ops
+        data=dict(categories=['Use'],series=[dict(name='Cost',values=[20]),dict(name='Net',values=[10])])
+        spec=dict(kind='bar',grouping='percent_stacked',width=300,height=60,gap_width=0,data=data)
+        bars=_chart_ops(spec,[10,15])
+        self.assertEqual([(b['x'],b['w']) for b in bars],[(10,200),(210,100)])
+        root,workbook=self.render(**spec)
+        self.assertEqual(root.xpath('//c:grouping/@val',namespaces=NS),['percentStacked'])
+        self.assertEqual(root.xpath('//c:overlap/@val',namespaces=NS),['100'])
+        hidden=root.xpath('//c:catAx/c:delete | //c:valAx/c:delete',namespaces=NS)
+        self.assertEqual([node.get('val','1') for node in hidden],['1','1'])
+        self.assertFalse(root.xpath('//c:legend',namespaces=NS))
+        self.assertEqual([workbook.active[cell].value for cell in ('B2','C2')],[20,10])
+        with self.assertRaises(ValueError):self.render(**spec,value_max=100)
     def test_selective_labels_and_workbook_preserved(self):
         root,wb=self.render('line',data_label_points={'Target':['Feb'],'Actual':['Jan']},data_label_size=15)
         series=root.xpath('//c:lineChart/c:ser',namespaces=NS)
@@ -61,6 +136,13 @@ class NativeChartOptionsTests(unittest.TestCase):
             root,wb=self.render(kind,colors=['#123456','#EEEEEE'])
             self.assertEqual(root.xpath('(//c:ser)[1]/c:dPt/c:spPr/a:solidFill/a:srgbClr/@val',namespaces=NS),['123456','EEEEEE'])
             self.assertEqual(wb.active['B2'].value,10)
+    def test_doughnut_hole_size_is_retained_in_native_chart(self):
+        root,_=self.render('doughnut',hole_size=78)
+        self.assertEqual(root.xpath('//c:doughnutChart/c:holeSize/@val',namespaces=NS),['78'])
+        for value in (True,9,91,70.5):
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                self.render('doughnut',hole_size=value)
+        with self.assertRaises(ValueError):self.render('pie',hole_size=78)
     def test_no_selective_labels_preserves_legacy_xml(self):
         root,_=self.render(data_labels=True)
         self.assertFalse(root.xpath('//c:ser/c:dLbls',namespaces=NS))

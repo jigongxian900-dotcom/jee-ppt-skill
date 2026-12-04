@@ -1,0 +1,151 @@
+{
+  "schema": "slide-master/design-kit-v1",
+  "looks": [
+    {
+      "id": "paper-editorial",
+      "name": "纸面编辑",
+      "use": "有连续分析、比较或精读任务的阅读页",
+      "surface": "连续浅纸面，分组以距离、细线和一处局部强调组织",
+      "palette": {"background": "#F7F4EC", "evidence": "#FFFCF6", "ink": "#202821", "muted": "#525C53", "accent": "#2B654E"},
+      "font": "evidence-sans",
+      "watch": "稠密信息区保持干净，品牌层随题材适配"
+    },
+    {
+      "id": "academic-blue",
+      "name": "学术蓝白",
+      "use": "需要证据与方法可追溯的正式研究、技术结果页",
+      "surface": "明亮证据面，深蓝标记题目和关键比较，示意退到图表边缘",
+      "palette": {"background": "#F6F9FD", "evidence": "#FFFFFF", "ink": "#172F4E", "muted": "#475A73", "accent": "#214F88"},
+      "font": "academic-sans",
+      "watch": "尊重院校现有规范；实验组色按语义选，条件跟着证据走"
+    },
+    {
+      "id": "academic-red",
+      "name": "学术红白",
+      "use": "红白身份明确的研究机构、正式研讨或课程",
+      "surface": "深红给章节和层级，白底内页为图表保留高对比净区",
+      "palette": {"background": "#FBF8F7", "evidence": "#FFFFFF", "ink": "#2E242A", "muted": "#685862", "accent": "#8A2235"},
+      "font": "academic-sans",
+      "watch": "机构身份色与代表风险或输出状态的红色分清"
+    },
+    {
+      "id": "warm-stage",
+      "name": "暖暗舞台",
+      "use": "固定视点的状态对照、产品演示或空间提案",
+      "surface": "沿真实光向组织图片与暗部净区，暖色细线接到场景中的具体对象",
+      "palette": {"background": "#261B19", "evidence": "#332420", "ink": "#FBF3E6", "muted": "#D8C8BC", "accent": "#DEAE86"},
+      "font": "expressive-serif",
+      "watch": "在实际裁切后的照片上核正文对比，保住主体轮廓和状态差异"
+    },
+    {
+      "id": "retail-olive",
+      "name": "零售主题纸面",
+      "use": "品牌商品和高密度数据共用身份的系列页",
+      "surface": "题材纹理与品牌轮廓承担识别，读数、标签及图表落在连续平底",
+      "palette": {"background": "#FFF3CC", "evidence": "#FCF6D9", "ink": "#18452C", "muted": "#4F5D42", "accent": "#8A641D"},
+      "font": "evidence-sans",
+      "watch": "金绿配色为探索样例；新品牌用其可信素材和语义色"
+    },
+    {
+      "id": "report-snow-red",
+      "name": "零售红白汇报",
+      "use": "适用于已确认红白商业视觉，正文密集、需直读行动或指标的页",
+      "surface": "白底与暖灰读数区，以樱桃红标识主张和缺口",
+      "palette": {"background":"#FFFEFD","evidence":"#FFFFFF","ink":"#19252E","muted":"#45515D","accent":"#A51D38","line":"#E8DDE0","pale":"#FAEEF1","soft":"#F7F5F3","target":"#E4DCE0","positive":"#286554","negative":"#A51D38","positive_bar":"#81AA9B","negative_bar":"#CA929F"},
+      "font": "evidence-sans",
+      "watch": "保留原稿的大数字和品牌标志，红色优先留给关键判断或负向差额"
+    },
+    {
+      "id": "report-ledger",
+      "name": "经营读数板",
+      "use": "已确认零售品牌语言下，同批对象需要比较本月实绩、目标、累计偏差和月度明细",
+      "surface": "暖白纸面、淡色刻度轨、背景低分区，焦点以深红色和大数字接续",
+      "palette": {"background":"#FFFEFC","ink":"#17292D","muted":"#506069","accent":"#8F2540","positive":"#236851","negative":"#9F3049","focus":"#F8EAED","soft":"#F1F3EF","track":"#DDDCD8","line":"#E6E1DA","zero":"#8C8584","faint":"#FAF7F3"},
+      "font": "evidence-sans",
+      "watch": "实绩与月达成分成两个字面层次，目标刻度共尺，月度明细位置与卡片一致"
+    },
+    {
+      "id": "type-led",
+      "name": "字体主导",
+      "use": "开场、转折或可用一句主张建立记忆的页面",
+      "surface": "大字按语义断行，轻量说明贴近主张，保留大字的光学边缘",
+      "palette": {"background": "#F5EEE5", "evidence": "#FFF9F1", "ink": "#30251D", "muted": "#65574C", "accent": "#8F412B"},
+      "font": "editorial-song",
+      "watch": "在投影与换长文字时实看字高、行距、字形及留白"
+    }
+  ],
+  "fonts": [
+    {
+      "id": "evidence-sans",
+      "name": "清晰的经营文字与数字",
+      "heading": ["Microsoft YaHei", "DengXian"],
+      "body": ["Microsoft YaHei", "DengXian"],
+      "numbers": ["Arial", "Calibri"],
+      "latin_display": ["Arial", "Calibri"],
+      "use": "密集图表、表格、经营说明。先试最长分类和负数单位"
+    },
+    {
+      "id": "academic-sans",
+      "name": "研究与技术排印",
+      "heading": ["DengXian", "Microsoft YaHei"],
+      "body": ["Microsoft YaHei", "DengXian"],
+      "numbers": ["Calibri", "Arial"],
+      "latin_display": ["Cambria", "Georgia"],
+      "use": "数据图及方法说明；拉丁术语、上下标和公式按实际稿验证"
+    },
+    {
+      "id": "expressive-serif",
+      "name": "轻宋与斜体衬线",
+      "heading": ["SimSun", "STZhongsong"],
+      "body": ["Microsoft YaHei", "DengXian"],
+      "numbers": ["Arial", "Calibri"],
+      "latin_display": ["Georgia", "Cambria"],
+      "use": "产品、出版或空间图文中的大标题。Georgia适合短展示字，密集数字换成数字字体"
+    },
+    {
+      "id": "editorial-song",
+      "name": "中宋与克制说明",
+      "heading": ["STZhongsong", "SimSun"],
+      "body": ["Microsoft YaHei", "DengXian"],
+      "numbers": ["Arial", "Calibri"],
+      "latin_display": ["Georgia", "Cambria"],
+      "use": "封面、叙事转场与短口号。大字换字体后重新量字面和断行"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "report-action-cards",
+      "look": "report-snow-red",
+      "use": "并行工作各有一项证据、行动和验收，读者需要逐项讲清",
+      "geometry": {"canvas":[1600,900],"body":[64,230,1472,607],"columns":2,"rows":2,"gap":20,"padding":24,"radius":14},
+      "type_scale": {"heading":26,"focus":39,"body":22,"review":19},
+      "icons": {"订货":"tabler-outline/shopping-cart","转营":"tabler-outline/building-store","订单":"tabler-outline/receipt","供应链":"tabler-outline/truck-delivery"}
+    },
+    {
+      "id": "report-office-columns",
+      "look": "report-snow-red",
+      "use": "读者需从办事处摘要直读同一对象的多期明细",
+      "geometry": {"canvas":[1600,900],"body":[64,225,1472,620],"label_width":108,"total_width":110,"gap":8,"radius":12},
+      "type_scale": {"office":26,"value":33,"label":20,"detail":19},
+      "icons": {}
+    },
+    {
+      "id": "report-office-ledger",
+      "look": "report-ledger",
+      "use": "六个左右对象的可比 KPI；上面比较月达成，中区读累计偏差，下面查逐月原值",
+      "geometry": {"canvas":[1600,900],"body":[64,158,1472,688],"label_width":140,"total_width":122,"gap":8,"padding":15,"radius":12},
+      "type_scale": {"office":25,"value":42,"change":23,"rate":24,"detail":20},
+      "icons": {}
+    }
+  ],
+  "elements": [
+    {"id": "baseline", "name": "共用基线", "job": "同类证据对齐", "rules": "基线与真实绘图区对齐，尺度由原生图表决定", "commands": [["M",1,12],["L",23,12]]},
+    {"id": "focus-band", "name": "共同焦点带", "job": "同期间和样本分组", "rules": "覆盖实际共同区域；置于证据下层，颜色不得遮挡读数", "rect": [0,0,24,24], "opacity": 0.12},
+    {"id": "comparison-bracket", "name": "比较括线", "job": "把支撑同一结论的对象连起来", "rules": "端点对应实际对象；括线不替代数量与因果证据", "commands": [["M",2,20],["L",2,10],["L",22,10],["L",22,20]]},
+    {"id": "object-leader", "name": "对象引线", "job": "就近解释实际部件或节点", "rules": "落点以最终裁切后的可见部件为准；方向可镜像调整", "commands": [["M",1,18],["L",10,18],["L",23,5]]},
+    {"id": "sequence-spine", "name": "步骤线", "job": "组织动作先后", "rules": "用带文字或数字的原生节点标真实顺序，分叉则重画", "commands": [["M",12,1],["L",12,23]]},
+    {"id": "anchor-dot", "name": "定位点", "job": "指明引线落点或已确认节点", "rules": "只标真实位置；有数值含义时用实际数据定位", "dot": [9,9,6,6]},
+    {"id": "evidence-field", "name": "证据净区", "job": "让读数避开繁复图片或纹理", "rules": "按图表绘图区和正文长度决定形状大小，使用低纹理实色", "rect": [0,0,24,24]},
+    {"id": "caption-scrim", "name": "题注底面", "job": "增强叠图文字可读性", "rules": "优先找自然净区；叠图时先查真实背景亮度和位置", "rect": [0,0,24,24], "opacity": 0.64}
+  ]
+}

@@ -21,6 +21,63 @@ class NativePptxTests(unittest.TestCase):
         chart=next(o for o in manifest['pages'][0]['objects'] if o['kind']=='native_chart')
         self.assertFalse(chart['editability']['data'])
         self.assertTrue(chart['editability']['source_regenerable'])
+    def test_compact_table_keeps_native_cells_and_preview_values(self):
+        from engine import compile_page
+        deck = self.deck()
+        spec = {
+            'kind': 'table_chart', 'presentation': 'compact', 'width': 360, 'height': 84,
+            'font_size': 16, 'column_weights': [1, 2], 'signed_column': 'delta',
+            'data': {'row_label': '办事处', 'columns': [{'id': 'delta', 'label': '差额'}],
+                     'rows': [{'name': '大区', 'total': True, 'values': {'delta': '−41'}}]},
+        }
+        deck['pages'][0]['components'][-1] = {'id': 'detail', 'type': 'chart', 'at': [400, 190], 'spec': spec}
+        scene = compile_page(deck['pages'][0], deck['size'])
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / 'detail.pptx'
+            build(deck, p)
+            slide = Presentation(p).slides[0]
+            table = next(shape.table for shape in slide.shapes if shape.has_table)
+            self.assertEqual(table.cell(1, 1).text, '−41')
+            self.assertEqual(str(table.cell(1, 1).text_frame.paragraphs[0].runs[0].font.color.rgb), '8F233D')
+            self.assertEqual(str(table.cell(0, 0).fill.fore_color.rgb), 'EFE1E4')
+            self.assertEqual(table.columns[0].width * 2, table.columns[1].width)
+        manifest = make_scene_manifest(deck, [scene])
+        detail = next(obj for obj in manifest['pages'][0]['objects'] if obj['kind'] == 'table')
+        self.assertTrue(detail['editability']['text'])
+
+        from engine import _chart_ops
+        spec.update(header_fill='#D39E1A', text_color='#261E06')
+        ops = {op['id']: op for op in _chart_ops(spec, [400, 190])}
+        self.assertEqual(ops['fill-0-0']['color'], '#D39E1A')
+        self.assertEqual(ops['cell-0-0']['color'], '#261E06')
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / 'custom.pptx'
+            build(deck, p)
+            slide = Presentation(p).slides[0]
+            table = next(shape.table for shape in slide.shapes if shape.has_table)
+            self.assertEqual(str(table.cell(0, 0).fill.fore_color.rgb), 'D39E1A')
+            self.assertEqual(str(table.cell(0, 0).text_frame.paragraphs[0].runs[0].font.color.rgb), '261E06')
+            self.assertEqual(str(table.cell(1, 1).text_frame.paragraphs[0].runs[0].font.color.rgb), '8F233D')
+    def test_compact_table_microbars_share_zero_and_clear_the_editable_values(self):
+        from engine import compact_table_marks, compact_table_model
+        model = compact_table_model({
+            'width': 340, 'height': 120, 'font_size': 16, 'column_weights': [1, 2],
+            'signed_column': 'gap', 'microbars': True,
+            'data': {'columns': [{'id': 'gap'}], 'rows': [
+                {'name': 'A', 'values': {'gap': '−45'}, 'marker_color': '#8F233D'},
+                {'name': 'B', 'values': {'gap': '+27'}},
+                {'name': 'C', 'values': {'gap': 0}},
+                {'name': 'D', 'values': {'gap': None}},
+            ]},
+        })
+        marks = {op['id']: op for op in compact_table_marks(model, 20, 60, 'detail')}
+        left, right = marks['detail-bar-1'], marks['detail-bar-2']
+        self.assertAlmostEqual(left['x'] + left['w'], right['x'])
+        self.assertAlmostEqual(right['w']/left['w'], 27/45)
+        self.assertGreater(model['bar_pads'][1], model['bar_pads'][2])
+        self.assertIn('detail-zero-3', marks)
+        self.assertNotIn('detail-zero-4', marks)
+        self.assertIn('detail-market-1', marks)
     def test_gridlines_default_off(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/'no-grid.pptx';build(self.deck(),p);prs=Presentation(p)

@@ -1,6 +1,6 @@
 # 制作项目治理与页面放行合同
 
-本文件吸收提案生产中经过验证的治理思想，但采用 slide-master 自有数据结构和脚本。它是高风险、长篇、多人协作任务的可选强治理模式；短小单页任务不强制走完整项目门禁。
+用户或项目已设内容、方向或逐页审批时，使用本文件核对约定的记录。常规直交任务用[共用制作顺序](../SKILL.md#共用制作顺序)完成制作者验收。项目规模用于决定样页和检查深度，实际批准按用户与项目约定记载。
 
 ## 三种任务模式
 
@@ -56,6 +56,8 @@ QIFEI的Image2整页视觉底图＋HTML精确层是提案/品牌视觉的强路�
 
 该脚本只验证声明、批准记录结构和文件哈希，不会替用户批准内容、不执行浏览器/Office渲染、不判断美学，也不启动Agent。真实渲染和实际评审仍需独立执行，并由 `delivery_check.py` 绑定最终交付证据。
 
+项目记录对话审稿时，可在 `content.presented` 填当前版本的 `sha256` 及 `locations` 数组。位置对应实际发过的逐页内容块。校验会对照冻结版本与定位是否齐备。生图六宫格用[选稿清单](autonomous-style-choice.md#多页稿用六宫格选风格)接续，校验实际参考裁片和获选总览的像素关系。
+
 ## 来源与许可边界
 
-QIFEI proposal v2用于静态方法研究。其本地快照未发现独立LICENSE文件，维护者公开说明采用PolyForm Noncommercial；商业工作流只吸收抽象方法，不复制或运行其代码、模板、素材，也不把它接为生产依赖。本文与 `workflow_gate.py` 为slide-master独立编写。
+起飞仓库以 [PolyForm Noncommercial 1.0.0](https://github.com/chenxupeng1990-eng/qifei-proposal-skill/blob/codex/qifei-proposal-base/LICENSE) 发布。Jee PPT 的商业提案由自有工作流、代码、模板和素材生产；上游仅作为非商业对照与方法研究。可运行的母稿工作台与双窗口讲解见[提案制作](proposal-workflow.md)。

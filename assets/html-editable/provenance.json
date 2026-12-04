@@ -1,0 +1,146 @@
+{
+  "schema": "slide-master/html-editable/provenance/v1",
+  "source": "https://github.com/archlizheng/frontend-slides-editable",
+  "commit": "e5663e6a0bdc2c2a673198bab3fb61036a7f20ee",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 LI ZHENG",
+  "sourceFiles": [
+    "examples/editable-deck-reference.html",
+    "scripts/build-template-port-decks.py",
+    "LICENSE"
+  ],
+  "integration": {
+    "deckRoot": "#deck.slides-offset",
+    "slides": ":scope > section.slide",
+    "config": "sm-editable-config",
+    "deckIdField": "deckId",
+    "pageIdentity": "data-page-id",
+    "lockedAttribute": "data-edit-locked",
+    "events": [
+      "sm:edit-mode",
+      "sm:before-export",
+      "sm:chart-commit",
+      "sm:chart-updated"
+    ],
+    "chartIdentity": "data-sm-chart",
+    "chartModel": "script[type=application/json][data-sm-chart-model]",
+    "relatedText": "data-chart-ref"
+  },
+  "adaptations": [
+    "Standalone editor assets; no source theme or viewport reset",
+    "Native slot adapter and recreated image picker",
+    "Stable page identity and unique copied slots",
+    "Geometry-preserving unlock placeholders without twelve-item limit",
+    "Fixed canvas with uniform cross-viewport scaling for unlocked objects",
+    "Chinese persistent controls and explicit save/download status",
+    "Input-aware navigation",
+    "RTE color/alignment",
+    "Export state sanitation and embedded v3 snapshot",
+    "Native editable chart models, SVG geometry and data/style controls with shared history",
+    "Explicit related-conclusion review state after data changes",
+    "Object/page property inspector with dirty-field transactions and scoped UI styles",
+    "Native table-cell wrappers survive free-layout export and re-open",
+    "Copied page DOM IDs and local references remapped with scoped styles",
+    "Navigation remains clickable above free-layout chart objects",
+    "Horizontal grouped bars with shared zero baseline, native orientation control and explicit row geometry",
+    "Horizontal numeric-axis ticks anchored to regular multiples without changing explicit domains or bar geometry",
+    "Pending native and object text snapshots commit after click-out or Escape even when contenteditable has already exited",
+    "Add-element menu accepts ordinary mouse clicks above the hover toolbar and below the rich-text toolbar"
+  ],
+  "sha256": {
+    "runtime.js": "5171e0c7f3731fe93a61877fbe1f7d4b0171d6e6a232f27d9989a4041445aab5",
+    "editor.css": "6a27a500e8c33a21a4d07437176769583d6a1ee5b4f24c48cbfda8f78cd9664e",
+    "chrome.html": "0f9691119f5ef1d37cf671373441189190aa22b791ead9b6fb313599f56a37bd",
+    "LICENSE-source.txt": "057a24c329a4f456b918a420f157ddf2ed5909551d5d9237d943d01edc079cd4",
+    "chart-editor.js": "2b31d5d41a5a7655563380dafa68d5f797a3c432674c1d25cfec8e0997187b39",
+    "chart-editor.css": "0e889f8b9f7b42ae720d4ec397769b0d7e4395b3112ee4990cbfc854c2216ab3",
+    "object-inspector.js": "595ffd607a6dba106c5c9da970acbd09042367570904b0c8b4d32b813d82ef93",
+    "object-inspector.css": "b9290b3783db61e8d43491ada94a692f3405103dec06ea3ce658caa473eb0d75"
+  },
+  "localModules": [
+    {
+      "files": [
+        "chart-editor.js",
+        "chart-editor.css"
+      ],
+      "origin": "Original Slide-Master implementation",
+      "purpose": "Model-based SVG charts and native data/style editing"
+    },
+    {
+      "files": [
+        "object-inspector.js",
+        "object-inspector.css"
+      ],
+      "origin": "Original Slide-Master implementation",
+      "purpose": "Object and page properties sharing the existing edit history"
+    }
+  ],
+  "methodResearch": [
+    {
+      "repository": "https://github.com/chuspeeism/dashi-ppt-skill",
+      "commit": "d2b75389ca056a3a8fb5b997b79a098acce0c189",
+      "scope": "Control organization, single source of truth and explicit save state; no runtime/template/export-engine code copied"
+    }
+  ],
+  "validation": {
+    "date": "2026-11-22",
+    "browser": "Chrome",
+    "viewport": [
+      1440,
+      810
+    ],
+    "checks": 33,
+    "downloads": 2,
+    "freshContexts": 3,
+    "httpRequests": 0,
+    "pageErrors": 0,
+    "scope": "Actual ordinary UI edits and offline fresh-context re-open; not an aesthetic score or arbitrary-framework compatibility guarantee",
+    "subsequentChange": {
+      "file": "chart-editor.js",
+      "scope": "Status wording only: chart update does not imply automatic recalculation of external text, readouts, or shared metrics."
+    },
+    "horizontalExtension": {
+      "date": "2026-11-22",
+      "browser": "Chrome",
+      "checks": 100,
+      "downloads": 2,
+      "freshOfflineContexts": 2,
+      "httpRequests": 0,
+      "pageErrors": 0,
+      "scope": "Actual horizontal positive/negative/zero geometry, UI orientation/data/font edits and two fresh offline download re-opens; one prior vertical bar, line and donut SVG each matched the baseline byte-for-byte. Does not replace or expand the earlier 33-check run."
+    },
+    "horizontalAxisRefinement": {
+      "date": "2026-11-22",
+      "checks": 118,
+      "downloads": 2,
+      "freshOfflineContexts": 2,
+      "httpRequests": 0,
+      "pageErrors": 0,
+      "sourceSha256": "2b31d5d41a5a7655563380dafa68d5f797a3c432674c1d25cfec8e0997187b39",
+      "scope": "Regular ticks for explicit [-30,60] and [-7,13] domains; plot/zero/bar/value/category geometry identical to the previous horizontal baseline; actual UI edits and two offline re-opens; representative prior vertical bar, line and donut SVG unchanged."
+    },
+    "textHistoryFix": {
+      "date": "2026-11-22",
+      "browser": "Chrome 158.0.8127.36",
+      "checks": 115,
+      "textEditCases": 13,
+      "freshOfflineContexts": 11,
+      "downloads": 2,
+      "httpRequests": 0,
+      "pageErrors": 0,
+      "sourceSha256": "5171e0c7f3731fe93a61877fbe1f7d4b0171d6e6a232f27d9989a4041445aab5",
+      "scope": "Actual keyboard edits of native H1/TD and object text; click-out/Escape commits, one undo/redo, no-op deduplication, chart model/geometry undo/redo, two real downloads and fresh offline re-open. Does not imply automatic removal of existing chart-review flags."
+    },
+    "addMenuLayerFix": {
+      "date": "2026-11-22",
+      "checks": 16,
+      "cases": 2,
+      "freshOfflineContexts": 2,
+      "httpRequests": 0,
+      "pageErrors": 0,
+      "sourceSha256": "6a27a500e8c33a21a4d07437176769583d6a1ee5b4f24c48cbfda8f78cd9664e",
+      "runtimeSha256": "5171e0c7f3731fe93a61877fbe1f7d4b0171d6e6a232f27d9989a4041445aab5",
+      "scope": "Canonical packager with both final assets; ordinary mouse Add > Text hit-testing and new-text click-out/Escape with one undo/redo. Independent suite, not an additive aesthetic score."
+    }
+  }
+}

@@ -2,6 +2,7 @@
 import argparse, json, math
 from pathlib import Path
 from collections import defaultdict
+from audit_coverage import chart_coverage
 SUPPORTED={'line','bar','column','pie','doughnut','area','scatter','table_chart','waterfall','dumbbell','bullet','combo','distribution','bump','gantt','radar','heatmap','funnel','pareto','sankey','treemap','butterfly','gauge','histogram','bubble','matrix2x2','progress','sunburst','stacked','calendar_heat','candlestick','parallel','violin','ridgeline','jitter','stream','pictorial','spectrum','waffle','chord'}
 def finite(v):return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
 def luminance(hexv):
@@ -20,6 +21,9 @@ def semantic_checks(spec):
    issues.append({'code':'invalid_semantic_boolean','severity':'error','message':f'semantic_contract.{key} must be a boolean or null (unknown).'})
  if 'normalized' in spec and type(spec['normalized']) is not bool:
   issues.append({'code':'invalid_semantic_boolean','severity':'error','message':'normalized must be a boolean.'})
+ if 'period_comparison' in contract:
+  from period_comparison import check_period_comparison
+  issues.extend(check_period_comparison(contract['period_comparison']))
  task=contract.get('task',spec.get('task'));kind=spec.get('kind')
  target=kind in ('progress','gauge') or (kind in ('doughnut','bullet') and task=='target')
  normalized=contract.get('normalized') is True or spec.get('normalized') is True
@@ -45,6 +49,8 @@ def audit(deck):
    spec=comp.get('spec',{});kind=spec.get('kind');data=spec.get('data',{});issues=[];warnings=[]
    semantic_issues,semantic_warnings=semantic_checks(spec)
    issues.extend(semantic_issues);warnings.extend(semantic_warnings)
+   if kind in ('line','bar','column','area','scatter','pie','doughnut') and 'size' in spec and ('width' not in spec or 'height' not in spec):
+    warnings.append({'code':'native_chart_size_not_applied','severity':'warning','message':'Basic native charts use explicit width/height, not size alone; inspect real Office bounds before acceptance.'})
    if kind not in SUPPORTED:issues.append({'code':'unsupported_chart','severity':'error','message':f'Unsupported chart kind: {kind}'})
    if spec.get('gridlines','none') not in ('none','subtle','major'):issues.append({'code':'invalid_gridlines','severity':'error','message':'gridlines must be none, subtle or major'})
    if spec.get('gridlines','none')=='major':warnings.append({'code':'gridline_overuse_risk','severity':'warning','message':'Major gridlines are explicitly enabled; justify precise reading need.'})
@@ -110,7 +116,7 @@ def audit(deck):
    if kind not in ('pie','doughnut') and ratio and not 1.25<=ratio<=3.5:warnings.append({'code':'plot_aspect_ratio','severity':'warning','message':f'Chart frame aspect ratio {ratio:.2f} may be too narrow or too wide.'})
    record={'page_id':page.get('id'),'component_id':comp.get('id'),'kind':kind,'gridlines':spec.get('gridlines','none'),'status':'fail' if issues else 'warn' if warnings else 'pass','issues':issues,'warnings':warnings}
    charts.append(record);findings.extend([{'page_id':page.get('id'),'component_id':comp.get('id'),**x} for x in issues+warnings])
- return {'schema':'slide-master/chart-quality-v1','status':'fail' if any(c['status']=='fail' for c in charts) else 'warn' if any(c['status']=='warn' for c in charts) else 'pass','chart_count':len(charts),'pass_count':sum(c['status']=='pass' for c in charts),'warn_count':sum(c['status']=='warn' for c in charts),'fail_count':sum(c['status']=='fail' for c in charts),'charts':charts,'findings':findings,'limits':['Chart semantics are not verified without an explicit semantic_contract; declared flags are assertions, not independently verified evidence.','Static checks do not measure rendered text overlap, actual legibility, or whether the chosen chart is the best expression.','Series colour contrast is checked against the page background; it does not evaluate all text, gradients, transparency or rendered compositing.','Warnings require human disposition; passing does not replace blind review.']}
+ return {'coverage':chart_coverage(deck),'schema':'slide-master/chart-quality-v1','status':'fail' if any(c['status']=='fail' for c in charts) else 'warn' if any(c['status']=='warn' for c in charts) else 'pass','chart_count':len(charts),'pass_count':sum(c['status']=='pass' for c in charts),'warn_count':sum(c['status']=='warn' for c in charts),'fail_count':sum(c['status']=='fail' for c in charts),'charts':charts,'findings':findings,'limits':['Chart semantics are not verified without an explicit semantic_contract; declared flags are assertions, not independently verified evidence.','Static checks do not measure rendered text overlap, actual legibility, or whether the chosen chart is the best expression.','Series colour contrast is checked against the page background; it does not evaluate all text, gradients, transparency or rendered compositing.','Warnings require human disposition; passing does not replace blind review.']}
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('source');ap.add_argument('--out');a=ap.parse_args();d=json.loads(Path(a.source).read_text(encoding='utf-8-sig'));r=audit(d);payload=json.dumps(r,ensure_ascii=False,indent=2);print(payload)
  if a.out:Path(a.out).write_text(payload,encoding='utf-8')

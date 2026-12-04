@@ -1,0 +1,10 @@
+{
+  "owner": "project-owner",
+  "source": {"path": "page-source.json", "sha256": "<shared source SHA-256>"},
+  "candidates": [
+    {"id": "A", "layout": "宽幅主图", "reading_entry": "图中的比较", "source_sha256": "<shared source SHA-256>", "render": {"path": "A.png", "sha256": "<A SHA-256>"}},
+    {"id": "B", "layout": "编辑主栏", "reading_entry": "左栏结论", "source_sha256": "<shared source SHA-256>", "render": {"path": "B.png", "sha256": "<B SHA-256>"}},
+    {"id": "C", "layout": "通栏证据", "reading_entry": "证据里的分组", "source_sha256": "<shared source SHA-256>", "render": {"path": "C.png", "sha256": "<C SHA-256>"}}
+  ],
+  "choice": null
+}

@@ -12,14 +12,14 @@
 ## 每次修改 Skill 后的验收清单
 
 1. **调用关系**：检查 `SKILL.md`、rules、references、schemas、examples、scripts 的相互引用是否自洽，无断链。
-2. **运行时独立性**：搜索运行时文件，不得有外部 PPT Skill 的必经路由、导入、命令或后端引用；外部来源只可保留在 `source-register.md` 的离线研究部分。
+2. **运行时独立性**：搜索运行时文件，不得有外部 PPT Skill 的必经路由、导入、命令或后端引用；研究与许可由项目资料归档，制作规则写在相应职责章节。
 3. **回归测试**：混用 unittest 类与顶层测试函数，单跑 unittest discover 会漏掉函数式测试；逐个执行 `scripts/test_*.py` 并保存退出码，相关修改另跑定向回归。运行 `scripts/preflight.py`、`scripts/test_tools.py`、`scripts/test_advanced_charts.py`、`scripts/test_chart_quality.py`、`scripts/test_workflow_gate.py`、`scripts/test_validate_scene.py`、`scripts/test_impact_report.py` 和相关 PPTX 审计回归。
 4. **冒烟样例**：至少用一个含原生图表和一个含逻辑图的样例，走通本技能内部生产路线。
 5. **证据分离**：独立评审、Office 实测和用户审美接受分别记录；不得以测试数量或规则数量宣称市场领先。
 
 ## 运行时独立性硬规则
 
-生产任务只执行本 Skill 的入口、规则、references、schemas、examples 和 scripts。不得调用、导入、依赖、handoff 或路由到任何其他 PPT Skill，包括 ppt-master、slide-maker、QIFEI、huashu-design、frontend-slides、codex-ppt、SlideMuse 等。它们只可在技能研发阶段离线阅读，方法经许可核对后由本 Skill 原创实现。
+生产任务只执行本 Skill 的入口、规则、references、schemas、examples 和 scripts。不得调用、导入、依赖、handoff 或路由到任何其他 PPT Skill。沿实际问题独立组织版式、图表与验证方法。
 
 Python、python-pptx、Pillow、浏览器、PowerPoint/Office 和 ImageGen 是本 Skill 直接使用的通用实现工具，不是其他 Skill。
 

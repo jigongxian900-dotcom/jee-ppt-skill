@@ -15,6 +15,19 @@ class CircularPreviewTests(unittest.TestCase):
   self.assertEqual(sum(c[0]=='C' for c in ops[0]['commands']),16);path_commands(ops[0])
  def test_pie_closes_to_center(self):
   ops=_chart_ops(self.spec('pie',[1,1]),[0,0]);self.assertEqual(ops[0]['commands'][-2],['L',247.5,250.0])
+ def test_two_doughnut_rings_are_concentric_and_independently_scaled(self):
+  spec=self.spec(vals=[2,0])
+  spec['data']['series'].append(dict(name='second',values=[0,1]))
+  inner,outer=_chart_ops(spec,[0,0])
+  self.assertEqual(inner['id'],'ring-0-sector-0')
+  self.assertEqual(outer['id'],'ring-1-sector-1')
+  self.assertEqual(inner['commands'][0],['M',247.5,64.375])
+  self.assertEqual(outer['commands'][0][0],'M')
+  self.assertAlmostEqual(outer['commands'][0][1],247.5)
+  self.assertAlmostEqual(outer['commands'][0][2],2.5)
+  self.assertEqual(sum(c[0]=='C' for c in outer['commands']),16)
+  spec['kind']='pie'
+  with self.assertRaises(ValueError):_chart_ops(spec,[0,0])
  def test_invalid_data_rejected(self):
   for vals in ([0,0],[-1,2],[float('nan'),2]):
    with self.assertRaises(ValueError):_chart_ops(self.spec(vals=vals),[0,0])

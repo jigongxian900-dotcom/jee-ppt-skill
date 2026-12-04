@@ -5,6 +5,11 @@ class ChartQualityTests(unittest.TestCase):
  def deck(self,spec):return {'pages':[{'id':'p','components':[{'id':'c','type':'chart','spec':spec}]}]}
  def test_waterfall_reconciles(self):
   r=audit(self.deck({'kind':'waterfall','title':'Bridge','data':{'start':100,'changes':[{'name':'A','value':20},{'name':'B','value':-5}],'end':115}}));self.assertEqual(r['status'],'pass')
+ def test_native_size_alias_warns_without_explicit_dimensions(self):
+  spec={'kind':'bar','size':[900,250],'data':{'categories':['A'],'series':[{'name':'S','values':[1]}]}}
+  self.assertTrue(any(f['code']=='native_chart_size_not_applied' for f in audit(self.deck(spec))['findings']))
+  spec.update(width=900,height=250)
+  self.assertFalse(any(f['code']=='native_chart_size_not_applied' for f in audit(self.deck(spec))['findings']))
  def test_waterfall_mismatch_fails(self):
   r=audit(self.deck({'kind':'waterfall','title':'Bridge','data':{'start':100,'changes':[{'name':'A','value':20}],'end':125}}));self.assertEqual(r['status'],'fail')
  def test_combo_requires_two_axes(self):

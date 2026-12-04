@@ -1,0 +1,2058 @@
+{
+  "kind": "source-reference-library",
+  "repository": "https://github.com/ara-mkr/claude-artisan",
+  "commit": "ae6d3add319e7be885f8b02fc0feec8085b0bfc1",
+  "catalog_count": 224,
+  "category_counts": {
+    "historical": 40,
+    "brutalist": 8,
+    "minimal-organic": 17,
+    "morphism": 9,
+    "glass": 7,
+    "flat-platform": 24,
+    "retrofuturism": 33,
+    "texture": 32,
+    "niche": 54
+  },
+  "catalog_sha256": "489556b3ee1a0d120c5a9a3293eea5d5bc58706bb8dff5aef6ac1400cc4c39ac",
+  "scope": "source catalog plus 224 scoped reference cards; no upstream executable code or assets",
+  "representative_source_reads": [
+    "bauhaus",
+    "brutalism",
+    "neubrutalism",
+    "swiss-design",
+    "editorial-layout",
+    "kinetic-typography"
+  ],
+  "rendered_presentation_styles": [],
+  "section_names": [
+    "Accessibility corrections",
+    "Accessibility corrections (required)",
+    "Defining traits",
+    "Distinguish from adjacent styles",
+    "Do",
+    "Do not",
+    "Don't",
+    "Don't confuse this with…",
+    "Signature move(s)",
+    "Signature system"
+  ],
+  "cards": [
+    {
+      "slug": "afrofuturism",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/afrofuturism.md",
+      "source_sha256": "bf6ee8edf5ce968b5fd9e9b7cf721fae7e89541092bd277a6d56c73ccdee1625",
+      "card_path": "cards/afrofuturism.md",
+      "card_sha256": "0f3c875b0f96f2b7c0c68e644a13771b914311decb359e37b8afc6b19ebc3156",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "film-noir",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/film-noir.md",
+      "source_sha256": "fd3a8ac96b8d5d3f55053350dbbb2d6939038c2336af192023d280ca34ca18ba",
+      "card_path": "cards/film-noir.md",
+      "card_sha256": "cad6e6e1f11c4937b30b271387afe6ef4e24015a0262da4cea7c7a5f06bcb73e",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "islamic-geometric",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/islamic-geometric.md",
+      "source_sha256": "57a8c39c1d1e629a8653ec834aba847f198c8ef345fcf1e96a19e9010bca88f9",
+      "card_path": "cards/islamic-geometric.md",
+      "card_sha256": "0a4e728ff7d8acb069459bc00decc5f6e2be058c7fc1c7e60d9e55efca18b672",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "kinetic-typography",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/kinetic-typography.md",
+      "source_sha256": "ba77ac9396109acba083fe205c255b858f1b55d0fd9f75c36411701385d9490b",
+      "card_path": "cards/kinetic-typography.md",
+      "card_sha256": "e7c86595a99849913a2842e5b14d266cd8a04d852365f5b8b4c7286ce6f36755",
+      "review": "representative_source_read"
+    },
+    {
+      "slug": "lowrider",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/lowrider.md",
+      "source_sha256": "2b62f54869eec9a39c7b0281c0f594b1944efd2df40ea912b45fba9e9948eb7f",
+      "card_path": "cards/lowrider.md",
+      "card_sha256": "352c7e37c47ef10a1f5f6371a94a3a50a269191092c8287384ef279963f5d3e0",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "monastic-minimalism",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/monastic-minimalism.md",
+      "source_sha256": "6b548196c28bd4ed8b7391a365dedf0811c358f431f51fd39f3db60cd3cac13b",
+      "card_path": "cards/monastic-minimalism.md",
+      "card_sha256": "dae8b957539cd8b1229b656a07aa6dae69005329e48356aff7b36b71d61c29d7",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "space-western",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/space-western.md",
+      "source_sha256": "5ade724b71680f1bc0996c5b1920cb0f8ad15e7f47eff2eceac90c9ac2342aec",
+      "card_path": "cards/space-western.md",
+      "card_sha256": "ca23274f65bebc937628a85e2b890d9de8255deeb7aecc92425df709b405da6d",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "fantasy-cartography",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/fantasy-cartography.md",
+      "source_sha256": "0da7f960729b5f2e954c8a29b3325923f650b709150d9a48be2d56738f31e94b",
+      "card_path": "cards/fantasy-cartography.md",
+      "card_sha256": "1264b6b2369752c24103d8f5cad2cf8a55ab8c81c24c1890b6b0b892985398eb",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cyber-sigilism",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cyber-sigilism.md",
+      "source_sha256": "ebf134dd0d89ecdab46f4de71fe7808f8aa4c7a3946bf7ff99730136150e6371",
+      "card_path": "cards/cyber-sigilism.md",
+      "card_sha256": "091e0e481a493f677a6cc2ca20f94c751350c690fe5dc229a7a18489ada81032",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "e-ink-editorial",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/e-ink-editorial.md",
+      "source_sha256": "b6b6586a953ef55c2c04e5812f9a0d9d1322633901c4db52351563aff34892d3",
+      "card_path": "cards/e-ink-editorial.md",
+      "card_sha256": "9a984298298cd75aac021e0bb82dd621af3e02a70b66241123cc64a08409cac2",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "skeuomorphism",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/skeuomorphism.md",
+      "source_sha256": "67e45a6bc4005347b372930089c051c2ad1f9df51b2947aee1996643b00f14d1",
+      "card_path": "cards/skeuomorphism.md",
+      "card_sha256": "7c3a30abca87c8eab21fdd89771a87abc9c820988b408118f32fa1130f9fcd6c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "neumorphism",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/neumorphism.md",
+      "source_sha256": "f7c8a49349b0f2828ecc24451ad0aaf55e2343d7dd32e3433e1e9f1c2a4bceb3",
+      "card_path": "cards/neumorphism.md",
+      "card_sha256": "4651b25b20b5132ad840935ac1e725cf90e8d6976f21a12c5136e9fb9b15c7b4",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "claymorphism",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/claymorphism.md",
+      "source_sha256": "cdbc2f565e8cd1fb7302edc5989b9c813f993012c032de70922949eeb13d4085",
+      "card_path": "cards/claymorphism.md",
+      "card_sha256": "734a68cefd087ec335aff5bba17639a2c32db811d1b8453bd6f85593a509247e",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "flat-2",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/flat-2.md",
+      "source_sha256": "57549c396ed5ad18ed75f74f2b3d14ce81fbea3845839c4695adeea3ef52d3bf",
+      "card_path": "cards/flat-2.md",
+      "card_sha256": "999cb21c18e3610541e44461357d8eadbd13b0534cd74ddca75ff27cad3f5c61",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "aurora-ui",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/aurora-ui.md",
+      "source_sha256": "f267f58939c5c9db4161f2dfb96159a8cab6e7124e17cd24d8e69a60ce967395",
+      "card_path": "cards/aurora-ui.md",
+      "card_sha256": "b1fab5a47521931b3611c72a8ebd425329d144e4df78ef86546596fa03e6b352",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "mesh-gradient",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/mesh-gradient.md",
+      "source_sha256": "acbebd850fa7f33076e7cf8652df8b2d1f06be83f8aa029f3724176c081434bd",
+      "card_path": "cards/mesh-gradient.md",
+      "card_sha256": "80b9ca185182e3c0297856ec356626eb53695dfb9694d7a9ed81d63bf901a344",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "soft-3d",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/soft-3d.md",
+      "source_sha256": "04863dffe658420b1802da3ba9b498421e63f6712f1f76f926165d3ce961555f",
+      "card_path": "cards/soft-3d.md",
+      "card_sha256": "bd1c50fa8fd480478a72df204b4103f7e6e7ab06f2b6efc0a7e3613f5597ee3b",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "realism-ui",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/realism-ui.md",
+      "source_sha256": "08820dc42b3685a2d2423b0516359431f530fc2ca89fa2cb9ecb9d3cf395d4ed",
+      "card_path": "cards/realism-ui.md",
+      "card_sha256": "a88eccbcb69d4b054e78cc643e7a2278df28b1bf0ae517b44ad5e4b24dae5b11",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "emboss-deboss",
+      "category": "morphism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/emboss-deboss.md",
+      "source_sha256": "a242ad13becf8347d24ba9f1e195a8db129745970d53142a0b58df711d8c1856",
+      "card_path": "cards/emboss-deboss.md",
+      "card_sha256": "fc7f60c8d2a3c3a87b9bab2a55ae69909aff004898328aab167001aae0ecafbd",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "glassmorphism",
+      "category": "glass",
+      "source_path": "design-language/references/00-flagship-implementation-specs/glassmorphism.md",
+      "source_sha256": "103b1b39fa3355116ce96e9117b703903b195a5ce0df3f8c563a1c01fc96c794",
+      "card_path": "cards/glassmorphism.md",
+      "card_sha256": "aa009848f790e2870433465f49d9ec636c71336cf30d1bed8b79b1c102864e1b",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "liquid-glass",
+      "category": "glass",
+      "source_path": "design-language/references/00-flagship-implementation-specs/liquid-glass.md",
+      "source_sha256": "71d74da6a93ff4a91268b03b1a7d71c5b5651ba59185e493276e8af43921e524",
+      "card_path": "cards/liquid-glass.md",
+      "card_sha256": "09cd26535a0aca002d351203e76ada011df9e38915a0b12eb035a5c9c71dd4ee",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "aero-glass",
+      "category": "glass",
+      "source_path": "design-language/references/00-flagship-implementation-specs/aero-glass.md",
+      "source_sha256": "b74549ba5b64aca1ecc3cf19a452fb8941cc2fc666ff5770a979f2ac60681ad9",
+      "card_path": "cards/aero-glass.md",
+      "card_sha256": "0d7a7901e6e94e9bf7283f0e098a70daef87f7b10d21a6164e63a99e197a0280",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "acrylic-fluent",
+      "category": "glass",
+      "source_path": "design-language/references/00-flagship-implementation-specs/acrylic-fluent.md",
+      "source_sha256": "fcc95009ddfa8e43e985ac5e513547811ebbe91b404f98d490197d3a77f32d46",
+      "card_path": "cards/acrylic-fluent.md",
+      "card_sha256": "3ccd1d24820559331fa2d7429cc11d63d2024bd43379d98d4cfba47e77a4db65",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "macos-vibrancy",
+      "category": "glass",
+      "source_path": "design-language/references/00-flagship-implementation-specs/macos-vibrancy.md",
+      "source_sha256": "c57356b51ecdb89e035590aedb8694bc0011b0a437fe30de49c47e96d7e3463c",
+      "card_path": "cards/macos-vibrancy.md",
+      "card_sha256": "16ea1ecf9ca92697ec87cea67e58ac33ee5f1f836649892d03d51e5a5cde6cf3",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "frosted-glass",
+      "category": "glass",
+      "source_path": "design-language/references/00-flagship-implementation-specs/frosted-glass.md",
+      "source_sha256": "2d3d01465c0527fbb2478913d094e30ec735b6f0882263d1cc990d45494b8be3",
+      "card_path": "cards/frosted-glass.md",
+      "card_sha256": "dc80acc5aea86295809fd9ee4a2de7faee1168cd10d4e4161bb8677652f23c6c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "brutalism",
+      "category": "brutalist",
+      "source_path": "design-language/references/00-flagship-implementation-specs/brutalism.md",
+      "source_sha256": "c72d8a907f7e37ee54414353ebb92bdf025e96cf26fc104a7970ba10da7ee49c",
+      "card_path": "cards/brutalism.md",
+      "card_sha256": "99f498e1ce01cbf5c423a762a48aea43117a02a3de761be4175ff74cfb9a7cd2",
+      "review": "representative_source_read"
+    },
+    {
+      "slug": "neubrutalism",
+      "category": "brutalist",
+      "source_path": "design-language/references/00-flagship-implementation-specs/neubrutalism.md",
+      "source_sha256": "69046e0e720e871a73c45438a74b6a028f6e7513a0cd878bdb43a34db17e3885",
+      "card_path": "cards/neubrutalism.md",
+      "card_sha256": "104c332ee22a7455967c7e64a3c3a214ef3f17b4ef5e0ba1a91192d7259285bc",
+      "review": "representative_source_read"
+    },
+    {
+      "slug": "anti-design",
+      "category": "brutalist",
+      "source_path": "design-language/references/00-flagship-implementation-specs/anti-design.md",
+      "source_sha256": "2ced58dad5bf1c653ee0bd7fa7d297945e65bdb2e838cbf6299f7495d0b04797",
+      "card_path": "cards/anti-design.md",
+      "card_sha256": "87f83f38735d347fb8f85467bcea7aa077eafef89eaec680333a996859db3ece",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "swiss-punk",
+      "category": "brutalist",
+      "source_path": "design-language/references/00-flagship-implementation-specs/swiss-punk.md",
+      "source_sha256": "c7e34ce91d3b0c4a218c11a92b0464388c11d6e0ec2f5a91a3d21cdfe9a5cdbf",
+      "card_path": "cards/swiss-punk.md",
+      "card_sha256": "0ac6cea3b60432a492bfd4e91b8796297b16f154061c9eca0017dd93e6cc9290",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "grunge",
+      "category": "brutalist",
+      "source_path": "design-language/references/00-flagship-implementation-specs/grunge.md",
+      "source_sha256": "8c0f4ac2c679bdac78d8f73b6688d5cf6e6108e530eadc1fdc7bf7c6cfc12bc7",
+      "card_path": "cards/grunge.md",
+      "card_sha256": "ba165d370c59c49b3553941498c895ad03266930310ef678fcacec85c0bfc2a0",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "raw-html",
+      "category": "brutalist",
+      "source_path": "design-language/references/00-flagship-implementation-specs/raw-html.md",
+      "source_sha256": "43a2a881d472a56e13add068afb0de28fa9f5e7de6a74dbc9f9a8e50cb02c539",
+      "card_path": "cards/raw-html.md",
+      "card_sha256": "9ceccf68560f9feba73ae47870633e88c7d142c0da063b059809c7643269c9c6",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "deconstructivism",
+      "category": "brutalist",
+      "source_path": "design-language/references/00-flagship-implementation-specs/deconstructivism.md",
+      "source_sha256": "0af569c979d57ef6dd3fdb0af6202914d301eb29420d58a910311267774831bb",
+      "card_path": "cards/deconstructivism.md",
+      "card_sha256": "020c3c60ace297a1fcef32cd6c50ce41b5a1f03a5cfe4138a15d77dec0a18744",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "dadaist-web",
+      "category": "brutalist",
+      "source_path": "design-language/references/00-flagship-implementation-specs/dadaist-web.md",
+      "source_sha256": "fe1a0a69db09652bc82c07a71fbfb069c0940303a8df2075c1ccda0f39de2508",
+      "card_path": "cards/dadaist-web.md",
+      "card_sha256": "7c2acdefad4448816bb60a81fd0e1b7851e65aaf6292ef0b958e5cec0533e58e",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "flat-design",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/flat-design.md",
+      "source_sha256": "8977fba57ed378ce21200d55fb56715c5611090649aec766df8f58e4f89b3f04",
+      "card_path": "cards/flat-design.md",
+      "card_sha256": "d4c5f4115614bf050b2da408dbcf9fb62a98e42fbd62a74a97657847def55d45",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "metro",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/metro.md",
+      "source_sha256": "52f9a8b879f289f2a36ccaa29bfa6a91ead7f159e05f84e3b3ff6e920ed1c113",
+      "card_path": "cards/metro.md",
+      "card_sha256": "dae00d09c9d29120673f251647dc7f85bc9e0ab4ac32e1c8e24da1362f105b14",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "material-design",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/material-design.md",
+      "source_sha256": "1109aecc7573626e507009e6f05f6fe5e96e013df8b76ea9d00834fcdf764942",
+      "card_path": "cards/material-design.md",
+      "card_sha256": "2cd4aa4299d4742f73ea011a010c1afc05ed196d7097e2e732970df0be9f8525",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "material-design-3",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/material-design-3.md",
+      "source_sha256": "61991c0bf9ac631265e3bc968fb366a1c50b5a97ea6a88bca4eadda5a5116c5c",
+      "card_path": "cards/material-design-3.md",
+      "card_sha256": "8bfd410d78b0895416b35544664f0923fc65856b0b0d49d3de20750c338982ba",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "fluent-design-2",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/fluent-design-2.md",
+      "source_sha256": "d50f1e5a8b30b795f30c31cc7b4be21d7ee11402e00069d0c3dd957b3511b3e4",
+      "card_path": "cards/fluent-design-2.md",
+      "card_sha256": "0d932d3e9335593759aa8af1856e100234577c863ce62bc3ac2f8e2b1e2efa74",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "carbon-design",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/carbon-design.md",
+      "source_sha256": "a50dc3d8281e9d46b4788823496b6d99d1c3c6a31014df876e265abaa843df78",
+      "card_path": "cards/carbon-design.md",
+      "card_sha256": "9898029530468a8638bb7a186411971ead36e22a769b437651a76f5173cce05a",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "ant-design",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/ant-design.md",
+      "source_sha256": "43802a12624ef840ee2995e3ecbe54e0ecfea990b7736dfaf70f32948ea0910a",
+      "card_path": "cards/ant-design.md",
+      "card_sha256": "93112130eb213d98c95a31e4ce643cc41199294d7b17274c21a3b24921e8c089",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "polaris",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/polaris.md",
+      "source_sha256": "7c48ceb473d855a51371d2205a124b420df1ef52a033230a2e527f29d5532971",
+      "card_path": "cards/polaris.md",
+      "card_sha256": "8318204f8fe5b7fbc40f9aa42d36c5b3ab03629ea469d0e0c07c0fba0ef21a59",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "lightning-design",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/lightning-design.md",
+      "source_sha256": "634017120e77f3a67255b2c610552115c69d1e9c7db3a8cd4b4aba095245a001",
+      "card_path": "cards/lightning-design.md",
+      "card_sha256": "dc5d72628f74c807e00144641815264d1accd72f5fa194b780cc212229aa04b9",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "atlassian-design",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/atlassian-design.md",
+      "source_sha256": "2df64799d386832c6780acd3ec6fddccc0291a0fde9bf639f6cb41535dc7c15b",
+      "card_path": "cards/atlassian-design.md",
+      "card_sha256": "e4ba99e9909909960d720b4224a1105aab0fa0471dde7ee810cf45b1a210e764",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "apple-hig",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/apple-hig.md",
+      "source_sha256": "d58588730a49cd7664fdb67fa660aa0896e536e31f6d5ef74d7ab463d9ee171e",
+      "card_path": "cards/apple-hig.md",
+      "card_sha256": "5b762d3d0cfefecd801a45cd46c679df9d17cad21fe1e50d93faf5eec8393738",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "base-web",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/base-web.md",
+      "source_sha256": "0b2147fdafb000540126fc15ad7ccffe6c04f47837bff5c0b2f615753179df10",
+      "card_path": "cards/base-web.md",
+      "card_sha256": "256c779c7904551309e4d1b45211c2dee7ccc79b27b042d39be98a3c16d1bb1f",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "primer",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/primer.md",
+      "source_sha256": "17daafd94db7b93e30e4fe0029555ab38e7f57504093c77ee33062fb947b5ad7",
+      "card_path": "cards/primer.md",
+      "card_sha256": "1197d1a9bcc56bf90dd7ca07befae0bee95db36e714fb0a5f33c3b053870792d",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "uswds",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/uswds.md",
+      "source_sha256": "986ac8d262ed28faeec431b281cfe67d9637b505a2472ca8d943ae962f20e0d8",
+      "card_path": "cards/uswds.md",
+      "card_sha256": "e74d194f78811a33594d1dc536490c88e20c990f6e304d39c455574a3206d865",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "govuk-design",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/govuk-design.md",
+      "source_sha256": "d7a7e42bb2622dcc66c989a674f813cf5a67c1579421dbf2d7debadfc60ac790",
+      "card_path": "cards/govuk-design.md",
+      "card_sha256": "88e42ceb989122998537bb7598bf85ebad352e123f1686997bf17ac7b6e58d0f",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "spectrum",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/spectrum.md",
+      "source_sha256": "3b274fa9dfcfe201e41657c760c1def94651c7e3e17c49a5e29d46a7b300c8e6",
+      "card_path": "cards/spectrum.md",
+      "card_sha256": "94a181f67050611e7dec6dcdf72bc4b720b4851334b71a97890bb637ca3c6b20",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "bauhaus",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/bauhaus.md",
+      "source_sha256": "bce6dda034c7e692eade2fe8f9a54c42de46f828fde33f3c73243dd8549ebced",
+      "card_path": "cards/bauhaus.md",
+      "card_sha256": "e10538dc37997b6ccc67ee51205d238731ef8d041a55719c57fd14124fd91712",
+      "review": "representative_source_read"
+    },
+    {
+      "slug": "swiss-design",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/swiss-design.md",
+      "source_sha256": "37a90770adcdbc1890a559b811bcfbe9debac698497c0fce6458bbb63a6b4d28",
+      "card_path": "cards/swiss-design.md",
+      "card_sha256": "9781f9c68f819b2c2bdd021205715228b6e76bec10d7f3903684a57aaf3541f7",
+      "review": "representative_source_read"
+    },
+    {
+      "slug": "de-stijl",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/de-stijl.md",
+      "source_sha256": "470759001189cf0238ccdc3fb11c901d400c5c0011907d9dd1c000d89cbe1030",
+      "card_path": "cards/de-stijl.md",
+      "card_sha256": "b491cc0763571c48c9404322f9139dfe18a6b8c12b6ca5c4a7542a04cb6c5b33",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "constructivism",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/constructivism.md",
+      "source_sha256": "f53ce7aee9642695f69c0e3b1db5b827b8d27ab3761a4a5bae26b159a0322a95",
+      "card_path": "cards/constructivism.md",
+      "card_sha256": "36025ae4950cf7c1468aa4c8dbbe298d0882417df8bc37806a5d69d9418c60fb",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "suprematism",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/suprematism.md",
+      "source_sha256": "d47e0f6bc768f198a6a73347fef3ae579b4dac28612f93e23a37a700c050b203",
+      "card_path": "cards/suprematism.md",
+      "card_sha256": "e41acf0f9f6e461de32d5175552d69a1a09d22e0e95acf3ca2aa4742779d2361",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "art-deco",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/art-deco.md",
+      "source_sha256": "636fef653254ed0766e24f394db7a737f5360b22baa50cba98dc94069b12381f",
+      "card_path": "cards/art-deco.md",
+      "card_sha256": "0e6f37fecfc5bea23d96d7793164cbf5b6bd01f54b6d498e10a1ae7ed53a1490",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "art-nouveau",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/art-nouveau.md",
+      "source_sha256": "9e6a9eac9eee8fd44e02dcc9e0a8a45cfea1ed9cf7ae53c76bff494d9762b88b",
+      "card_path": "cards/art-nouveau.md",
+      "card_sha256": "4c391f2763ada833ca3fa12391217531096d84bf1eaf8f1f0cd1fca154cdf2ff",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "memphis-design",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/memphis-design.md",
+      "source_sha256": "287550bce59efe1f2631d9d8937934faf4f3bfbe840e8351bfeca34a159ee1cb",
+      "card_path": "cards/memphis-design.md",
+      "card_sha256": "0a1855d2132a7b6bbd61db2f10fde294019d7d5dfd3f353a1e99c1ce91a9e647",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "postmodernism",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/postmodernism.md",
+      "source_sha256": "d31338e57c6de1078ba6c98e4088d49c01eecbf729efaeb7a9a97cbcd1c2d4b2",
+      "card_path": "cards/postmodernism.md",
+      "card_sha256": "5717c152a8f78030ff14e26ff0c4b00de3ae1e628981caa0c2c437816ffcf4fa",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "pop-art",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/pop-art.md",
+      "source_sha256": "d4570789e1a3db8ecec7b0807791efe7601ae28d9b6b3d6b9b470d688680123c",
+      "card_path": "cards/pop-art.md",
+      "card_sha256": "f72dbbf0d9b276145e89e2041aa66a9da842b191c86ba21cdb5afbab2c5e4fe0",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "op-art",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/op-art.md",
+      "source_sha256": "8a91809842f438de740efbcc8bd5ede968ff8a67b65efc5d09eb8fbdcd0d08fd",
+      "card_path": "cards/op-art.md",
+      "card_sha256": "eed415f1904a8aafa0293eaa578be42c4c62d6959b9c23f87fe5c2bfc123a82e",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "dada",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/dada.md",
+      "source_sha256": "0136e3ec990b17b5f758bc34ca93a52a059ff17d3eb887086db8f3b03452896e",
+      "card_path": "cards/dada.md",
+      "card_sha256": "93bd75c76d51be5d288436fe526e1a84653d1cf48f5eb45aaa2e08f5317c8602",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "futurism-italian",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/futurism-italian.md",
+      "source_sha256": "ca8397a8af2a9528c7c6974971f071cd6dd62c5a2d4fdb3c2d5741ef2fc30707",
+      "card_path": "cards/futurism-italian.md",
+      "card_sha256": "327fd386fd08a3563ad8fa7ec2dfcb0cf6523d7802b66d8dd0890284ceb1333b",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "psychedelic",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/psychedelic.md",
+      "source_sha256": "65857c07e6875ec64992ddbfbf04b7310bfbbb0a7d3977bfa91f445502870f3e",
+      "card_path": "cards/psychedelic.md",
+      "card_sha256": "24846a74747482013ae4b6dfa05a50ec763a5def26017e3b57ab577ce4b26311",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "arts-and-crafts",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/arts-and-crafts.md",
+      "source_sha256": "c679902e9601ce54ac9c9db5ef31283ca0f6661594a2f768910bad04e0bd6a84",
+      "card_path": "cards/arts-and-crafts.md",
+      "card_sha256": "3fed1375896e4f0f587f8c7870e1d98d5cff75cb41237e50ece8271bfaa1a38a",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "victorian",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/victorian.md",
+      "source_sha256": "35a4cc823ea9a7e3a982a3a4f98b8f3e8a12ceb53fee725722fe4213fd940613",
+      "card_path": "cards/victorian.md",
+      "card_sha256": "1d762a955b91886dbe2732e022d5711259e7d3b74154216381f4fdc4becf2827",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "mid-century-modern",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/mid-century-modern.md",
+      "source_sha256": "aa0439d0ad1b31ebae26f8a660407244485edbc65c08ce0a5f491c4267c922cf",
+      "card_path": "cards/mid-century-modern.md",
+      "card_sha256": "7f97473cfdc28caf78a7c55330ca8b79d51230e32465d18db7009cf7112b3020",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "streamline-moderne",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/streamline-moderne.md",
+      "source_sha256": "77dea5bfd520891f70bf205055a04a949d5a4c95d078b942bb9ed9248ee1fb06",
+      "card_path": "cards/streamline-moderne.md",
+      "card_sha256": "9fb4920c8cff9a54bd0689ab79b239e00824681dd8077aa5dc320e1012068d7c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "vienna-secession",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/vienna-secession.md",
+      "source_sha256": "1279c87ce0e0ab0dab2e6bab24741087a1fd1abdc6ac1cfc077ceb6cf5edd9cd",
+      "card_path": "cards/vienna-secession.md",
+      "card_sha256": "6166ba0d09866e60256a07ba08f858187c5d0176923e912c801888c63c0f7951",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "punk-zine",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/punk-zine.md",
+      "source_sha256": "620e6271a5d7b92045c742edcbae4551655d4cf3909a49a9b6eda2e78d6ed097",
+      "card_path": "cards/punk-zine.md",
+      "card_sha256": "2bdcd25fa23700e743d1375efd8bcabb96c30f12bcf81edfe58c4131278382d3",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "wpa-poster",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/wpa-poster.md",
+      "source_sha256": "700181ddf8bb488f43bb24983cc4c7339618855769673639273bd164832c1917",
+      "card_path": "cards/wpa-poster.md",
+      "card_sha256": "4957242afeede56192805f502da0d6194dfa0c2f16d3c161e0b8c13dfea1e50a",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cyberpunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cyberpunk.md",
+      "source_sha256": "c8c3271fcde2ef4cf55a7da02a7d01a6cd89aea19faab8720f49692295511e04",
+      "card_path": "cards/cyberpunk.md",
+      "card_sha256": "e194bc56a61fc286e58ed00b0c54a4dbaa02070c257d80c2f0b9c941f3e93258",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "solarpunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/solarpunk.md",
+      "source_sha256": "ff577d0fc1a60b4cb6b7b7d5deb460acde0625dc6f48312bd2f8a264dac997e7",
+      "card_path": "cards/solarpunk.md",
+      "card_sha256": "1794ac323927ad84ed5df7287fe39feb83abfd6ac9f6269646a59ebede5c10bb",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "steampunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/steampunk.md",
+      "source_sha256": "105382965fd8127eaac17e9d84e9ed1e565585bf95921b771a24eecdc9d00daa",
+      "card_path": "cards/steampunk.md",
+      "card_sha256": "c0257686ee7f827581bd4159b9267330960a50a7a79bcaac440f9c2444ce41c8",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "dieselpunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/dieselpunk.md",
+      "source_sha256": "54a6c09724abc2ecc9ac66e7b51c1cad630f1800c5ad453230d4c03e1f6c8b08",
+      "card_path": "cards/dieselpunk.md",
+      "card_sha256": "ae4b04b48b96ac8dae2e14317b3955ae4e52443e5318c4c2c99b5bf49d2d867c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "atompunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/atompunk.md",
+      "source_sha256": "a53c2b9d36e81f90c866bca9f66847644d828c149950c3344e365474b5d6ca32",
+      "card_path": "cards/atompunk.md",
+      "card_sha256": "80993253a84e923822436c6f2d6def3e4414e5c4e2b9fa98a9bed18923b53887",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cassette-futurism",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cassette-futurism.md",
+      "source_sha256": "4b69abb3d80fd9595a5a924bd0b5e3622f0ea90303751c2a98103fb66e1c7dc0",
+      "card_path": "cards/cassette-futurism.md",
+      "card_sha256": "cbb4a6b9d20d71be223322b483f8287162a44d78a13fa7b2f91c6c67431b18ad",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "biopunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/biopunk.md",
+      "source_sha256": "353f425e94a25d9225ba7ee1c794dd0193a548e1bff2973ca4124d28a4ed9ba7",
+      "card_path": "cards/biopunk.md",
+      "card_sha256": "4a79719f163aca870038fa8bd5760ec65455adfc1a4e4902b601f3ed3d6d6000",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "nanopunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/nanopunk.md",
+      "source_sha256": "30fc40b7824cb9578cc23c1dda0ef082b07db4746a49eb2b151da27a6c2963d7",
+      "card_path": "cards/nanopunk.md",
+      "card_sha256": "72e3986e01b36294cea01fc346e58143c4f9734f22fd982d84f9f1c12869dd0a",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "y2k-futurism",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/y2k-futurism.md",
+      "source_sha256": "b970a1b82b5d75a36a1b5ab13eee69fb9781a4ac5d3546c703da9f20e3751cf5",
+      "card_path": "cards/y2k-futurism.md",
+      "card_sha256": "8aa648ef168b82e7aaf4ec91d0f17a657e7cd9b9f619cea0919d40ba4b425a89",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "frutiger-aero",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/frutiger-aero.md",
+      "source_sha256": "f05e05179b07810e7fd517e969416589aeefab72a4046a242955018afd036a79",
+      "card_path": "cards/frutiger-aero.md",
+      "card_sha256": "b8df6e2e4a4595e801c935481cacfc851ee9d1cba91722d2590641365d93543d",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "vaporwave",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/vaporwave.md",
+      "source_sha256": "126da8c5eff2b78da0ac4f6dd564d0665462934cb98f95478a5a4e9a88f14bf1",
+      "card_path": "cards/vaporwave.md",
+      "card_sha256": "273d0a1130d696a07a9bc7d11ecbb8034259753371bd5eb3209b70245cf49535",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "synthwave",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/synthwave.md",
+      "source_sha256": "0aa47552a6140bed1e7a1788b72cfcbf423275f72bc39466af0697ec5522d1ca",
+      "card_path": "cards/synthwave.md",
+      "card_sha256": "ec06f8039a21d43b0b051863ac4160c9f8674cb6f463a7cae31aa07f2ff71400",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cyberprep",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cyberprep.md",
+      "source_sha256": "0f5c046f49108f9afd2fe75ec9b8dea37dda8075f8b65576a1de7c22eef4df9b",
+      "card_path": "cards/cyberprep.md",
+      "card_sha256": "a78c932ceb247400cddd750e084f45d35371f33d62bf73b32ecf5ac46727467d",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "dreampunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/dreampunk.md",
+      "source_sha256": "b0d14df0feda9316c535fda722862c61b2b043823c8e9d0684d486c6c0569333",
+      "card_path": "cards/dreampunk.md",
+      "card_sha256": "833756ed5dbe2761db65a23e723d16e9f9b044854e40c863eb4090c73ff81d86",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "raygun-gothic",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/raygun-gothic.md",
+      "source_sha256": "a8ecd5bfcf89f119316d4afc74dc8afdf6cb392e8844edc735e19eee9fc687ec",
+      "card_path": "cards/raygun-gothic.md",
+      "card_sha256": "bcc14d37d5924e0cd0d6720e71131b0b380dc2e9aed29f793dfa157d40b86865",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "googie",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/googie.md",
+      "source_sha256": "da86b0d433ce234dd14c91ab60fe7e4076b91f49f17b6adc1e174e95ec312584",
+      "card_path": "cards/googie.md",
+      "card_sha256": "a78293c5dac9007c63d793fe1d06e4588937f14c07d4ff1b04c9dd9e38071252",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "space-age",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/space-age.md",
+      "source_sha256": "a234de5defaf99d17206570379bf79338cbea2cf9aa7fc5c13841659ca3a195a",
+      "card_path": "cards/space-age.md",
+      "card_sha256": "7124e66d389e8b6f8e50c38c742d4324f9dba4762c1a17cc32221c1bb9302578",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "seapunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/seapunk.md",
+      "source_sha256": "51b46ae56506d865e71c68a19767612b8496cff2d6046cf12a5b7e135458430a",
+      "card_path": "cards/seapunk.md",
+      "card_sha256": "4df46afbb1fc1a3a67ad5d17f340b0469f54a96443b7dc4a8ee3f9a258cbeaa7",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "vectordelia",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/vectordelia.md",
+      "source_sha256": "8a9684867c5329f4755fa88a54f18d5ff15ebd1d78004ec0303b43c8951606f5",
+      "card_path": "cards/vectordelia.md",
+      "card_sha256": "a685def39403eb8af402e0c6882c6859b968b63918dec5fb91c1ee6a7b818551",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "mcbling",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/mcbling.md",
+      "source_sha256": "68d0da247ac793d88175c7d9ce05fc80e45e366f4c27b9e783f1147489365353",
+      "card_path": "cards/mcbling.md",
+      "card_sha256": "59dd0a3f6c23cd4139bbf5c7a42fce39a126d93672e247da8db91c2f3601db66",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "chromecore",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/chromecore.md",
+      "source_sha256": "98ede82bf54b89958f965a65fccc1c9e98e817bb7ed50250a07319616a53e40b",
+      "card_path": "cards/chromecore.md",
+      "card_sha256": "5fab5a25e94f92c252101607e211cdf68bf21d0b0bb96e05d42245182e111479",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "silicon-dreams",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/silicon-dreams.md",
+      "source_sha256": "f92c36cfea9aef3d385bd836a8a372318c2b4c3459b443ab0eccd3c03e62cb35",
+      "card_path": "cards/silicon-dreams.md",
+      "card_sha256": "ea612ec8b875952210b7ecde694c4fdcc08625426b2ad91497bd21097338e654",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "laserwave",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/laserwave.md",
+      "source_sha256": "0657957579848ee42f1cd7e3534f2a941fa1ea86de3467f6a767e63339a79842",
+      "card_path": "cards/laserwave.md",
+      "card_sha256": "9a1ac94b58065b67f139c537e9ecb4f5e58179b3c0fea52a4cd1e9725859ce64",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "minimalism",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/minimalism.md",
+      "source_sha256": "1c3e9138b26cafcfc0da9eec5e9172acc3fdf6de1d58f4f3955b3856329a0221",
+      "card_path": "cards/minimalism.md",
+      "card_sha256": "647b4ddc382519a8cc293710390aa23fcc9258468d10acc89b536216805aa434",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "maximalism",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/maximalism.md",
+      "source_sha256": "10db3935d966bcbc6b9594d30249ffeae22c6704b57d899b971659d351519c2f",
+      "card_path": "cards/maximalism.md",
+      "card_sha256": "3fbf3a2ff951e3c9eaf1833528d8054781f9a9a368a950260cb96b3fd29c7ff8",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "bento-grid",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/bento-grid.md",
+      "source_sha256": "24cff8679650a937b77886037666af6ba5028bdcc1d62ead360ba53fb2cf7131",
+      "card_path": "cards/bento-grid.md",
+      "card_sha256": "387f1de2212044510eafca23fa3186f19a6f302d6a278dcc9d50a3cf7b33ed27",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "organic-design",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/organic-design.md",
+      "source_sha256": "57b72fe6c8de228f94e7e8b36ca278f60293064ec05799fed797d04035afcc16",
+      "card_path": "cards/organic-design.md",
+      "card_sha256": "fafce04aab31df24cb6388eb665e7043839c7ba4b0aca371299217e6f7e9b622",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "blobmorphism",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/blobmorphism.md",
+      "source_sha256": "94e3c9a9a16cca1d595ac8387338038c95b1f9a10ce1068f21e0a684b6667942",
+      "card_path": "cards/blobmorphism.md",
+      "card_sha256": "81cf8f80667eac5e63dc9e5a0c5d54d1b57d4907a2393d19bd2600a048f18710",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "scandinavian",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/scandinavian.md",
+      "source_sha256": "bf66c1631b8757081e6a5f714976cba6b0df48622e313a6fc92bf66e2b7991f3",
+      "card_path": "cards/scandinavian.md",
+      "card_sha256": "dc38ecc4ef69203a7de72575e37557cc15861a3f6f8f748c6323a9b5449a51d1",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "japandi",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/japandi.md",
+      "source_sha256": "2d16feca0ace18c772f1439389bc0072cc8582fc8ac62bfae3af54fdaeeab27f",
+      "card_path": "cards/japandi.md",
+      "card_sha256": "a481c208ff800f9684a9ecad5b0f9928f63ad4c8b159f567fc547b0b92901072",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "zen-wabisabi",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/zen-wabisabi.md",
+      "source_sha256": "8f46c2290205ae2a738e3ed0f679443011d5bf297194fcce66f2faf06fe41648",
+      "card_path": "cards/zen-wabisabi.md",
+      "card_sha256": "9c69c75996fdf232b55ffed4ce518732a28588d32e6ed4553abe0fdfeb55b7fa",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "editorial-layout",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/editorial-layout.md",
+      "source_sha256": "0bb43c2b023f3558ccb40554d4369987e95945e6b595fa1980699a077787de37",
+      "card_path": "cards/editorial-layout.md",
+      "card_sha256": "bd84fdd6f65c1273a07af22c929062114b4cddc93a6d31f7ff746e7d0c9f7342",
+      "review": "representative_source_read"
+    },
+    {
+      "slug": "asymmetric-layout",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/asymmetric-layout.md",
+      "source_sha256": "b4cbefb38629a9e6847588e1d0f8c553c58b1ed13f838663333c99d6d94adf45",
+      "card_path": "cards/asymmetric-layout.md",
+      "card_sha256": "44dda49a313ef108388bd35efb13be7a38a3368c3d857ad4aef510a2eda46ecc",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "dark-mode",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/dark-mode.md",
+      "source_sha256": "5fbd42018f2f12e62e2b397015cece8e9f8af5f86aeef86ff61f2ef593b211bd",
+      "card_path": "cards/dark-mode.md",
+      "card_sha256": "858eb62c0d2877eae25043b07c74055dc2955dd2683ce3fde0ae48ebc16337fd",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "monochrome",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/monochrome.md",
+      "source_sha256": "53b7ef0432bba1c6de8ff61aa84b9cba07e54cfc1d7dba612fa7cabce6a9c633",
+      "card_path": "cards/monochrome.md",
+      "card_sha256": "9740b6520c945666a41d52f27dc14299566fe54639f6a7ecd27a49246b1701ae",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "editorial-brutalist-minimal",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/editorial-brutalist-minimal.md",
+      "source_sha256": "bcdcb2d223381f3e74a5158e6fd357e7583fa53d106bbfb4c72de7fe79d81f0b",
+      "card_path": "cards/editorial-brutalist-minimal.md",
+      "card_sha256": "8d4cd41468d5e2ccdd086a64bb0ec9ea6ce2af528253d79a76f658f834963619",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "chrome-metal",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/chrome-metal.md",
+      "source_sha256": "900c023c888cf806c9975e887d9a042feec4936b784936714685ca59b099d115",
+      "card_path": "cards/chrome-metal.md",
+      "card_sha256": "f691bbd55da0f7900ca43fee36a1b8251bfa3d55f54fb6452774fb7b3241578d",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "holographic",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/holographic.md",
+      "source_sha256": "c6dac33396ac6974b7f5e0ab5ea5ca4b6d5520141c753dffb98a9a500de8cead",
+      "card_path": "cards/holographic.md",
+      "card_sha256": "c6ea259e4ea19a566c6af7c91cd90d21b3255193fb5a604b7c11e266da45e8b8",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "duotone",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/duotone.md",
+      "source_sha256": "3b56580a0be1409143c9253e37f594776876e7660ae207bce148148cf7bb9081",
+      "card_path": "cards/duotone.md",
+      "card_sha256": "c749a769bf2ce1f42d4de104914b3e57b8cc5a77b4f32c204ba382929f932bc3",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "halftone",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/halftone.md",
+      "source_sha256": "32061b47d690be7d53ef55feac0e63077bf85cd4d1905ab3bee477cbc820b21c",
+      "card_path": "cards/halftone.md",
+      "card_sha256": "62b32c4c645a2053a9cf0cd98cccf95726d5c1e4c96280668914855734fbc2e1",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "risograph",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/risograph.md",
+      "source_sha256": "0987d712825dbf901906aca5785976c9e9e90ed6ad528b1ffa2561b68c1fffbe",
+      "card_path": "cards/risograph.md",
+      "card_sha256": "ad43ff99b7ffc4d968eafd014c51607b0740a466ef8d073ecbb0348ed80b78d9",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "isometric",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/isometric.md",
+      "source_sha256": "69b95f542feba49ba97d2e6bb39212479cb2a5034c3f28c46458e1fa10400df4",
+      "card_path": "cards/isometric.md",
+      "card_sha256": "289e2d67c20edf3f015d3d96f104d51db70639ab8815d57eee4d60c89ed35a4e",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "low-poly",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/low-poly.md",
+      "source_sha256": "1f84c01544ac870dcecc43decd09f4fbc99c06e1b54a59148322ba552f08c799",
+      "card_path": "cards/low-poly.md",
+      "card_sha256": "a2b34a91bffd740ccabcbf578ab492746089b4329cf4bd221bc586f383d8bf32",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "voxel",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/voxel.md",
+      "source_sha256": "40c7b882cc006ef03681364ac63e995d994b01350ae98e55d571c2a89a92d00b",
+      "card_path": "cards/voxel.md",
+      "card_sha256": "20a8cabe8796c591e373fe358b9ab0f19eddd41e1956934a340834e4c1630de7",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "pixel-art",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/pixel-art.md",
+      "source_sha256": "8bc8a218ddae29e113b7fc6bf4d7d193a1c4f9881fc4d81f60f9079bbb3984ef",
+      "card_path": "cards/pixel-art.md",
+      "card_sha256": "dd3260c343fe0e26b06d28263fb84e682f5fcd7acb3bcaad980e605be9ebc821",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "ascii-terminal",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/ascii-terminal.md",
+      "source_sha256": "a444ead1b94f797e60c657f88cc48d48474fdd918e6b1b33f70b6ad5e3567205",
+      "card_path": "cards/ascii-terminal.md",
+      "card_sha256": "e01a0f11b701e124cd45066f9c256a67661bfc6b1935461c5750edcd36e4461c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "crt",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/crt.md",
+      "source_sha256": "7b36f19b5ba42d7d4b90657a7895af59238d7287b160c48c6018dacd7bf218c3",
+      "card_path": "cards/crt.md",
+      "card_sha256": "c55158ce2b0618cf82af2fec7a9311c7487ed021814da6ea0a94942fc82d11ca",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "glitch-art",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/glitch-art.md",
+      "source_sha256": "afa62edfc6c4b2c945e18d43f2447ee3ce0fca9a8110bb0c7398cb2d3e652f7a",
+      "card_path": "cards/glitch-art.md",
+      "card_sha256": "ef96c4ea3bccac4334a18cd9cd83aba6b9b9f02ed5fc7a16156ff8d3aca7a078",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "vhs",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/vhs.md",
+      "source_sha256": "f77513993bafd8a663eed903fa81249d64c64a961e08f4998587839d8e731a6d",
+      "card_path": "cards/vhs.md",
+      "card_sha256": "7e8e780c85da2226700e74594802b49c2f01ac7954ee4af0ff4f241f1b13cba3",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "film-grain",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/film-grain.md",
+      "source_sha256": "7e4cd930a2cf0d491162c0e25bcc7df395227dafc6b1409cab21966046473600",
+      "card_path": "cards/film-grain.md",
+      "card_sha256": "47ff25d34960bd55853ee51a42380e5d55315eccdab47c7e19290fd29158451f",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "blueprint",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/blueprint.md",
+      "source_sha256": "917ef4a9c641b9a305060f551084f37c0d71606a220bc537b2883310c9101ed0",
+      "card_path": "cards/blueprint.md",
+      "card_sha256": "0e79573a2f5649ae24287066371970dce1b619f96da4996488e6b75a692270aa",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "hand-drawn",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/hand-drawn.md",
+      "source_sha256": "b4ac2b6f6b4f7546bf4e989a5a7cb779eba4c4514771849aa9817df41243e1c6",
+      "card_path": "cards/hand-drawn.md",
+      "card_sha256": "223a90639686802b9abfae424b54453e407ce086fa493f213f611f6db447fce5",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "papercut",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/papercut.md",
+      "source_sha256": "d743d9f8e511c17d5cf0543ccf0d770e33a7ef01959c677f76919bf37ef70923",
+      "card_path": "cards/papercut.md",
+      "card_sha256": "ced12e876e7d2c0026d748686bdd0bc9ae980cb039ff1aa537640d097a7befcf",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "comic",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/comic.md",
+      "source_sha256": "d82da4e8dbac048cf4d1272ecfbc9214b4bb7f1d7ae438181180a2aa92ac4931",
+      "card_path": "cards/comic.md",
+      "card_sha256": "8677f0ce69faae2f6758850ef245112ec61b7f93bf10fc571dff52df2b08b3af",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "engraving",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/engraving.md",
+      "source_sha256": "c18be28e59e27a34cfabd1cf25630a423419c97144949c8d1cb29e253ea655e8",
+      "card_path": "cards/engraving.md",
+      "card_sha256": "2fbf14b16cfde3c8f8ad0629f414ff643a16bffaf256b0eb9e3d958bd3750cbf",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "thermal",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/thermal.md",
+      "source_sha256": "acef55f91bd371f9f80a60852681f906324f4fd8eb461a110d8825c7b9eb0f28",
+      "card_path": "cards/thermal.md",
+      "card_sha256": "323ed502f6fd0be80ebc0a7c174c91b526a95d308c1d8a614c5109735a8a9116",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "gradient-noise",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/gradient-noise.md",
+      "source_sha256": "8ea9f2318711c19ba584ecece383d69b9de824e3d477d272ef1a566f2cd88ce1",
+      "card_path": "cards/gradient-noise.md",
+      "card_sha256": "7148c89f7228012cb30861b2df2cc7227be85b945806332578007ad6569b22db",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "neon-tube",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/neon-tube.md",
+      "source_sha256": "9f503140b83b0f52e574a969225ce9d14f400142160fd0ba15796977f82a4951",
+      "card_path": "cards/neon-tube.md",
+      "card_sha256": "72d2a7725b6fb4777cc18feef7c791cc4df03a1aa903c452400c334687756aa3",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "textile",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/textile.md",
+      "source_sha256": "4cb7ebbb2d1a706ace0b2aa5a3fe24ca5489266ae0d47fbebce67b3f981042df",
+      "card_path": "cards/textile.md",
+      "card_sha256": "4bb3315a6a3090dae90b4055945aea5991cf1c1b9cd617d0d7230593e51bc254",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "dark-academia",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/dark-academia.md",
+      "source_sha256": "97500ffe78ae66a4d720a670c9cc4f11c75d7de4a24bfa06ad1e63672d6135dc",
+      "card_path": "cards/dark-academia.md",
+      "card_sha256": "0bd8638ee131364ef29e4a35171ce44367cf383b7539ee290b310f5c6973464b",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "light-academia",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/light-academia.md",
+      "source_sha256": "239dd1aa85c1551a1be16d06e99df3430c0cc6bf71b2f5c8714c46649ac52afd",
+      "card_path": "cards/light-academia.md",
+      "card_sha256": "953cea3411ca4532e65a3c832ba7d2f718c364e94b11bc6a539f08a9281e0e83",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cottagecore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cottagecore.md",
+      "source_sha256": "199db6bb573dd6f74534c8a008d61f62005a4c54301f86c91d2f46e8031d4e77",
+      "card_path": "cards/cottagecore.md",
+      "card_sha256": "e829ced2548a7261e33999d067d99f207516cc18d0f511bd0852df1db7b7d1c3",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "goblincore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/goblincore.md",
+      "source_sha256": "9d37041135d4ebd24253463ef308c9a51c03f79275e23e09b64ba66b68dcd469",
+      "card_path": "cards/goblincore.md",
+      "card_sha256": "637c6d55e22fd0f5810adaca459988b80bebd24921e26185ae0e02117d5bb369",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "webcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/webcore.md",
+      "source_sha256": "55e1db5218151bc4c4b1d9e36c40f7a5395fda1b356a2393afedede6cf9eaac1",
+      "card_path": "cards/webcore.md",
+      "card_sha256": "1fae43e253b66dea90555fb0d9c0991bef0ae7f58a305718451684e728c3a962",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "kidcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/kidcore.md",
+      "source_sha256": "0f7ce95f6ba0a6abd9982fc368642ff5c9a9f984710546ff2c5cb5f810c1f651",
+      "card_path": "cards/kidcore.md",
+      "card_sha256": "d592e1bcb3a7de7ac7d309bc989ea3b8b00662d9326fe8210b9acbb0c258dc08",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "weirdcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/weirdcore.md",
+      "source_sha256": "e6929ec833cc7a031c3a9b1f83909e89f62c1cde4ca2606e356eef17e1fd2b1a",
+      "card_path": "cards/weirdcore.md",
+      "card_sha256": "45605e184e18f57772e26cd4dd8e78f0bfb03dbdf11a916794667f12f74f82c3",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "dreamcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/dreamcore.md",
+      "source_sha256": "d25caf968ae664e211f6b38345b739457ed1b711fd8fbc98e0171e19a1f8de88",
+      "card_path": "cards/dreamcore.md",
+      "card_sha256": "342cb0d0252f71658ed7b0cb9c9cf3d09971c12cf2fbb26e0671906dca7aaff0",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "liminal-spaces",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/liminal-spaces.md",
+      "source_sha256": "93d514b420628d5248e5d3a2a51bc063500a8833b3432638647c6502a881f635",
+      "card_path": "cards/liminal-spaces.md",
+      "card_sha256": "1893ce2cca36777a260dab7965173ee12421a6493ad46878ec06bd034ec411a6",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "kawaii",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/kawaii.md",
+      "source_sha256": "f957fffb5ed3ea1165fa33d0c8f7335c8ff765dae3f90cb0d4250f93f778ad00",
+      "card_path": "cards/kawaii.md",
+      "card_sha256": "31ec64f63c76f3a127659df9bd0259e5ea92e01c92643ff16439b8e086a8a700",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "fairycore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/fairycore.md",
+      "source_sha256": "37a233e47ddd5b8f295f8c720a5a4e1b9e680b2163b93bcd6eeff897deacce85",
+      "card_path": "cards/fairycore.md",
+      "card_sha256": "9256e2552f839cc13fc20f69727703d0969f652bb41e6968f0f47f6cbe127c40",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "angelcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/angelcore.md",
+      "source_sha256": "a27f0c0fc8fd3c845b077db9dfaea392f845cda5cdace4311983d6e881c01814",
+      "card_path": "cards/angelcore.md",
+      "card_sha256": "6e5cd6939a0cf9119cab84969add0f1824aefedba06db0d2099cc86acc7d4b24",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "acid-graphics",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/acid-graphics.md",
+      "source_sha256": "7a42b04f5a5e5f02cca4682be83fc94113431626e9b829b4f708a35166873a12",
+      "card_path": "cards/acid-graphics.md",
+      "card_sha256": "b411141dd12fc4f9f30186637ba319309de56ad0d9d025207fabc308e7a868f9",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "brat",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/brat.md",
+      "source_sha256": "6e74c42908ce62e9bde1d55f2a42abd8421236e8670d7a581dd7ed07b901c96e",
+      "card_path": "cards/brat.md",
+      "card_sha256": "a901944550c593ec395ea0055c093cc9aaacfab449a09af5f5a31e9279d2e726",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "coquette",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/coquette.md",
+      "source_sha256": "136b324eb55c443337886bf387bc79c06e1f3fd5801975871f69232695b23e26",
+      "card_path": "cards/coquette.md",
+      "card_sha256": "e4e3c223dc49237f6f77c58466dbf0562e0623fe3f32573440a706a21abf1c45",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "barbiecore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/barbiecore.md",
+      "source_sha256": "e1f848342c1c61ed73bd2a02af41a52eb6310b0693eb3fedf3bcc621677d873c",
+      "card_path": "cards/barbiecore.md",
+      "card_sha256": "d5371234a546b56fb47a09728381eab8b47e3689e264a264e09078e2ab9613f0",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "mallsoft",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/mallsoft.md",
+      "source_sha256": "ae5de17460f7129172e633371166339489e98d4f36645f8728ebbaf25b043ff2",
+      "card_path": "cards/mallsoft.md",
+      "card_sha256": "1340bb372476e975c8a1ea61ef17d2b132cb7a403e5090218d4d7632921439b2",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "traumacore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/traumacore.md",
+      "source_sha256": "5c2d0124f709f0f94d952cccfb46475e63ad4daec154a665dc62f952d178a31b",
+      "card_path": "cards/traumacore.md",
+      "card_sha256": "54822dea07620fd60e8d749021a209cb8db0e94e710953808bdd024797e31db6",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "nostalgiacore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/nostalgiacore.md",
+      "source_sha256": "38e95aca4a4f45e23c2c15ed3c12b0496a9d1b59d6977076b72d417471f9cdbb",
+      "card_path": "cards/nostalgiacore.md",
+      "card_sha256": "1c192b1e045641bdfcad9530d3c4cd362cfca8e0cb6f6d21fc11529588769f6e",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "clowncore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/clowncore.md",
+      "source_sha256": "b5754b3016f13a7b6b90dd5247411d015ee99a4636e7c7512ebe36fe7915ecae",
+      "card_path": "cards/clowncore.md",
+      "card_sha256": "d9ac71336ae92cd1fb5f6174cdf54e45835da8f9ae4d656d5ed3213e0cef920c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "witchcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/witchcore.md",
+      "source_sha256": "77d4d67fbbb838252205c1060061ce292538fa01c25fb7dec072aea43e10f6f5",
+      "card_path": "cards/witchcore.md",
+      "card_sha256": "75e6f2f6e32d63c4775ac3aed59e336bbee6b5fb1390ff6995de4e66613d593c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "goth",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/goth.md",
+      "source_sha256": "efed043b0c637c803bc982e401549ad0b4fe9d5330f5d0c0f4555080af44b512",
+      "card_path": "cards/goth.md",
+      "card_sha256": "c56d077299ea3a3c015b6dec6aef171db92ff18d8c5b6d5fa87f9c175105ce5f",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cybergoth",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cybergoth.md",
+      "source_sha256": "a88867298a7ce1bb5eac61563b68c6e0c5c9f29888b83547b64a987a992c08b1",
+      "card_path": "cards/cybergoth.md",
+      "card_sha256": "0d967fce2d55983314b05afc0a33318c89dd04395e9a68a748e6663822c92431",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "scene-emo",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/scene-emo.md",
+      "source_sha256": "305d365c0f5b68ac3ef9d0e1c2c71615b82a714dcf10c085746a3b29c2462951",
+      "card_path": "cards/scene-emo.md",
+      "card_sha256": "0917bbae2edfaaa5eabb90639fef30dc8e37da679a2c17fa7bd3671731731d01",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "indie-sleaze",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/indie-sleaze.md",
+      "source_sha256": "a96c49a5f4782b41746f775ea261a1cdd5888653169d413fb5d0a965d7e87dbf",
+      "card_path": "cards/indie-sleaze.md",
+      "card_sha256": "5d20944b7a3bbcbbe244ffa23b2f42021fd250ad305f15084d3d134e539e062f",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "normcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/normcore.md",
+      "source_sha256": "7e4ec429944751747491687c83693a8063dd75a1bb31d5f797a3489ccaa4f906",
+      "card_path": "cards/normcore.md",
+      "card_sha256": "80ba1c8703df039bcee3b9e381e4ae392b0af3821f7da4d45a2d89eb95747fdd",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "grandmillennial",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/grandmillennial.md",
+      "source_sha256": "a8ad9281bf4febd45c037238b9f2368f77d28c160346c38ec3fe0cf255ee9ead",
+      "card_path": "cards/grandmillennial.md",
+      "card_sha256": "be27b2a4bc808924de41f0192d1a71bd4d07c88e08bf6b6ced27b42af25c1e8b",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "tiki-tropical",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/tiki-tropical.md",
+      "source_sha256": "166114cbeccd84038be174d57464b05015b30932356fe41105f08c2887ae1b3b",
+      "card_path": "cards/tiki-tropical.md",
+      "card_sha256": "6c18d71b2b179010957c21309a012224ed5f69c153f712e9097a1c71d1ab6752",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "americana-diner",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/americana-diner.md",
+      "source_sha256": "42c7abe0d3d6580a23ae5bacc7613bc661f5fbd31b4a9a277ae4aa50088b6b5e",
+      "card_path": "cards/americana-diner.md",
+      "card_sha256": "fdab5b038dfe88a94e2af6a49152b451650e53c58494bbf62c7ba9fac7fcde29",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "art-hoe",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/art-hoe.md",
+      "source_sha256": "71cec090b7dbaac88c5a353d0bba87cc6bd3b882c390878611b73a2bb65ef506",
+      "card_path": "cards/art-hoe.md",
+      "card_sha256": "c48a79538c9d945a0543295c567c663f8621d572e98b086604cc42685d80788c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "shadcn-ui",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/shadcn-ui.md",
+      "source_sha256": "9c7a9b66a592741790c2439aff182ab9c38a712322d8fea664284d3562af7024",
+      "card_path": "cards/shadcn-ui.md",
+      "card_sha256": "f620be845df5c36803698699dfaa104b406926a99ad72ba8683bd72ba1b06c50",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "geist",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/geist.md",
+      "source_sha256": "09fd1ade0d10e6f79968b1f700c6eef04c5aa91977cbb50f86f6d99f41339315",
+      "card_path": "cards/geist.md",
+      "card_sha256": "76d4a93cd174adb94cc78d19e27d095bca268639747b7ff50c014cba3980ee64",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "linear-dark",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/linear-dark.md",
+      "source_sha256": "5a887886e95b7fb5c0d74bacdec78c58d69dcc2142375811603072a9d13c8ca3",
+      "card_path": "cards/linear-dark.md",
+      "card_sha256": "756be5b65c13a52c9051c3a0955f96a842986a4fc10a2ee839823effa3476b74",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "dashboard-analytics",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/dashboard-analytics.md",
+      "source_sha256": "95882f55957f381cbe9b8abec48b784f3c02f99416c871141fbfa9e2a73862f5",
+      "card_path": "cards/dashboard-analytics.md",
+      "card_sha256": "cf8f299b0686b788b2810e5790e3a95659261452526b391c3e997102f038b809",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "gradient-saas",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/gradient-saas.md",
+      "source_sha256": "64891331564808be918285dfb8c1eead2423c81ded20fcf2643af8a1e4b2ce43",
+      "card_path": "cards/gradient-saas.md",
+      "card_sha256": "97a3687f393bed8179e04e0a1d0413028117f7f6fd2a22ea5cd7eada45d29448",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "corporate-memphis",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/corporate-memphis.md",
+      "source_sha256": "15da580414935d55385ebd13cc5f975035e5b5c67d342e7c2b4bf977b68a6d5a",
+      "card_path": "cards/corporate-memphis.md",
+      "card_sha256": "8ecad23641e2d90ceb6783a9dbd292bd70cee384c9eca1d96ecbe629779ea927",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "spatial-visionos",
+      "category": "glass",
+      "source_path": "design-language/references/00-flagship-implementation-specs/spatial-visionos.md",
+      "source_sha256": "0047c8540d1d00f6a0f0669fabe01867b97ca124320242e8aab13def2795f9c3",
+      "card_path": "cards/spatial-visionos.md",
+      "card_sha256": "71c4c89ff098d085093b26bdad5c77ccdaa94bf270857c9278fa3de600f603c5",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "ukiyo-e",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/ukiyo-e.md",
+      "source_sha256": "f7814d77d241042d7ff7cac79adcf8a36dc05e4d6dafa9301b7217e378d12877",
+      "card_path": "cards/ukiyo-e.md",
+      "card_sha256": "a16d1fb10ddb8c7a0b716cc8428f08d9621b0621a01fed6565c180e68501fca8",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "illuminated-manuscript",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/illuminated-manuscript.md",
+      "source_sha256": "19920eb3046f7996af43ec23278fa968db13cd96539e879c849a05cf809f4313",
+      "card_path": "cards/illuminated-manuscript.md",
+      "card_sha256": "9c998c44ba6aca952e02e503533ca27257c3dd82be4ee3a851eb01415aa282fb",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "baroque-rococo",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/baroque-rococo.md",
+      "source_sha256": "b280dc0dba305b3518bfb44b031be6e8042552810bf4702c140e89735c565f3e",
+      "card_path": "cards/baroque-rococo.md",
+      "card_sha256": "6e03c1fb817730001763c8743c3adbe9980d7af5db979b99b97c6ed027ae7b82",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "blackletter",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/blackletter.md",
+      "source_sha256": "ee6ecc6fc5f5654119e61cd127057acc06cb23346325c0df7d2d4958cae6b9ab",
+      "card_path": "cards/blackletter.md",
+      "card_sha256": "7787f28cf3b18806f9dce4f4ecbfb8ac6e560191f0dde48c0606d1db8293772e",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "egyptian-revival",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/egyptian-revival.md",
+      "source_sha256": "47bfe35e3f99f3ca5bcfade2268afa4e2bb1f1c253899ca976ed7c02890ecee7",
+      "card_path": "cards/egyptian-revival.md",
+      "card_sha256": "1bf566695eb3205c1579e6fa2e916d1b755ca39ddab50cd7b3253205fe0de8d3",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "clockpunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/clockpunk.md",
+      "source_sha256": "a80755d137ef9369bb07ee153c27eb7c250d6ed0f632da4c4f6fa0101a47daac",
+      "card_path": "cards/clockpunk.md",
+      "card_sha256": "fca14fa3c95d6f4884e084c1407daeb482cac5437d65540a1dc7dc813e305815",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "stonepunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/stonepunk.md",
+      "source_sha256": "40488f7cc635f05f4fc7bbe8f02d2e3564720c10ba60b783966a9a0d2fb86a32",
+      "card_path": "cards/stonepunk.md",
+      "card_sha256": "7ca6d84c53b1742551ecd5bcf9182c668dc8e109feccc56dc49b69ad50eea1e0",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "silkpunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/silkpunk.md",
+      "source_sha256": "162f3f7965a09b212aa3ce7bc0eb0656bddc14fcf244b6e52862faf95209e9cf",
+      "card_path": "cards/silkpunk.md",
+      "card_sha256": "548365262c76af87ac8e4f5e3ec8224d935e55e4662a85f42ae1299dc80920a1",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "decopunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/decopunk.md",
+      "source_sha256": "2e43a558bc5185dcdace96b4dc2de57a94326d3e86bc3d65c4089ccfbb0fba06",
+      "card_path": "cards/decopunk.md",
+      "card_sha256": "174a303ce80c84c83d5fa0f60e6ef6f55705e72757b731ea8b511ec882665f7a",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "tidalpunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/tidalpunk.md",
+      "source_sha256": "e63a57d46f2b2f4b9873a4978fe814cd55043d599d626c9db72b31d8ca7aef6d",
+      "card_path": "cards/tidalpunk.md",
+      "card_sha256": "665ac12615b730b05212369627f378dab7fc57266cf04646d05f007fb16636e8",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "formicapunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/formicapunk.md",
+      "source_sha256": "10fbe672dcacd2b7bd83a224de700ce03079d3eefd9260d8bdb3beafb41d14c2",
+      "card_path": "cards/formicapunk.md",
+      "card_sha256": "acedc74d46d7e1e22c4ca2071032abfe1e307962d1032c2b72f24e443c976b91",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cyanotype",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cyanotype.md",
+      "source_sha256": "2082b9b485d97f20e0ee3aa2bbab20be2accb092b974d646e8c6457426259923",
+      "card_path": "cards/cyanotype.md",
+      "card_sha256": "cb120a5f8b3d9e07b221cd30e73716426fa311e082dc10dea52753b74afe0709",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "airbrush",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/airbrush.md",
+      "source_sha256": "b6d5af58d66a6fd4ef7ebde23c84e50f3f6b263bf630498e4dc4919d64ece6be",
+      "card_path": "cards/airbrush.md",
+      "card_sha256": "c7b10087ef47ec16569b79acbfce1eed66e061b1d6438ee37312e0de0bb89eae",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "terrazzo",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/terrazzo.md",
+      "source_sha256": "5a939d5b44aaf8b0161242d7ca01860fd50959414fe99e13b70322ff6dd4e059",
+      "card_path": "cards/terrazzo.md",
+      "card_sha256": "3b2dd1fa2226c9db9b144c45763322674b6a7f7bf4acd3b710c23db9490e6deb",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "marble",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/marble.md",
+      "source_sha256": "08c4365e03a7bb5a328d7ef5f321053c9a8d0e1b4a54792f3b153df09619b6ab",
+      "card_path": "cards/marble.md",
+      "card_sha256": "d16cf0d8c616c70a7b1d36d3a9ab38ce589d621b4c1ab9623de3ee64ff82ca62",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "wireframe-lofi",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/wireframe-lofi.md",
+      "source_sha256": "b16b268367e48cc9d95b404f89513f00db2f532a8a98b20b2868c5851017525d",
+      "card_path": "cards/wireframe-lofi.md",
+      "card_sha256": "7d74a6d030ca04789a124e41afdee080bc9cdf451b574eee5ad66663b5da1814",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "stipple",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/stipple.md",
+      "source_sha256": "57e542ac76bc33687b344c3390d16d640f3da610f91ae38bf4907f3b4dfdb81f",
+      "card_path": "cards/stipple.md",
+      "card_sha256": "5412f4f7e1f43d9ef025aaf9af1796af98b2ce4d06da3257880b130fe69ea536",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "gorpcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/gorpcore.md",
+      "source_sha256": "2d93b28bece028cd972f824e8dcb811a2d6f21d141d0166c7c6cb121277dd57a",
+      "card_path": "cards/gorpcore.md",
+      "card_sha256": "5a258f74d1599f0497e760f53323f89769cd5d4fe989e486570175c3b5c4408a",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "techwear",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/techwear.md",
+      "source_sha256": "5436bdaa0f2c9f2ab1d3493cec44ab258fcc0555dea6ae0dffff86bf81eac93b",
+      "card_path": "cards/techwear.md",
+      "card_sha256": "f6ca6e832cc6907e48d31440ef685712d18a16e158777a4a66bda46186e58fba",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "quiet-luxury",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/quiet-luxury.md",
+      "source_sha256": "0f19f4e7f4b215f9b398b39c70cb11c7b6ad3ded07cad50f79d9d08369db1e46",
+      "card_path": "cards/quiet-luxury.md",
+      "card_sha256": "89364c8f776c42a38e3afb0e4d96d70d41627327394529bc64ae26fbdaa697ec",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "that-girl",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/that-girl.md",
+      "source_sha256": "5b7def2e2df4dd41800c0595d16fceba308e3032862fae8abe83882c34245c34",
+      "card_path": "cards/that-girl.md",
+      "card_sha256": "25d04e11b36b930215e3640b6a66a551fe521a87339cf92ab7f42a4edd084871",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cluttercore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cluttercore.md",
+      "source_sha256": "c7a4628898b55b94b960b86176d8d0ce389718aa1b4204984d42d95d72641d9a",
+      "card_path": "cards/cluttercore.md",
+      "card_sha256": "6d06731a77946683b1665640c8cd4bae4a63811268a4f213468dac56aa157551",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "acubi",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/acubi.md",
+      "source_sha256": "dc31bd7f9a9b0ecf7094fdc505e065738be398446524581c695ae9188c1a97f5",
+      "card_path": "cards/acubi.md",
+      "card_sha256": "e587e147154cc5aa85e74e569b63c78f14a04a319fe998673e4546f6fc3e6d44",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "danish-pastel",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/danish-pastel.md",
+      "source_sha256": "19433077dd4b23ed7faaa8e5d451147557290cd65b855e3e0ec83ada4dab4858",
+      "card_path": "cards/danish-pastel.md",
+      "card_sha256": "f4eedac899264d5aacb34d18d97f2aee02782bca7034178f9fb35be8ef753ba1",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "balletcore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/balletcore.md",
+      "source_sha256": "2cb3f6e66bfdec66f20100b5d3e12dd6539c2a3b78a2faacd9f42ca54456c44d",
+      "card_path": "cards/balletcore.md",
+      "card_sha256": "86973d8613e40c879274176ae911e4a958feec0a2194d0237f27a040aabf8c15",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "regencycore",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/regencycore.md",
+      "source_sha256": "955bdee6e0614b895f5787142cc4f0ea55d57f2df5066466a632594a67c96888",
+      "card_path": "cards/regencycore.md",
+      "card_sha256": "6f23a707baff11907baaaf84aa7f70e3408157fa560716a718ba36270bbb7933",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "vsco-girl",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/vsco-girl.md",
+      "source_sha256": "2cda1c5d3bbc5f49f73414c21183836af5fa8291556adb3ae457e12c5d1bf992",
+      "card_path": "cards/vsco-girl.md",
+      "card_sha256": "792d6deb1392378507815f62da5cd1613fa3fe277b8b0107f0a48cb5494c7af1",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "typographic",
+      "category": "minimal-organic",
+      "source_path": "design-language/references/00-flagship-implementation-specs/typographic.md",
+      "source_sha256": "52b7cd42068cd06bd632d2292ae85a848d56cd987b8fde8c783554310e9415fd",
+      "card_path": "cards/typographic.md",
+      "card_sha256": "bbb1e2aec16b8b33d55f6bb97634294eefab34db919031d58449ef56853c1d98",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "hyperpop",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/hyperpop.md",
+      "source_sha256": "67fbc66bbc7638eb79e07b0d62abde24a618f19682ae8bfb996e69db62847a26",
+      "card_path": "cards/hyperpop.md",
+      "card_sha256": "f1b62f836842d6aee936de76fa2562cffcc2d98ed04e9d4ab53eeaf2f96d6a20",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "one-ui",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/one-ui.md",
+      "source_sha256": "e632dbf8a986e36bf31b2e69f99d4bc727ed0de10d1184f6c1e2cac10316e6c4",
+      "card_path": "cards/one-ui.md",
+      "card_sha256": "d7d6731321a990283b10045a63185e6de69b04c2a2c632de5cdef2ab0f4a8c85",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "lunarpunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/lunarpunk.md",
+      "source_sha256": "2863c6666741ec0aea700e3f0689a78b52977bf7a58cdbfcf91f66b937b8574c",
+      "card_path": "cards/lunarpunk.md",
+      "card_sha256": "5e9ed71807732761f8a72076865747b111656997fcf590a5327af81a39100dc9",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "sumi-e",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/sumi-e.md",
+      "source_sha256": "aaab8d311dd49d0c2d4021f3ebe9d696113dc0374feb5979770b1a0288dee1dc",
+      "card_path": "cards/sumi-e.md",
+      "card_sha256": "770a7fc10f67d7518d692c9c218d2d6da15daaf589238dfd3745b4313f25ef0b",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "fauvism",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/fauvism.md",
+      "source_sha256": "e57b3ca5cd1948f78a6016dff6fcf9f67639255ec3457357a57b30fa0e09e37b",
+      "card_path": "cards/fauvism.md",
+      "card_sha256": "0101514588340d74dec69f3fc2b803acacde838d60a44c972afdefc25dac99dd",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "cubism",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/cubism.md",
+      "source_sha256": "0622c345af9c0704893b728f0c9b8d0caacee9ab96ac2d7bff0c10240ec662ae",
+      "card_path": "cards/cubism.md",
+      "card_sha256": "b50eed454e0af413669c7ae6a262d345f3164781a3383114f6daef2dd864194f",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "populuxe",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/populuxe.md",
+      "source_sha256": "f84bc92ffae40fb1f4fafa7547c1bbdf33617f5854736b36a2ac996193a26c94",
+      "card_path": "cards/populuxe.md",
+      "card_sha256": "6fce383d66596cd4a238d9853a18bd83405eaab437448ab3324942f2c0c8e11a",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "kintsugi",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/kintsugi.md",
+      "source_sha256": "90a7c7ea2f18610b697e98b6916b8fec4b6c1d102f7faa320757c81751fbe2eb",
+      "card_path": "cards/kintsugi.md",
+      "card_sha256": "cf7ccbc4894522f8d8cea8e6f2f353e1cdd044633068675ac5638ed1e232b447",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "neoclassicism",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/neoclassicism.md",
+      "source_sha256": "5348b9cf592e98c7c9e7b5838e62715c1a696a1b218dfb23bbcf5baa7e142b35",
+      "card_path": "cards/neoclassicism.md",
+      "card_sha256": "7b2dc6c1cbd158bd01d6aa38270276ba8617b41b5266c395efb57f7ea0f96b78",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "pre-raphaelite",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/pre-raphaelite.md",
+      "source_sha256": "ec83f0fbabca487ee6b5435a45e57b3162451fe37636bcf10d8156dac220bfe8",
+      "card_path": "cards/pre-raphaelite.md",
+      "card_sha256": "9f74ececdf86e2ed01a2052193a19800819c8a72206f250bf9cf17b248b242f5",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "byzantine-mosaic",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/byzantine-mosaic.md",
+      "source_sha256": "f3244b320bf01ea69148ea8fe548aa3edf4e39b4d3867b25ff15fca56ed8ad50",
+      "card_path": "cards/byzantine-mosaic.md",
+      "card_sha256": "8bcfdf5852a9df6ebd8930d7073ee56598116a5ede654110fad2a87032603844",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "chalkboard-lettering",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/chalkboard-lettering.md",
+      "source_sha256": "e37c9012ce4ebae40faf68fde1d9f100e41c424b3168ac1b0f9888e7fe73bbb3",
+      "card_path": "cards/chalkboard-lettering.md",
+      "card_sha256": "73afa93fe4b61852ca24d912da9af33e1fe020f9d63ad5835bf7a4fd3ff8214c",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "daguerreotype",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/daguerreotype.md",
+      "source_sha256": "b4cca96a38955412024eda64b40ec311808c9c5bb96808953392a519937d1aad",
+      "card_path": "cards/daguerreotype.md",
+      "card_sha256": "2939463ce4afe34e17304832e45dfc215fc1f1897a081f15cbf76d5577dfe8bc",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "folk-art-naive",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/folk-art-naive.md",
+      "source_sha256": "66017a449258bfc98e974b861e2cbf4db99657c61cbbd05041c7fe1a01b30733",
+      "card_path": "cards/folk-art-naive.md",
+      "card_sha256": "df85f46851200e4bd95ea4724d3074e8d23eb5e5e9408df8861331d84c5727ea",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "persian-miniature",
+      "category": "historical",
+      "source_path": "design-language/references/00-flagship-implementation-specs/persian-miniature.md",
+      "source_sha256": "b0d21a2304191100b67a1366b6606f3bf1e8e7135e16a764548db1aec87542a2",
+      "card_path": "cards/persian-miniature.md",
+      "card_sha256": "11ff7d1d2f9eb44ef5b03c18517ca6903bda867c49bc4e24d251c0371ce11b98",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "woodcut-linocut",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/woodcut-linocut.md",
+      "source_sha256": "51926a84e4269749018fc75eaa74f49116bd7d071b0db202d2b70501ed325d7b",
+      "card_path": "cards/woodcut-linocut.md",
+      "card_sha256": "db277f8856a73e996ff9061379dd18425796ac446ad3d9eacf89a9ba00ca12b0",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "batik",
+      "category": "texture",
+      "source_path": "design-language/references/00-flagship-implementation-specs/batik.md",
+      "source_sha256": "43869bf60fb06d83517227878fffb52cfcfafb9abe8eacd5ea669e3e05c30c91",
+      "card_path": "cards/batik.md",
+      "card_sha256": "0f1ccbc456963e240408308b95491890644cc3af7bdb823783a0de4d3fb0dd41",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "talavera",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/talavera.md",
+      "source_sha256": "0154fb7d7a67549b24ff4ecee4da9746ec5358a388d6cb768ef0c75ed9483d0e",
+      "card_path": "cards/talavera.md",
+      "card_sha256": "e8395e37b2e3091b61a67c3c2080ce359045d521aaf63ee8f717f6c59fa104f4",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "nautical-maritime",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/nautical-maritime.md",
+      "source_sha256": "b7cfbe09945b150774f415749fe392188c195193960c96338bb1015b087528db",
+      "card_path": "cards/nautical-maritime.md",
+      "card_sha256": "6798d4d510e8f1389640ff14c73f68fbebbbf20b3ca8f4c5c2e68e0d734bf9ef",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "old-west-saloon",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/old-west-saloon.md",
+      "source_sha256": "a20a7db64bab021020d1831f2becf78fa9f2dc3f8aa5ddbfde32754f310ae0f9",
+      "card_path": "cards/old-west-saloon.md",
+      "card_sha256": "906c8dabfc66da4d22fa87397c07792e48ec9bdaf9fc7ad74ee5101abc787110",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "circus-carnival",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/circus-carnival.md",
+      "source_sha256": "9b6d95dd74f610e1f8820966a18fdd810c33d963b4bf70ac66f40a205e692014",
+      "card_path": "cards/circus-carnival.md",
+      "card_sha256": "0d142a47c56e3a2b1030d37b6f9d04a61643ea7bc1633d91473471007f4c1d17",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "pulp-magazine",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/pulp-magazine.md",
+      "source_sha256": "0a49af5f6c51a4dbbb597e61e78e268f12f427e6d116d8b15f0a01f650269801",
+      "card_path": "cards/pulp-magazine.md",
+      "card_sha256": "30ebd1dd2bed6e47d9f9b6727a2b349f64be60700fe3d2884b9fa9464e76be1d",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "lowbrow-pop-surrealism",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/lowbrow-pop-surrealism.md",
+      "source_sha256": "22b1bbca2daf998bf619b3c8786d8763193556688201d5c0752351e206656c88",
+      "card_path": "cards/lowbrow-pop-surrealism.md",
+      "card_sha256": "8372d5d4eb17e44b03e89af3fa2557d1dc1756498960ed17034089a7915c961b",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "street-art-graffiti",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/street-art-graffiti.md",
+      "source_sha256": "27854230ed7e9cd4e627dabddf56b8eae8766e2f6aa4cd410bc6e60ecf68ad83",
+      "card_path": "cards/street-art-graffiti.md",
+      "card_sha256": "389818b7266a8676cc0d87e97bb4926feaa624caec17aff063842a9607c35335",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "teslapunk",
+      "category": "retrofuturism",
+      "source_path": "design-language/references/00-flagship-implementation-specs/teslapunk.md",
+      "source_sha256": "0136ab1a1dcbe59d74dba3965ac9eded5f1050534e5c46ab0ba4cf5c7b5ef29f",
+      "card_path": "cards/teslapunk.md",
+      "card_sha256": "d960e01af11192d6c1a4f98fe76e1145fe6789c55d9cf6be7db4dc790bca23d8",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "android-holo",
+      "category": "flat-platform",
+      "source_path": "design-language/references/00-flagship-implementation-specs/android-holo.md",
+      "source_sha256": "5031deafcc6abd0dc7fb16aa6d69bd29c8eabe2f6adfc482e7d017e369b1a1c6",
+      "card_path": "cards/android-holo.md",
+      "card_sha256": "fc7a837ba3e466b417986f34b3f29751507efab3736f4f046e14b109e9a2e1f7",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "amiga-workbench",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/amiga-workbench.md",
+      "source_sha256": "e3267af7e5afd88e895b76656fa5739ce619fb55f5db3b378279d9d48442db36",
+      "card_path": "cards/amiga-workbench.md",
+      "card_sha256": "50154ce9163a5451ca31c58baa1ed84b491f0e59dc7637200c48cd6b60814f0d",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "teletext",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/teletext.md",
+      "source_sha256": "5650b043c66a14ce4fd66e6bd8cd0ab24b4ab8cdbee734dff42f6610a3c85744",
+      "card_path": "cards/teletext.md",
+      "card_sha256": "917fd67ab48046ba17fc47335442e426a5afcd4e1534dc9a33bd758c32ec0972",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "winamp-skin",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/winamp-skin.md",
+      "source_sha256": "c9994ea94141d174519b04687b88979a5e8011b9f397d1890b541fb88b9a212c",
+      "card_path": "cards/winamp-skin.md",
+      "card_sha256": "b767eb62af7580b440674a7177237d0190e85bfbd6f46af18a495c2f91683bf5",
+      "review": "structured_extraction"
+    },
+    {
+      "slug": "ansi-bbs-art",
+      "category": "niche",
+      "source_path": "design-language/references/00-flagship-implementation-specs/ansi-bbs-art.md",
+      "source_sha256": "9e4323d1c030c21b65109dd33013268aa0354940e60b0f5cece46a6edd7182be",
+      "card_path": "cards/ansi-bbs-art.md",
+      "card_sha256": "6da0854dd654ae096d150a54010044905074aef94a9542dea701e3ecb9d7381b",
+      "review": "structured_extraction"
+    }
+  ]
+}

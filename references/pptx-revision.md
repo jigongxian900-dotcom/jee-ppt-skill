@@ -2,6 +2,17 @@
 
 `scripts/pptx_revision.py` 对现有 PPTX 的 ZIP/XML 做定点修改，不用 python-pptx 重写整稿。适合已批准版式下的明确文字、图片、原生分类图数值修订，不承诺任意旧 PPT 都能处理。
 
+## 已有 PPT 的美化示例
+
+用户要求整套美化时，先打开最新原稿，按下面四步做。保留原稿和首渲，挑同一页并排确认阅读有没有变轻松。
+
+> 请把我上传的 PPT 美化成适合这个受众和场合的可编辑版本。保留事实、数字、已确认的结构与必要分析。
+>
+> 1. **定视觉基调。** 从主题和场合选一套主辅色、字阶、图形和图片语言。先做一张普通内页和一张最密的内页，确认两页有共同的视觉特点。
+> 2. **逐页理版面。** 找出每页最该先看到的事，给它足够的画幅。按内容选卡片、证据图、流程或时间线，把说明贴到对应的图和节点。
+> 3. **统一配色和字体。** 定好标题、正文、数字和口径的字号、字重、行距。强调色留给需要首先看到的判断，跨页颜色含义保持一致。
+> 4. **按实渲打磨。** 检查对齐、边距、裁切、投影、字和图的对比。封面、目录、过渡、尾页按各自任务调整，密内页同时检查数字和正文。保留可编辑对象，导出后打开检查。
+
 ## CLI 与 API
 
 ```powershell
@@ -40,7 +51,9 @@ receipt = revise_pptx("input.pptx", "changes.json", "revised.pptx")
 }
 ```
 
-`page_id` 对应 `p:cSld/@name`，`shape_name` 对应原生 shape 的 `p:cNvPr/@name`，均须唯一定位；页码不作为定位依据。支持组内的原生文字框、图片、图表。缺少稳定标识时先盘点，不能按页序猜测。
+`page_id` 对应 `p:cSld/@name`，`shape_name` 对应原生形状的 `p:cNvPr/@name`，两者均须唯一。支持组内的原生文字框、图片、图表。
+
+普通模板缺少页面名称或含重名形状时，先在用户指明的当前 PPTX 查清原文、页序和对象 ID。在变更 JSON 顶层填写该文件完整的 `source_sha256`，操作的 `target` 改用 `{"slide_number": 2, "shape_id": 27}`。`slide_number` 从 1 开始，使用演示文稿中的实际排列顺序，计入隐藏页。`shape_id` 只标识这一页上的对象。文字操作仍需给出 `find` 与预期匹配数。原稿经过手工保存、另存或重排后，应从当前版本重新核对定位。指纹不符、对象重复或定位方式混用时，修订会停止。
 
 相对图片路径：传入 JSON 文件路径时，相对该文件目录；传入 dict 时，相对进程工作目录。
 
@@ -53,6 +66,8 @@ receipt = revise_pptx("input.pptx", "changes.json", "revised.pptx")
 ### 图片
 
 替换已有嵌入图片 shape。保留名称、bbox、裁剪、旋转和 shape 属性。新图片建立独立 media part 和独立 relationship，原媒体不删除；同页或别页共享旧图片的对象不会跟着更换。支持 Pillow 验证通过的 PNG、JPEG、GIF、BMP、TIFF。保留裁剪值不等于构图适合，图像长宽比变化后需目视复核。
+
+选过换图候选时，保留该候选的实际裁窗预览，把旧嵌图字节的 SHA-256 写入 `expected_image_sha256`，选定的新文件 SHA-256 写入 `replacement_sha256`，字段都放在 `replace_image` 操作内。补丁的 `source_sha256` 绑定原稿。使用前打开当前版与已选版同尺度复核关键主体位置。文件指纹变化时重新确认候选和源图，成功写入后在 Office 复核实际裁切和附近内容。
 
 ### 原生分类图数据点
 
@@ -76,7 +91,6 @@ receipt = revise_pptx("input.pptx", "changes.json", "revised.pptx")
 
 ```powershell
 python shared/skills/slide-master/scripts/test_pptx_revision.py
-python shared/skills/slide-master/scripts/test_pptx_revision.py --fixture-dir [private development evidence omitted]
 ```
 
 第二条命令生成双页原稿、混排文字/共享图片/双系列原生图表、`changes.json`、修订稿和回执。测试覆盖混排样式、图片同页与跨页共享隔离、cache/workbook 同步、其他 ZIP entry 逐字一致、坏匹配不写出半成品及公式拒绝。该合成样例只证明相应结构行为，不作为真实 Office 视觉通过证据。

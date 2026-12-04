@@ -83,3 +83,10 @@ pptx-contract.json 仅接受这些字段；按实际请求填写，不能为了�
 ## 技能迭代的回归
 
 运行 test_audit_pptx.py、test_chart_svg.py、test_delivery_check.py。它们包含有意错误的合成材料，验证错误能被挡住。测试数量不作质量分数。真实稿只读检查与合成反例分别记证据；新生成/重建页面再按请求执行实际渲染、编辑与阅读验收。
+
+
+## 自动检查覆盖边界（2026-11-15）
+构建汇总的coverage_report指向acceptance-coverage.json。交付先核当前source_sha256、run_id及build_state，再同时看coverage和原审计status/findings。旧status=pass只表示该检查器未发现错误，不能解释为事实、图表或完整页面已检查。
+not_checked表示该范围无声明/无可扫描对象；partial表示部分声明缺失；declared仅表示存在声明（可能无效），不是完整覆盖或通过。原生图元拼成的图不被chart组件扫描自动识别，rendered_geometry未做时保持not_checked。不得把零chart、零claims或零protected_facts写成验收通过。
+新构建启动即刷新报告为pending，完成仍not_certified；失败记录build_failed及阶段。复用目录其他文件可能属于旧运行，失败后不得拿旧文件作本轮成果。若报告写入失败，构建抛错，不得沿用此前报告。
+此报告不证明必需事实已全部声明、来源真实、保存后数量几何正确、实际渲染通过或审美达标；仍须对应专项检查与独立评审。旧版消费者必须迁移读取coverage，不能只取status。

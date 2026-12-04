@@ -104,3 +104,32 @@ Top N保留其他或说明覆盖率；缺失值与零分开，时间缺失断线
 沿用`chart_select.py`声明：`denominator_known:false/null`阻止确定份额图；仅有待核比率改为带限定表格。实际/目标`comparison_compatible:false`或`multiple_units:true`不做进度/完成率，未知兼容性为conditional，不当成已验证。
 
 直接制作图表时可在`spec.semantic_contract`声明`task`、`denominator_known`、`whole_defined`、`components_disjoint`、`comparison_compatible`、`multiple_units`、`normalized`。`chart_quality.py`阻断明确否定的份额/目标条件，null或缺条件警告；普通绝对值堆积不误套100%构成规则。未声明合同保持兼容，但不代表语义通过。此检查不读取原始业务来自动判口径，也不识别任意primitives矩形是否代表数量。
+
+
+### 拥挤气泡的可选分布总览与明细
+需要精确坐标但直接气泡/标签拥挤时，可显式设置 bubble 的 `detail_view: true`；不是所有气泡图的默认模板。调用 `risk_detail.specs(spec)` 后必须输出返回的**全部**图页，不能只取第一页；每页保持完整总览，仅高亮本页明细。多页输入未显式指定 `detail_page` 时拒绝生成。
+输入须声明有限、覆盖数据的 x_min/x_max/y_min/y_max，points 提供 x/y/size/label；缺坐标留明细、不伪造坐标，负/非有限大小拒绝。普通 bubble 也拒绝轴域漏点。
+稀疏情形以面积编码大小；发生重叠或零大小时改为固定点，图中明确红/灰含义及大小退回明细。重合点只提供分布总览，**不是逐对象诊断定位**；需要逐对象识别时另做局部放大、分面或交互，不宣称此回退已满足。
+默认使用已安装微软雅黑真实字宽决定行高与分页，不固定对象上限、不缩小字体、不静默漏行。过小画布、过长不可断词/数值明确失败。当前真实 HTML/Office 复验为1600×900的三组合成数据六页；其他画布仅策略测试，不等同全部视觉验收。输出为原生形状/文字，不是Excel数据图表。
+
+
+## Optional butterfly numeric labels
+
+`show_value_labels` is boolean and defaults to `false`, preserving existing output. Set `true` to label original signed values while bar length remains absolute magnitude. This mode requires at least 76 px plot height per row and applies conservative category, header, and value width checks. On refusal, paginate or increase chart height; explicitly rescale units or use a detail table for long values. No automatic pagination or universal font-width guarantee. Actual HTML and Office render review remains required.
+
+Waterfall uses aligned numeric ticks and a visible zero baseline. Explicit axis limits remain unchanged; automatic limits expand to aligned tick boundaries.
+
+
+## 显式期间比较校验（可选）
+
+真实经营快照可能同时包含MTD实际、整月目标与整月历史。新增 `semantic_contract.period_comparison` 可声明 `basis` 为 `like_for_like` / `target_attainment` / `separate_context`，`current` 与 `reference` 各含 ISO `start`、`end`、`coverage`（full/partial）。正式 chart_quality 会检查声明：同比总量窗口天数需一致；目标达成的实际窗口须位于完整目标窗口内。不同长度的单日均值等标准化率不由此模块自动认证，应另行核验。未声明时保留旧行为，不冒称自动识别MTD。
+
+例：2026-10-01..26 对 2025-10-01..26 为 like_for_like；2026-10-01..26 实际对10-01..31整月目标为 target_attainment。当前26日MTD不能当作可比总量对9月整月。separate_context仅表示分开呈现，不给可比性背书。等天数也不能证明币种、门店集合或分母一致；原始过滤、来源哈希和实际读图仍需核验。
+
+边界补充：like_for_like为狭义等天数总量合同，因此闰年二月同比或30/31天整月比较也会标记不满足该合同；这不是通用同比环比合法性判定。full为调用者声明，不核自然月完整性。
+
+## 可选长标签证据分页规划（2026-11-16）
+
+需要保留长标签原文及每个对象时，可显式调用`scripts/evidence_pagination.py`的`paginate(rows, label_width=590, font_size=26, body_height=480, domain_max=200)`。rows含稳定唯一source_id、完整label及显式value；未知必须写None，不等于0。仅适用于单个共同尺度上的非负一维证据，负值、超域、重复ID、放不下的完整行等明确拒绝，不自动缩字或漏行。复用现有text_layout真实字体测量，返回行高、分页、原始顺序、缺值ID与共同域；函数不写文件、不自动插入页面。
+
+调用方必须输出全部分页并用同一比例尺绘图；总览按指标含义汇总，不能把时长/比率机械求和。图形可用本Skill原生文字/形状编译，数据变化须从源重建；不是Excel自动联动。此工具解决保全拆页，不是把任意长资料塞进单页。微软雅黑安装及实际Office读图仍需验证；其他字体/画布/资料未因此自动通过。默认引擎不调用此辅助。

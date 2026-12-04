@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse, hashlib, json, re
 from pathlib import Path
+from style_selection import check_selection, text_field
 SCHEMA='slide-master/project-v1'; PHASES=('content','design','production','review','export'); MODES=('full_deck','standalone_module','inherited_module'); PROFILES={'compact':6,'standard':8,'extended':10,'module':1}; HASH=re.compile(r'^[0-9a-f]{64}$')
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def issue(code,message,scope='project'): return {'code':code,'scope':scope,'message':message}
@@ -13,6 +14,8 @@ def validate(project,phase,project_root='.'):
  if mode not in MODES:errors.append(issue('task_mode','task_mode must be full_deck, standalone_module or inherited_module'))
  if not isinstance(pages,list):errors.append(issue('pages_type','pages must be a list'));pages=[]
  inherited=mode=='inherited_module'
+ if phase in ('design','production','review','export') and 'style_selection' in design:
+  errors.extend(check_selection(design['style_selection'],project_root,require_choice=True,owner=owner))
  def approved(record,label):
   if not isinstance(record,dict) or record.get('approved') is not True or not owner or record.get('approved_by')!=owner or not record.get('record_id'):errors.append(issue('approval_missing',f'{label} needs explicit approval by the named Owner and a record_id'));return False
   return True
@@ -21,6 +24,17 @@ def validate(project,phase,project_root='.'):
    if not content.get('freeze_id') or not HASH.fullmatch(str(content.get('sha256',''))):errors.append(issue('content_freeze_missing','A content freeze ID and SHA-256 are required'))
    approved(content,'Content freeze')
    if content.get('approved_sha256')!=content.get('sha256'):errors.append(issue('content_hash_mismatch','Content approval must bind the frozen content SHA-256'))
+   if 'presented' in content:
+    shown=content['presented']
+    locations=shown.get('locations') if isinstance(shown,dict) else None
+    if (not isinstance(locations,list) or not locations
+        or any(not isinstance(item,str) or not item.strip() for item in locations)):
+     errors.append(issue('content_presentation_missing','Record the conversation location of each displayed content block'))
+    if not isinstance(shown,dict) or text_field(shown,'sha256')!=content.get('sha256'):
+     errors.append(issue('content_presentation_stale','The displayed content version differs from the frozen content'))
+   if 'snapshot' in project:
+    payload=json.dumps(project['snapshot'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
+    if hashlib.sha256(payload).hexdigest()!=content.get('sha256'):errors.append(issue('content_snapshot_changed','Frozen source snapshot no longer matches its approval'))
   else:
    parent=project.get('parent') or {}
    if not parent.get('project_id') or not parent.get('content_freeze_id') or not parent.get('design_version'):errors.append(issue('parent_contract_missing','Inherited module must identify parent project, content freeze and design version'))
@@ -80,8 +94,14 @@ def validate(project,phase,project_root='.'):
    if project.get('phase_gates_passed') is not True:errors.append(issue('parallel_before_gates','Parallel production cannot start before content/design gates pass'))
  return {'schema':'slide-master/workflow-gate-v1','status':'fail' if errors else 'pass','phase':phase,'task_mode':mode,'page_count':len(ids),'errors':errors,'warnings':warnings,'limits':['Checks declared approvals and file hashes only.','Does not judge narrative quality, visual taste, factual truth or user satisfaction.','Does not launch agents or perform browser/Office rendering.']}
 if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('project');ap.add_argument('--phase',choices=PHASES,required=True);ap.add_argument('--root',default='.');ap.add_argument('--out');a=ap.parse_args()
- try:result=validate(json.loads(Path(a.project).read_text(encoding='utf-8-sig')),a.phase,a.root)
+ ap=argparse.ArgumentParser();ap.add_argument('project');ap.add_argument('--phase',choices=(*PHASES,'style-preview','style-choice'),required=True);ap.add_argument('--root');ap.add_argument('--out');a=ap.parse_args()
+ try:
+  manifest=json.loads(Path(a.project).read_text(encoding='utf-8-sig'))
+  if a.phase in ('style-preview','style-choice'):
+   errors=check_selection(manifest,a.root or Path(a.project).parent,require_choice=a.phase=='style-choice')
+   result={'schema':'slide-master/workflow-gate-v1','status':'fail' if errors else 'pass','phase':a.phase,'errors':errors,'warnings':[]}
+  else:
+   result=validate(manifest,a.phase,a.root or '.')
  except Exception as exc:result={'schema':'slide-master/workflow-gate-v1','status':'fail','phase':a.phase,'errors':[issue('input_invalid',str(exc))],'warnings':[]}
  payload=json.dumps(result,ensure_ascii=False,indent=2);print(payload)
  if a.out:Path(a.out).write_text(payload,encoding='utf-8')

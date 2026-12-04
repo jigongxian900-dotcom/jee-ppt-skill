@@ -1,3 +1,4 @@
+from text_runs import validated_runs
 """Verify declared fixed image/text layers from the saved artifact, not intent alone."""
 import hashlib,json,math
 import xml.etree.ElementTree as ET
@@ -71,13 +72,21 @@ def audit_layers(deck,pptx=None,svg_dir=None):
     for r in rules.get('native_text',[]):
         try:
             obj=find(r['page_id'],r['object_id'])
+            specs=validated_runs(obj)
             if obj.get('kind')!='text' or obj['text']!=r['text']:fail('NATIVE_TEXT_SOURCE_CHANGED',r['object_id'])
             if saved:
                 sh=saved_shape(r['page_id'],r['object_id'])
                 if not sh.has_text_frame or sh.text!=r['text']:fail('SAVED_NATIVE_TEXT_MISSING',r['object_id'])
+                if specs is not None:
+                    from pptx.enum.text import MSO_AUTO_SIZE
+                    if sh.text_frame.word_wrap is not False or sh.text_frame.auto_size!=MSO_AUTO_SIZE.NONE:
+                        fail('SAVED_NATIVE_RUN_LAYOUT_CHANGED',r['object_id'])
+                if specs is not None and (len(sh.text_frame.paragraphs)!=1 or len(sh.text_frame.paragraphs[0].runs)!=len(specs)):
+                    fail('SAVED_NATIVE_RUN_COUNT_CHANGED',r['object_id'])
                 for para in sh.text_frame.paragraphs:
-                    for run in para.runs:
-                        for key,expected in {**{'font':obj.get('font','Microsoft YaHei'),'size':obj.get('size',18),'bold':bool(obj.get('bold',False)),'italic':bool(obj.get('italic',False)),'color':obj.get('color','#292929'),'line_height':effective_line_height(obj)},**r.get('style',{})}.items():
+                    for ri,run in enumerate(para.runs):
+                        for key,expected in {**{'font':obj.get('font','Microsoft YaHei'),'size':obj.get('size',18),'bold':bool(obj.get('bold',False)),'italic':bool(obj.get('italic',False)),'color':obj.get('color','#292929'),'line_height':effective_line_height(obj)},**r.get('style',{}),**({k:v for k,v in specs[ri].items() if k!='text'} if specs is not None and ri<len(specs) else {})}.items():
+                            if specs is not None and ri<len(specs) and run.text!=specs[ri]['text']:fail('SAVED_NATIVE_RUN_TEXT_CHANGED',r['object_id'])
                             if key=='font':actual=run.font.name
                             elif key=='size':actual=run.font.size.pt/0.75 if run.font.size is not None else None
                             elif key=='bold':actual=bool(run.font.bold)
@@ -119,6 +128,18 @@ def audit_layers(deck,pptx=None,svg_dir=None):
                         if key=='color' and isinstance(value,str):value=value.upper();wanted=wanted.upper()
                         equal=math.isclose(value,wanted,abs_tol=.03) if isinstance(value,(int,float)) and not isinstance(value,bool) else value==wanted
                         if not equal:fail('SAVED_SVG_TEXT_STYLE_CHANGED',r['object_id']+':'+key)
+                    if specs is not None:
+                        if node.get('{http://www.w3.org/XML/1998/namespace}space')!='preserve':fail('SAVED_SVG_RUN_WHITESPACE_CHANGED',r['object_id'])
+                        spans=list(node)
+                        if len(spans)!=len(specs) or node.text not in (None,''):
+                            fail('SAVED_SVG_RUN_COUNT_CHANGED',r['object_id'])
+                        for span,spec in zip(spans,specs):
+                            if span.tag!='{http://www.w3.org/2000/svg}tspan' or ''.join(span.itertext())!=spec['text']:
+                                fail('SAVED_SVG_RUN_TEXT_CHANGED',r['object_id'])
+                            if list(span) or span.tail or set(span.attrib)!={'fill','font-weight','font-style'}:
+                                fail('SAVED_SVG_RUN_STRUCTURE_CHANGED',r['object_id'])
+                            if span.get('fill','').upper()!=spec['color'].upper() or span.get('font-weight')!=('700' if spec['bold'] else '400') or span.get('font-style')!=('italic' if spec['italic'] else 'normal'):
+                                fail('SAVED_SVG_RUN_STYLE_CHANGED',r['object_id'])
                     baseline=obj['y']+expected['size']+i*expected['size']*expected['line_height']
                     if not math.isclose(float(node.get('y','nan')),baseline,abs_tol=.03):fail('SAVED_SVG_BASELINE_CHANGED',r['object_id'])
                     align=obj.get('align','left');anchor='middle' if align=='center' else 'end' if align=='right' else 'start'

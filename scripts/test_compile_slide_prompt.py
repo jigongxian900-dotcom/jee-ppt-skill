@@ -133,3 +133,4 @@ class CompileSlidePromptTest(unittest.TestCase):
             self.assertIn("图 1。本套的材质与色板采样", prompt)
             self.assertNotIn("无字底景", prompt)
             self.assertIn("【整套画风】\n浅纸深墨", prompt)
+

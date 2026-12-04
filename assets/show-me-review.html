@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT 样页审阅</title>
+<style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#2a2226;background:#f8f5f2;--ink:#2a2226;--dim:#6c5c65;--accent:#781b35;--line:#e3dad8}
+*{box-sizing:border-box}body{margin:0}button,select,textarea{font:inherit}button,select{cursor:pointer}
+button,select{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:.65rem .9rem}
+button:hover,button:focus-visible{border-color:var(--accent)}button:disabled{opacity:.48;cursor:default}
+.frame{max-width:1580px;padding:24px 32px 40px;margin:auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+h1{font-size:clamp(20px,3vw,32px);margin:0;letter-spacing:-.035em}h2{font-size:17px;margin:0 0 12px}
+.header-tag{font-size:13px;margin-bottom:6px;color:var(--accent);font-weight:700}
+.arrange{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,303px);gap:18px;align-items:start}
+.work{min-width:0}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.switch,.navigation{display:flex;align-items:center;gap:6px;font-size:13px}.switch [aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.shown{font-size:14px;margin:0 0 9px;color:var(--dim)}
+.canvas{position:relative;min-width:0;outline:1px solid var(--line);overflow:hidden;background:#fff;touch-action:none;cursor:crosshair}
+.canvas img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+.selection{position:absolute;border:2px solid var(--accent);background:#781b3520;pointer-events:none}
+.selection[hidden]{display:none}
+.arrange.comparing{grid-template-columns:minmax(0,1fr)}
+.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.comparison[hidden],.canvas[hidden],aside[hidden],.comparison-note[hidden]{display:none}
+.comparison figure{margin:0;min-width:0}
+.comparison img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+.comparison figcaption{font-size:13px;font-weight:700;margin:0 0 6px}
+.comparison button{margin-top:8px;padding:.4rem .6rem;font-size:12px}
+.comparison-note{color:var(--dim);font-size:14px;line-height:1.65;margin:15px 0}
+aside{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+aside p,output{font-size:12px;color:var(--dim);line-height:1.55;margin:0 0 12px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+#kind,textarea{width:100%}textarea{resize:vertical;border:1px solid var(--line);border-radius:8px;padding:9px;min-height:96px;color:var(--ink)}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.row button{font-size:12px}
+.notes{list-style:none;margin:12px 0 0;padding:0}.notes li{padding:10px 0;border-top:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.note-meta{color:var(--accent);font-weight:bold;font-size:12px}.note-detail{white-space:pre-wrap;margin-top:4px}.note-actions{display:flex;gap:5px;margin-top:7px}.note-actions button{font-size:11px;padding:3px 7px}
+.approval{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.approval p{margin-bottom:6px}.note-actions{flex-wrap:wrap}
+.note-thread{padding-left:8px;border-left:2px solid var(--line);margin-top:6px}.note-crop{display:block;max-width:100%;max-height:220px;margin-top:6px;background:#fff}.note-crop[hidden]{display:none}
+#copyFallback[hidden]{display:none}
+@media(max-width:900px){.arrange{grid-template-columns:1fr}.frame{padding:18px}header{align-items:flex-start;flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+<main class="frame">
+<header>
+<div><div class="header-tag">PPT 样页审阅</div><h1 id="deckTitle"></h1></div>
+<select id="pageSelect" aria-label="选择源报告页码"></select>
+</header>
+<div class="arrange" id="arrange">
+  <div class="work">
+    <div class="bar">
+      <div class="navigation"><button id="prev" type="button">上一页</button><button id="next" type="button">下一页</button></div>
+      <div class="switch"><button id="render" type="button" aria-pressed="true">当前稿</button><button id="original" type="button" aria-pressed="false">原稿</button><button id="compare" type="button" aria-pressed="false" hidden>并排看</button></div>
+    </div>
+    <p class="shown" id="currentTitle"></p>
+    <div class="canvas" id="canvas"><img id="slide" alt=""><div class="selection" id="selection" hidden></div></div>
+    <div class="comparison" id="comparison" hidden></div>
+    <p class="comparison-note" id="comparisonNote" hidden></p>
+  </div>
+  <aside id="reviewComments" aria-label="批注">
+    <h2>这块怎么改</h2>
+    <p>在画面上点一下或拖动框选，再写下你的改法。</p>
+    <output id="selected">当前选中整页</output>
+    <label for="kind">改哪里</label>
+    <select id="kind"><option>排版</option><option>标题</option><option>正文</option><option>图表</option><option>内容</option></select>
+    <label for="feedback">怎么改</label>
+    <textarea id="feedback" placeholder="例如：把目标线移到各国达成率这一栏，差额和实际值靠近一些。"></textarea>
+    <div class="row"><button id="add" class="primary" type="button">保存这条</button><button id="targetRegion" type="button">框选移动目标</button><button id="clearRegion" type="button">改为整页</button></div>
+    <ul class="notes" id="notes"></ul>
+    <div class="row"><button id="copy" type="button">复制全部改稿指令</button></div>
+    <div class="approval">
+      <p id="approvalState" aria-live="polite"></p>
+      <div class="row"><button id="approve" type="button">确认当前稿</button><button id="reopen" type="button" hidden>撤回确认</button></div>
+      <div class="row"><button id="download" type="button">导出审阅记录</button><button id="import" type="button">导入审阅记录</button></div>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+    <output id="status" role="status"></output>
+    <textarea id="copyFallback" readonly aria-label="可复制的改稿指令" hidden></textarea>
+  </aside>
+</div>
+</main>
+<script>
+const data = %%REVIEW_DATA%%;
+const key = 'slide-master-review-v2-' + data.projectId;
+const $ = id => document.getElementById(id);
+let index = 0, mode = 'render', region = null, origin = null, down = null;
+let comparing = data.startCompare;
+const comments = [];
+const approvals = [];
+const drafts = new Map();
+const current = () => data.pages[index];
+const draftKey = () => current().id + ':' + mode;
+const unit = n => Math.round(n * 100);
+const hash = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+const shortHash = value => value.slice(0, 8);
+const recordId = () => globalThis.crypto?.randomUUID?.() || String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+const state = () => ({schema:'slide-master/page-review/v1', project_id:data.projectId, comments, approvals});
+const pageNotes = () => comments.filter(note => note.slide_id === current().id);
+const pageApproval = () => approvals.find(item => item.slide_id === current().id && item.render_sha256 === current().renderHash);
+function loadRecord(value) {
+  if (value?.schema !== 'slide-master/page-review/v1' || value.project_id !== data.projectId ||
+      !Array.isArray(value.comments) || !Array.isArray(value.approvals)) throw new Error('记录不属于这份报告');
+  const validRegion = box => box === null || (box && ['x','y','w','h'].every(key => Number.isFinite(box[key]) && box[key] >= 0 && box[key] <= 1) &&
+    box.x + box.w <= 1.000001 && box.y + box.h <= 1.000001);
+  const validNotes = value.comments.every(note => note && typeof note.slide_id === 'string' &&
+    ['original','render'].includes(note.mode) && hash(note.image_sha256) &&
+    typeof note.note === 'string' && typeof note.kind === 'string' &&
+    typeof note.resolved === 'boolean' && validRegion(note.region) &&
+    (note.destination === undefined || validRegion(note.destination)) &&
+    (note.replies === undefined || (Array.isArray(note.replies) &&
+      note.replies.every(reply => reply && typeof reply.text === 'string' && typeof reply.at === 'string'))));
+  const validApprovals = value.approvals.every(record => record && typeof record.slide_id === 'string' &&
+    hash(record.render_sha256) && typeof record.record_id === 'string' &&
+    typeof record.confirmed_at === 'string' && typeof record.withdrawn === 'boolean');
+  if (!validNotes || !validApprovals) throw new Error('审阅记录格式有误');
+  comments.splice(0, comments.length, ...value.comments);
+  approvals.splice(0, approvals.length, ...value.approvals);
+}
+try { const saved=localStorage.getItem(key); if(saved) loadRecord(JSON.parse(saved)); } catch {}
+function placement(r) {
+  if (!r) return '整页';
+  return `左 ${unit(r.x)}%，上 ${unit(r.y)}%，宽 ${unit(r.w)}%，高 ${unit(r.h)}%`;
+}
+function paintRegion() {
+  const el = $('selection');
+  el.hidden = !region;
+  if (region) Object.assign(el.style, {left:region.x*100+'%',top:region.y*100+'%',width:region.w*100+'%',height:region.h*100+'%'});
+  $('selected').textContent = origin ? '从 ' + placement(origin) + ' 移到 ' + (region ? placement(region) : '待框选') : '已定位 · ' + placement(region);
+  $('targetRegion').disabled = !region || !!origin;
+}
+function persist() {
+  try { localStorage.setItem(key, JSON.stringify(state())); }
+  catch { $('status').textContent = '请导出审阅记录后再关闭。'; }
+}
+function paintApproval() {
+  const record = pageApproval(), pending = pageNotes().some(note => !note.resolved);
+  const active = record && !record.withdrawn && !pending;
+  const stale = approvals.some(item => item.slide_id === current().id && !item.withdrawn && item.render_sha256 !== current().renderHash);
+  const status = active ? '当前稿已确认' : pending ? '有待处理批注' : stale ? '画面已更新，待重新确认' : '当前稿待确认';
+  $('approvalState').textContent = status + ' · ' + shortHash(current().renderHash);
+  $('approve').disabled = !!active || mode !== 'render' || pending || !!origin || $('feedback').value.trim().length > 0;
+  $('reopen').hidden = !active;
+}
+async function cropImage(source, area) {
+  const image=new Image();image.src=source;await image.decode();
+  const x=Math.floor(area.x*image.naturalWidth), y=Math.floor(area.y*image.naturalHeight);
+  const w=Math.max(1,Math.round(area.w*image.naturalWidth)), h=Math.max(1,Math.round(area.h*image.naturalHeight));
+  const canvas=document.createElement('canvas');
+  const factor=Math.min(1,580/w,400/h);
+  canvas.width=Math.max(1,Math.round(w*factor));canvas.height=Math.max(1,Math.round(h*factor));
+  canvas.getContext('2d').drawImage(image,x,y,w,h,0,0,canvas.width,canvas.height);
+  return canvas.toDataURL('image/png');
+}
+function paintComments() {
+  $('notes').replaceChildren();
+  for (const [i, note] of comments.entries()) {
+    if (note.slide_id !== current().id) continue;
+    const li = document.createElement('li');
+    const meta = document.createElement('div'); meta.className = 'note-meta';
+    const matching = current()[note.mode + 'Hash'] === note.image_sha256;
+    const location = placement(note.region) + (note.destination ? ' → ' + placement(note.destination) : '');
+    meta.textContent = `${note.kind} · ${matching ? (note.mode === 'original' ? '原稿' : '当前稿') : '前版 ' + shortHash(note.image_sha256)} · ${note.resolved ? '已核对' : '待处理'} · ${location}`;
+    const body = document.createElement('div'); body.className = 'note-detail'; body.textContent = note.note;
+    const thread=document.createElement('div');thread.className='note-thread';
+    for(const reply of note.replies||[]){
+      const entry=document.createElement('p');entry.textContent=reply.text;thread.append(entry);
+    }
+    thread.hidden=thread.childElementCount===0;
+    const actions = document.createElement('div'); actions.className = 'note-actions';
+    const open = document.createElement('button'); open.textContent = '定位';
+    open.disabled = !matching;
+    open.onclick = () => { mode = note.mode; show(false); origin = null; region = note.region; paintRegion(); paintApproval(); };
+    const remove = document.createElement('button'); remove.textContent = '删除';
+    remove.onclick = () => { comments.splice(i,1); persist(); paintComments(); };
+    const resolve = document.createElement('button'); resolve.textContent = note.resolved ? '重新打开' : '标为已核对';
+    resolve.onclick = () => {
+      note.resolved = !note.resolved;
+      if (!note.resolved && pageApproval()) pageApproval().withdrawn = true;
+      persist(); paintComments();
+    };
+    const crop=document.createElement('img');crop.className='note-crop';crop.alt='框选区域';crop.hidden=true;
+    const detail=document.createElement('button');detail.textContent='放大选区';detail.disabled=!matching||!note.region;
+    detail.onclick=async()=>{
+      if(!crop.hidden){crop.hidden=true;return;}
+      const source=current()[note.mode];
+      try{crop.src=await cropImage(source,note.region);crop.hidden=false;}
+      catch{$('status').textContent='选区图像暂不可用。';}
+    };
+    actions.append(open,detail,resolve,remove);li.append(meta,body,crop,thread,actions);
+    if(!note.resolved){
+      const input=document.createElement('textarea');input.rows=2;input.setAttribute('aria-label','回复当前批注');input.hidden=true;
+      const respond=document.createElement('button');respond.textContent='回复';
+      respond.onclick=()=>{
+        if(input.hidden){input.hidden=false;input.focus();respond.textContent='保存回复';return;}
+        const value=input.value.trim();if(!value)return;
+        (note.replies??=[]).push({text:value,at:new Date().toISOString()});
+        persist();paintComments();
+      };
+      actions.append(respond,input);
+    }
+    $('notes').append(li);
+  }
+  $('copy').disabled = comments.length === 0;
+  paintApproval();
+}
+function showComparison(page) {
+  const hasVersions = !!(page.original || page.draft);
+  const active = hasVersions && comparing;
+  $('arrange').classList.toggle('comparing', active);
+  $('compare').hidden = !hasVersions;
+  $('compare').setAttribute('aria-pressed', active);
+  $('canvas').hidden = active;
+  $('reviewComments').hidden = active;
+  $('comparison').hidden = !active;
+  $('comparisonNote').hidden = !active || !page.comparison;
+  if (!active) return;
+  $('comparisonNote').textContent = page.comparison || '';
+  $('comparison').replaceChildren();
+  for (const [field, label] of [['original', '原稿'], ['draft', '上一版'], ['render', '当前稿']]) {
+    if (!page[field]) continue;
+    const figure = document.createElement('figure');
+    const title = document.createElement('figcaption');
+    title.textContent = label;
+    const image = document.createElement('img');
+    image.src = page[field];
+    image.alt = page.title + '，' + label;
+    figure.append(title, image);
+    if (field !== 'draft') {
+      const zoom = document.createElement('button');
+      zoom.type = 'button';
+      zoom.textContent = '单页查看' + label;
+      zoom.onclick = () => { mode = field; comparing = false; show(); };
+      figure.append(zoom);
+    }
+    $('comparison').append(figure);
+  }
+}
+function show(reset = true) {
+  const page = current();
+  if (!page.original) mode = 'render';
+  $('pageSelect').value = String(index);
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === data.pages.length-1;
+  const active = comparing && !!(page.original || page.draft);
+  $('render').setAttribute('aria-pressed', !active && mode === 'render');
+  $('original').setAttribute('aria-pressed', !active && mode === 'original');
+  $('original').hidden = !page.original;
+  $('currentTitle').textContent = `原报告第 ${page.page} 页 · ${page.title}`;
+  $('slide').src = page[mode];
+  $('slide').alt = page.title + (mode === 'original' ? '，原稿' : '，重构稿');
+  $('feedback').value = drafts.get(draftKey()) || '';
+  if (reset) { region = null; origin = null; }
+  paintRegion(); paintComments();
+  showComparison(page);
+}
+function point(e) {
+  const b = $('canvas').getBoundingClientRect();
+  const fit = value => Math.max(0, Math.min(1, value));
+  return {x:fit((e.clientX-b.left)/b.width),y:fit((e.clientY-b.top)/b.height)};
+}
+function between(a,b) {
+  return {x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)};
+}
+$('canvas').addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  down = point(e); $('canvas').setPointerCapture(e.pointerId);
+});
+$('canvas').addEventListener('pointermove', e => {
+  if (down) { region = between(down,point(e)); paintRegion(); }
+});
+$('canvas').addEventListener('pointerup', e => {
+  if (!down) return;
+  region = between(down,point(e));
+  if (region.w < .01 && region.h < .01) {
+    region = {x:Math.max(0,Math.min(.92,down.x-.04)),y:Math.max(0,Math.min(.92,down.y-.04)),w:.08,h:.08};
+  }
+  down = null; paintRegion(); $('feedback').focus({preventScroll:true});
+});
+$('canvas').addEventListener('pointercancel', () => { down = null; });
+$('targetRegion').onclick = () => {
+  if (!region || origin) return;
+  origin = region; region = null; paintRegion(); paintApproval();
+};
+$('clearRegion').onclick = () => { region = null; origin = null; paintRegion(); paintApproval(); };
+$('add').onclick = () => {
+  const note = $('feedback').value.trim();
+  if (!note) { $('feedback').focus(); return; }
+  if (origin && !region) { $('status').textContent='请在画面上框选目标位置。'; return; }
+  comments.push({slide_id:current().id,page:current().page,title:current().title,kind:$('kind').value,mode,region:origin || region,
+    destination:origin ? region : null,note,
+    image_sha256:current()[mode+'Hash'],resolved:false});
+  if (pageApproval()) pageApproval().withdrawn = true;
+  origin = null; region = null; paintRegion();
+  $('feedback').value = ''; drafts.delete(draftKey()); $('status').textContent = '批注已保存';
+  persist(); paintComments();
+};
+$('feedback').addEventListener('input', () => { drafts.set(draftKey(), $('feedback').value); paintApproval(); });
+$('approve').onclick = () => {
+  if ($('approve').disabled) return;
+  const previous = pageApproval();
+  if (previous) approvals.splice(approvals.indexOf(previous), 1);
+  approvals.push({slide_id:current().id, page:current().page, render_sha256:current().renderHash,
+    record_id:recordId(), confirmed_at:new Date().toISOString(), withdrawn:false});
+  persist(); paintApproval();
+};
+$('reopen').onclick = () => { const record=pageApproval(); if(record) record.withdrawn=true; persist(); paintApproval(); };
+$('download').onclick = () => {
+  const ref=URL.createObjectURL(new Blob([JSON.stringify(state(), null, 2)],{type:'application/json'}));
+  const link=document.createElement('a'); link.href=ref; link.download='逐页审阅记录.json'; link.click();
+  setTimeout(() => URL.revokeObjectURL(ref), 1000);
+};
+$('import').onclick = () => $('importFile').click();
+$('importFile').onchange = async () => {
+  const input=$('importFile'), file=input.files[0]; if(!file) return;
+  try { loadRecord(JSON.parse(await file.text())); persist(); paintComments(); $('status').textContent='已导入审阅记录'; }
+  catch(error) { $('status').textContent=error.message; }
+  input.value='';
+};
+$('copy').onclick = async () => {
+  const newline = String.fromCharCode(10);
+  const lines = comments.map(c =>
+    `原报告第 ${c.page} 页《${c.title}》｜${c.mode === 'original' ? '原稿' : '重构稿'} ${shortHash(c.image_sha256)}｜${c.resolved ? '已核对' : '待处理'}｜${c.kind}｜${placement(c.region)}${c.destination ? ' → ' + placement(c.destination) : ''}${newline}${c.note}`
+  ).join(newline + newline);
+  try { await navigator.clipboard.writeText(lines); $('status').textContent = '改稿指令已复制'; }
+  catch {
+    const fallback=$('copyFallback'); fallback.hidden=false; fallback.value=lines; fallback.select();
+    $('status').textContent = '已选中改稿指令，请复制。';
+  }
+};
+$('deckTitle').textContent = data.title;
+for (const [i,p] of data.pages.entries()) {
+  const option = document.createElement('option');
+  option.value = String(i); option.textContent = `第 ${p.page} 页 · ${p.title}`; $('pageSelect').append(option);
+}
+$('pageSelect').onchange = () => { index = Number($('pageSelect').value); show(); };
+$('prev').onclick = () => { if (index>0) { index--; show(); } };
+$('next').onclick = () => { if (index+1<data.pages.length) { index++; show(); } };
+$('render').onclick = () => { mode='render'; comparing=false; show(); };
+$('original').onclick = () => { mode='original'; comparing=false; show(); };
+$('compare').onclick = () => { comparing=true; show(); };
+show();
+</script>
+</body>
+</html>

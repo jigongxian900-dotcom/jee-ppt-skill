@@ -25,16 +25,85 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:38px;color:v
 <header class="top"><div class="wrap"><div class="bar"><span>SLIDE MASTER / 设计研究</span><span>来源索引 · __UPDATED__</span></div>
 <div class="hero"><div><h1>在真实作品里，<br>找到更好的表达</h1><p>从产品表达、商业提案、企业汇报、获奖年报、数据作品和交互案例出发。先看实际作品，再拆解它如何组织信息、图表与阅读路径。</p></div>
 <div class="hero-note"><strong id="total">—</strong>个独立筛选的外部来源<br>案例链接直接指向原网站；列表中的内容是索引说明，不是原作品截图。</div></div></div></header>
-<main class="wrap"><div class="controls"><label class="visually-hidden" for="search">搜索主题或任务</label><input class="search" id="search" type="search" placeholder="搜索：产品表达、商业提案、趋势、排版…"><div class="filters" role="group" aria-label="筛选用途"><button class="filter" data-kind="all" aria-pressed="true">全部</button><button class="filter" data-kind="ppt" aria-pressed="false">演示稿</button><button class="filter" data-kind="report" aria-pressed="false">年报与报告</button><button class="filter" data-kind="chart" aria-pressed="false">图表作品</button><button class="filter" data-kind="interactive" aria-pressed="false">互动叙事</button><button class="filter" data-kind="skill" aria-pressed="false">Skill研究</button></div></div>
-<div class="subline"><label for="reuse">使用范围 <select id="reuse" aria-label="筛选复用权限"><option value="reference">研究参考（不授予素材权）</option><option value="code">已核开放代码许可</option><option value="assets">已核素材复用许可</option></select></label><span id="count" aria-live="polite"></span><button class="download" id="download">下载来源索引 JSON</button></div><section class="grid" id="cards" aria-label="灵感来源"></section>
+<main class="wrap"><div class="controls"><div class="filters" role="group" aria-label="浏览方式"><button class="filter" data-view="pages" aria-pressed="true">按页面问题</button><button class="filter" data-view="sources" aria-pressed="false">按网站来源</button></div><label class="visually-hidden" for="search">搜索主题或任务</label><input class="search" id="search" type="search" placeholder="搜索：固定门店、活动复盘、现场图…"><div id="source-controls" hidden><div class="filters" role="group" aria-label="筛选用途"><button class="filter" data-kind="all" aria-pressed="true">全部</button><button class="filter" data-kind="ppt" aria-pressed="false">演示稿</button><button class="filter" data-kind="report" aria-pressed="false">年报与报告</button><button class="filter" data-kind="chart" aria-pressed="false">图表作品</button><button class="filter" data-kind="interactive" aria-pressed="false">互动叙事</button><button class="filter" data-kind="skill" aria-pressed="false">Skill研究</button></div></div></div>
+<div class="subline"><label for="reuse" id="source-reuse" hidden>使用范围 <select id="reuse" aria-label="筛选复用权限"><option value="reference">研究参考（不授予素材权）</option><option value="code">已核开放代码许可</option><option value="assets">已核素材复用许可</option></select></label><span id="count" aria-live="polite"></span><button class="download" id="download">下载索引 JSON</button></div><section class="grid" id="cards" aria-label="灵感案例"></section>
 <footer><p class="disclaimer">作品归原作者所有；本页仅索引及说明观察方向。原网站可能需要网络、登录或订阅，实际素材使用请核对原作者授权。目录离线可检索，打开外部作品需要联网。</p></footer></main>
 <script id="catalog-data" type="application/json">__CATALOG__</script><script>
-(()=>{'use strict';const data=JSON.parse(document.getElementById('catalog-data').textContent);const list=data.sources;let kind='all';const cards=document.getElementById('cards'),input=document.getElementById('search'),count=document.getElementById('count');document.getElementById('total').textContent=list.length;
+(()=>{
+'use strict';
+const data=JSON.parse(document.getElementById('catalog-data').textContent);
+const list=data.sources, pages=data.page_cases||[];
+let kind='all', view='pages';
+const cards=document.getElementById('cards'),input=document.getElementById('search'),count=document.getElementById('count');
+document.getElementById('total').textContent=list.length;
 const synonyms=__SYNONYMS__;
 function match(s,q){if(!q)return true;const all=(s.name+' '+s.strength+' '+s.tags.join(' ')).toLowerCase();const concepts=Object.entries(synonyms).filter(([,v])=>v.some(x=>q.includes(x))).map(([k])=>k);if(concepts.some(c=>s.tags.includes(c)))return true;return q.split(/[\s,，]+/).filter(Boolean).some(x=>all.includes(x))}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}function link(text,url,cls){const a=el('a',cls,text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-function render(){const q=input.value.trim().toLowerCase();const mode=document.getElementById('reuse').value;const found=list.filter(s=>(kind==='all'||s.kinds.includes(kind))&&match(s,q)&&(mode==='reference'?s.rights?.reference!==false:(s.rights?.[mode]==='permissive'&&Boolean(s.rights?.license_url))));cards.replaceChildren();count.textContent=`显示 ${found.length} / ${list.length} 个来源`;if(!found.length){cards.append(el('div','empty','没有找到匹配项。可以换一个阅读任务，或继续搜索其他真实作品。'));return}found.forEach((s,i)=>{const c=el('article','card');const e=el('div','eyebrow');e.append(el('span','num',String(i+1).padStart(2,'0')),el('span','',s.kinds.join(' / ').toUpperCase()));c.append(e,el('h2','',s.name),el('p','',s.strength),el('p','caveat',s.caveat));c.append(el('small','',`许可：${s.rights?.license||'逐项核验；仅作研究参考'}`),el('small','',`本轮阅读：${s.review?.level||'历史观察记录，使用前复核'}`));const block=el('div','cases');block.append(el('h3','','打开具体案例'));const ul=el('ul');s.examples.forEach(x=>{const li=el('li');li.append(link(x.title,x.url),el('small','',x.look_for));ul.append(li)});block.append(ul);c.append(block,link('进入作品库 ↗',s.url,'open'));cards.append(c)})}
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));document.getElementById('reuse').addEventListener('change',render);input.addEventListener('input',render);document.getElementById('download').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='inspiration-sources.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});render()})();
+function renderPages(q){
+  const matches=pages.map(page=>{
+    const terms=new Set(page.terms.map(term=>term.toLowerCase()));
+    const score=[...terms].filter(term=>q.includes(term)).reduce((sum,term)=>sum+term.length,0);
+    return {page,score};
+  }).filter(item=>!q||item.score).sort((a,b)=>b.score-a.score);
+  count.textContent=`显示 ${matches.length} / ${pages.length} 张页面`;
+  if(!matches.length) cards.append(el('div','empty','暂无匹配页面。换一个证据关系，或切到网站来源查找。'));
+  for(const {page} of matches){
+    const card=el('article','card');
+    card.append(el('div','eyebrow',page.locator),el('h2','',page.title),el('p','',page.question));
+    for(const [field,label] of [['focus','首眼焦点'],['composition','图文关系'],['condition','适用条件'],['pptx','PPTX实现']]){
+      const paragraph=el('p','');
+      paragraph.append(el('strong','',label+' '),document.createTextNode(page[field]));
+      card.append(paragraph);
+    }
+    card.append(el('p','caveat',page.evidence),link('打开原作',page.url,'open'));
+    if(page.local_original) card.append(link('本地原件',page.local_original,'open'));
+    if(page.fallback) card.append(link('打开施工例',page.fallback,'open'));
+    cards.append(card);
+  }
+}
+function render(){
+  const q=input.value.trim().toLowerCase();
+  cards.replaceChildren();
+  if(view==='pages'){renderPages(q);return;}
+  const mode=document.getElementById('reuse').value;
+  const found=list.filter(s=>(kind==='all'||s.kinds.includes(kind))&&match(s,q)&&(mode==='reference'?s.rights?.reference!==false:(s.rights?.[mode]==='permissive'&&Boolean(s.rights?.license_url))));
+  count.textContent=`显示 ${found.length} / ${list.length} 个来源`;
+  if(!found.length){cards.append(el('div','empty','没有找到匹配项。可以换一个阅读任务，或继续搜索其他真实作品。'));return}
+  for(const s of found){
+    const c=el('article','card');
+    c.append(el('div','eyebrow',s.kinds.join(' / ').toUpperCase()),el('h2','',s.name),el('p','',s.strength),el('p','caveat',s.caveat));
+    c.append(el('small','',`许可：${s.rights?.license||'逐项核验；仅作研究参考'}`),el('small','',`阅读状态：${s.review?.level||'历史观察记录，使用前复核'}`));
+    const block=el('div','cases'), ul=el('ul');
+    block.append(el('h3','','打开具体案例'));
+    for(const x of s.examples){
+      const li=el('li');li.append(link(x.title,x.url),el('small','',x.look_for));ul.append(li);
+    }
+    block.append(ul);c.append(block,link('进入作品库',s.url,'open'));cards.append(c);
+  }
+}
+for(const button of document.querySelectorAll('[data-view]')) button.addEventListener('click',()=>{
+  view=button.dataset.view;
+  for(const item of document.querySelectorAll('[data-view]')) item.setAttribute('aria-pressed',String(item===button));
+  document.getElementById('source-controls').hidden=view==='pages';
+  document.getElementById('source-reuse').hidden=view==='pages';
+  input.placeholder=view==='pages'?'搜索：固定门店、活动复盘、现场图…':'搜索：产品表达、商业提案、趋势、排版…';
+  render();
+});
+for(const button of document.querySelectorAll('[data-kind]')) button.addEventListener('click',()=>{
+  kind=button.dataset.kind;
+  for(const item of document.querySelectorAll('[data-kind]')) item.setAttribute('aria-pressed',String(item===button));
+  render();
+});
+document.getElementById('reuse').addEventListener('change',render);
+input.addEventListener('input',render);
+document.getElementById('download').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='inspiration-sources.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+render();
+})();
 </script></body></html>'''
 
 

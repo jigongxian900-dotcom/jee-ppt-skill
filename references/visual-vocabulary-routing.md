@@ -33,7 +33,7 @@ FT Visual Vocabulary提供九类分析任务；本文件和 `chart_select.py` �
 
 ## 来源和复用边界
 
-主要源：Financial-Times/chart-doctor 的 visual-vocabulary/README.md；ft-inter[private development evidence omitted]；Vega-Lite示例；Observable Plot facets。具体URL和阅读/许可范围维护在同一 `assets/inspiration-sources.json`，不再另造重复安装或运行时后端。
+主要源：Financial-Times/chart-doctor 的 visual-vocabulary/README.md；ft-interactive/visual-vocabulary-templates；Vega-Lite示例；Observable Plot facets。具体URL和阅读/许可范围维护在同一 `assets/inspiration-sources.json`，不再另造重复安装或运行时后端。
 
 FT代码MIT与其内容权限分开；中文海报上的CC标识不自动授权整仓所有内容。Tableau Public是公开作品平台，不是统一开源素材库；只用公开/授权示例学习，不上传内部经营数据。主题代码开放也不代表字体、配图、Logo、示例数据全部可商用。
 
