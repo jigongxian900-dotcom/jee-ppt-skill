@@ -3,168 +3,432 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>提案母稿</title>
+<title>Jee PPT 审阅工作台</title>
 <style>
-:root{font:16px/1.55 "Microsoft YaHei",sans-serif;color:#222d26;background:#f1efe8;--green:#2d533e;--line:#d4d6ca}
-*{box-sizing:border-box}body{margin:0}header{padding:20px 4vw;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3vw,38px);letter-spacing:-.04em}h2{font-size:20px}header h1{margin-right:auto}
-button,select,textarea{font:inherit;color:inherit}button,select{padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:#fbfaf4}
-button:not(:disabled){cursor:pointer}button:hover:not(:disabled),button:focus-visible{border-color:var(--green)}button:disabled{opacity:.45}button.primary{background:var(--green);color:white}
-main{display:grid;grid-template-columns:minmax(145px,230px) minmax(0,1fr) minmax(235px,310px);gap:18px;width:min(1460px,100%);margin:0 auto;padding:20px 24px}
-nav,section,aside{background:#fbfaf5;border:1px solid var(--line);padding:14px;min-width:0}
-nav details+details{margin-top:12px}summary{cursor:pointer;font-weight:bold}nav button{display:block;width:100%;text-align:left;margin-top:6px;overflow-wrap:anywhere}nav button[aria-current=true]{border-color:var(--green);color:var(--green);font-weight:700}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px}label{display:block;font-size:14px;font-weight:bold;margin:10px 0 4px}
-textarea{border:1px solid var(--line);background:white;padding:9px;width:100%;min-height:48px;resize:vertical}textarea#body{min-height:260px}textarea#notes{min-height:145px}
-.notice,#status{color:#516255;font-size:13px;margin:6px 0;overflow-wrap:anywhere}ol{padding-left:21px}li+li{margin-top:9px}
-aside ul{list-style:none;padding:0;margin:8px 0}aside li{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
-blockquote{border-left:2px solid var(--green);padding-left:8px;margin:8px 0;color:#516255;font-size:13px;white-space:pre-wrap}aside p{white-space:pre-wrap;margin:4px 0}
-.resolved{opacity:.62}.threadbar{display:flex;gap:5px;flex-wrap:wrap}#chain[hidden],#editor[hidden],#audience[hidden],aside[hidden]{display:none}
-#audience p{white-space:pre-wrap;margin:12px 0}
-@media(max-width:900px){main{grid-template-columns:minmax(130px,190px) minmax(0,1fr)}aside{grid-column:1/-1}}
-@media(max-width:610px){main{grid-template-columns:1fr;padding:12px;gap:8px}aside{grid-column:auto}header{padding:14px}textarea#body{min-height:170px}}
+:root{font:14px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#212725;background:#f3f3ef;--paper:#fbfbf8;--ink:#212725;--muted:#58655f;--line:#dbdfd8;--accent:#254f42;--active:#e8eee6}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}h1,h2,p,figure{margin:0}
+button,textarea,a{font:inherit}button,a.action{border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:7px 11px;color:var(--ink);text-decoration:none;cursor:pointer}
+button:hover:not(:disabled),a.action:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #477e6a;outline-offset:2px}
+.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:white!important}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:16px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(18px,2vw,25px);letter-spacing:-.035em;line-height:1.3}.product{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:3px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(166px,215px) minmax(360px,1fr) minmax(260px,324px);min-height:calc(100dvh - 83px);width:100%}
+nav{border-right:1px solid var(--line);padding:20px 14px;background:var(--paper)}nav h2,aside h2{font-size:15px;margin-bottom:10px}
+.chap{margin-top:14px;font-weight:700;color:var(--muted);font-size:12px}.slide-link{width:100%;background:transparent;text-align:left;border-color:transparent;padding:9px 8px;display:grid;grid-template-columns:50px 1fr;gap:8px;align-items:center;line-height:1.4}
+.slide-link[aria-current=true]{background:var(--active);border-color:#c8d6cb;color:var(--accent)}.slide-link img{display:block;width:50px;aspect-ratio:16/9;object-fit:contain;background:#eceee9;border:1px solid #d5dcd3;border-radius:3px}
+.slide-link strong{display:block;font-size:12px;overflow-wrap:anywhere}.sub{font-size:11px;color:var(--muted);white-space:normal}
+section.work{padding:22px clamp(16px,2vw,31px);min-width:0}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.context{color:var(--muted);font-size:12px}.page-title{font-size:clamp(18px,1.85vw,25px);letter-spacing:-.025em;line-height:1.3;margin:5px 0 16px}
+.viewport{max-width:100%;width:100%;margin:0 auto;position:relative;overflow:hidden;box-shadow:0 8px 28px #303f3219;background:#e7ede6}
+.viewport img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.viewport.selecting{cursor:crosshair;touch-action:none}.region{position:absolute;border:2px solid #13748c;box-shadow:0 0 0 1px #f8fffc;pointer-events:none;background:#0a8fa21c}.blank{display:grid;place-items:center;padding:48px 12px;border:1px dashed #c1c9c0;color:var(--muted);min-height:180px}
+.canvas-controls{margin:16px 0 0}.view-status{font-size:12px;color:var(--accent);font-weight:700}
+.caption{margin:14px 0;color:var(--muted);font-size:13px}
+aside{border-left:1px solid var(--line);padding:20px 14px;background:var(--paper);min-width:0}.tabs{display:flex;gap:3px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:6px}
+.review-next{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}.review-next p{color:var(--muted)}.review-next button{margin-top:5px;padding:4px 9px}
+.tabs button{padding:5px 6px;border-color:transparent;font-size:12px}.tabs button[aria-pressed=true]{color:var(--accent);background:var(--active);font-weight:bold}
+label{display:block;margin:7px 0 4px;font-weight:700;font-size:12px}textarea{display:block;resize:vertical;width:100%;min-height:48px;border:1px solid var(--line);border-radius:5px;padding:9px;color:var(--ink);line-height:1.62;background:white;overflow-wrap:anywhere}
+#notes,#guide,#notes_en,#body{min-height:226px}#savebar{margin-top:12px}#status{display:block;color:var(--accent);margin-top:12px;min-height:23px;overflow-wrap:anywhere}
+#comment{min-height:75px}ul#threads{list-style:none;padding:0;margin:12px 0}#threads li{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+.thread-text{white-space:pre-wrap;margin:6px 0}.resolved{opacity:.67}.anchor{font-size:12px;color:var(--accent);white-space:pre-wrap;margin:3px 0 6px;border-left:2px solid #729582;padding-left:8px;overflow-wrap:anywhere}.threadbar{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.threadbar button{font-size:12px}
+#chain{margin-top:16px;white-space:pre-wrap;background:var(--paper);padding:18px 30px;border:1px solid var(--line)}
+main.audience-mode{grid-template-columns:minmax(166px,215px) minmax(0,1fr)}
+input[type=search],select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+#page-search{width:100%;margin-bottom:9px}
+#view-mode{max-width:100%}
+#reading>article{padding:22px clamp(15px,3vw,32px);border-top:1px solid var(--line);max-width:76ch}
+#reading>article:first-child{margin-top:12px}
+#reading h3{font-size:18px;margin:4px 0 13px}
+#reading h4{font-size:12px;color:var(--accent);margin:13px 0 4px}
+#reading p{white-space:pre-wrap;overflow-wrap:anywhere}
+#chain button{border:0;background:transparent;text-align:left;padding:5px;color:var(--accent)}
+#zoom{border:1px solid var(--line);background:var(--paper);border-radius:9px;max-width:min(870px,90vw);color:var(--ink);padding:16px}
+#zoom::backdrop{background:#182a23a0}
+#zoom img{display:block;margin-top:12px;max-width:100%;max-height:72vh}
+@media(max-width:1050px){main{grid-template-columns:164px minmax(0,1fr)}aside{grid-column:2;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:640px){main{display:block}nav{border:0;border-bottom:1px solid var(--line)}nav .group{display:flex;gap:5px;overflow-x:auto}.slide-link{min-width:144px}header{padding:12px 16px}section.work,aside{padding:14px 16px}}
 </style>
 </head>
 <body>
-<header><h1 id="name">提案母稿</h1><select id="view" aria-label="母稿视图"><option value="editor">编辑母稿</option><option value="chain">标题链</option><option value="audience">观众视图</option></select><button type="button" id="freeze" disabled>下载冻结母稿</button></header>
+<header>
+  <div><p class="product">Jee PPT · 审阅工作台</p><h1 id="name">打开稿件</h1></div>
+  <div class="actions">
+    <button id="open-presenter" type="button" hidden>浏览器放映</button>
+    <a class="action" id="download-presenter" href="/presenter" download hidden>离线放映</a>
+    <a class="action" id="download-notes" href="/notes" download>下载讲稿</a>
+    <a class="action" id="notes-pptx" href="/notes-pptx" download hidden>PPTX 讲稿版</a>
+  </div>
+</header>
 <main>
-  <nav id="index" aria-label="提案目录"></nav>
-  <section>
-    <div class="bar"><h2 id="location">母稿</h2><span id="page-state" class="notice"></span></div>
-    <div id="editor">
-      <label for="title">标题</label><textarea id="title" rows="1"></textarea>
-      <label for="body">上屏内容</label><textarea id="body"></textarea>
-      <label for="notes">讲稿</label><textarea id="notes"></textarea>
-      <div class="bar"><button type="button" id="save" class="primary">保存编辑</button><button type="button" id="reload">载入磁盘版本</button></div>
-      <div class="bar"><button type="button" id="approve-page">确认本页</button><button type="button" id="approve-chapter">确认本章</button></div>
+  <nav aria-label="页面目录"><h2>页面 <span id="progress" class="context"></span></h2><input type="search" id="page-search" aria-label="搜索页面标题" placeholder="搜索页面标题"><div id="index"></div></nav>
+  <section class="work" aria-label="页面实渲">
+    <div class="line"><p id="position" class="context"></p><select id="view-mode" aria-label="看稿方式"><option value="visual">逐页看画面</option><option value="reading">通读本章</option><option value="audience">只看上屏文案</option><option value="chain">标题链</option></select></div>
+    <h2 class="page-title" id="location">正在载入稿件</h2>
+    <figure class="viewport" id="frame" hidden><img id="render" alt="" draggable="false"><span id="region" class="region" hidden></span></figure>
+    <div class="blank" id="empty" hidden>等待这一页生成画面</div>
+    <div class="line canvas-controls" id="canvas-controls">
+      <div class="actions"><button id="previous" type="button">上一页</button><button id="next" type="button">下一页</button></div>
+      <span id="visual-state" class="view-status"></span>
+      <div class="actions"><button id="select-box" type="button" hidden>框选批注</button><button id="approve-visual" type="button" hidden>确认画面</button></div>
     </div>
-    <ol id="chain" hidden></ol>
-    <div id="audience" hidden><p id="audience-copy"></p></div>
-    <output id="status" aria-live="polite"></output>
+    <div id="reading" hidden></div><ol id="chain" hidden></ol>
   </section>
-  <aside id="discussion">
-    <h2>批注</h2><p class="notice">可以先在标题、上屏文字或讲稿中选中文字。</p>
-    <blockquote id="anchor" hidden></blockquote>
-    <label for="comment">写批注</label><textarea id="comment" rows="3"></textarea>
-    <div class="bar"><button type="button" id="add">新增批注</button></div>
-    <ul id="threads"></ul>
+  <aside id="inspector" aria-label="文案、讲稿与批注">
+    <div class="line"><h2>编辑与批注</h2><span class="context" id="page-state"></span></div>
+    <div id="review-next" class="review-next" hidden><p id="review-status" aria-live="polite"></p><button id="review-action" type="button" hidden></button></div>
+    <div class="tabs" aria-label="编辑区域">
+      <button type="button" data-tab="notes" aria-pressed="true">逐字稿</button><button type="button" data-tab="guide">讲解稿</button>
+      <button type="button" data-tab="copy">上屏</button><button type="button" data-tab="comments">批注</button>
+    </div>
+    <section data-pane="notes"><label for="notes">逐字稿</label><textarea id="notes"></textarea><details id="english"><summary class="caption">英文讲稿</summary><label for="notes_en">英文逐字稿</label><textarea id="notes_en"></textarea></details></section>
+    <section data-pane="guide" hidden><label for="guide">讲解稿</label><textarea id="guide"></textarea>
+      <p class="caption" id="cue-title" hidden>分步讲解</p><ol id="cues"></ol></section>
+    <section data-pane="copy" hidden><label for="title">标题</label><textarea id="title" rows="2"></textarea><label for="body">上屏内容</label><textarea id="body"></textarea></section>
+    <section data-pane="comments" hidden>
+      <p class="anchor" id="anchor" hidden></p>
+      <label for="comment">修改意见或讲解提示</label><textarea id="comment" rows="3"></textarea>
+      <div class="threadbar"><button id="add" type="button" class="primary">保存批注</button><button id="add-cue" type="button" hidden>加入讲解步骤</button><button id="clear-anchor" type="button">清除选区</button></div>
+      <label for="comment-filter">批注状态</label><select id="comment-filter"><option value="all">全部</option><option value="open">待核对</option><option value="resolved">已核对</option></select>
+      <ul id="threads"></ul>
+    </section>
+    <div id="savebar" class="line"><button id="save" class="primary" type="button">保存编辑</button><button id="reload" type="button">载入磁盘版本</button></div>
+    <div class="threadbar"><button id="approve-page" type="button">确认本页文案</button><button id="approve-chapter" type="button">确认本章文案</button><button id="freeze" type="button">下载确认稿</button></div>
+    <output id="status" aria-live="polite"></output>
   </aside>
 </main>
+<dialog id="zoom" aria-labelledby="zoom-title"><div class="line"><strong id="zoom-title">批注选区</strong><form method="dialog"><button>关闭</button></form></div><img id="zoom-image" alt="当前实渲中的批注位置"></dialog>
 <script>
-const token='%%TOKEN%%', fields=['title','body','notes'];
+const token='%%TOKEN%%';
+const fields=['title','body','notes','guide','notes_en'];
+const statusLabels={confirmed:'已确认',pending:'待确认',stale:'已换版 · 待确认',discussion:'有待核对批注',outdated:'上屏文案已改 · 等待重渲'};
 const $=id=>document.getElementById(id);
-const labels={confirmed:'已确认',pending:'待确认',stale:'已变更 · 待确认',discussion:'有待处理批注'};
-let state, selected, anchor=null, dirty=false, busy=false;
-const tell=text=>{$('status').textContent=text};
-const pageList=()=>state.document.chapters.flatMap(chapter=>chapter.pages);
-const chapter=()=>state.document.chapters.find(ch=>ch.pages.some(page=>page.id===selected));
-const current=()=>pageList().find(page=>page.id===selected);
-const control=(text,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b};
+let state, selected, dirty=false, busy=false, textAnchor=null, box=null, boxVersion=null, origin=null;
+const tell=message=>{$('status').textContent=message};
+const pages=()=>state.document.chapters.flatMap(ch=>ch.pages);
+const page=()=>pages().find(p=>p.id===selected);
+const chapter=()=>state.document.chapters.find(c=>c.pages.some(p=>p.id===selected));
+const visual=()=>state.visual[selected];
+const preview=(p,r)=>'/preview?page='+encodeURIComponent(p)+'&v='+encodeURIComponent(r.sha256);
+function button(text,onClick){
+  const element=document.createElement('button');element.type='button';element.textContent=text;element.onclick=onClick;
+  return element;
+}
+function tab(name){
+  for(const p of document.querySelectorAll('[data-pane]'))p.hidden=p.dataset.pane!==name;
+  for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===name));
+  $('savebar').hidden=name==='comments';
+}
+function clearAnchor(){
+  textAnchor=null;box=null;boxVersion=null;origin=null;
+  $('frame').classList.remove('selecting');
+  paintBox();
+}
+function paintBox(){
+  const region=$('region');
+  region.hidden=!box;
+  if(box)Object.assign(region.style,{left:box.x*100+'%',top:box.y*100+'%',width:box.w*100+'%',height:box.h*100+'%'});
+  $('anchor').textContent=box?'已选画面区域':(textAnchor?.quote||'');
+  $('anchor').hidden=!box&&!textAnchor;
+  $('add-cue').hidden=!box;
+}
 function pick(id){
   if(id===selected)return;
-  if(dirty){tell('先保存当前页，或载入磁盘版本。');return;}
-  selected=id;anchor=null;$('anchor').hidden=true;paint(true);
+  if(dirty){tell('请先保存当前页，或载入磁盘版本。');return;}
+  selected=id;clearAnchor();paint(true);
 }
-function paint(loadFields=false){
-  if(!state)return;
-  if(!pageList().some(p=>p.id===selected))selected=pageList()[0].id;
-  $('name').textContent=state.document.title;
-  $('location').textContent=chapter().title+' / '+current().title;
-  $('page-state').textContent=labels[state.pages[selected].status];
-  $('audience-copy').textContent=current().body;
-  if(loadFields)for(const field of fields)$(field).value=current()[field];
-  $('index').replaceChildren();
-  $('chain').replaceChildren();
-  for(const ch of state.document.chapters){
-    const group=document.createElement('details');group.open=ch.id===chapter().id;
-    const summary=document.createElement('summary');summary.textContent=ch.title+' · '+labels[state.chapters[ch.id].status];group.append(summary);
-    for(const slide of ch.pages){
-      const link=control(slide.title,()=>pick(slide.id));
-      link.setAttribute('aria-current',String(slide.id===selected));group.append(link);
-      const item=document.createElement('li');item.textContent=slide.title;$('chain').append(item);
+function showSlide(id){
+  if(dirty && id!==selected){tell('请先保存当前页，或载入磁盘版本。');return;}
+  $('view-mode').value='visual';
+  if(id===selected)paintView();
+  else pick(id);
+}
+function paintView(){
+  const mode=$('view-mode').value, drawing=mode==='visual';
+  const audience=mode==='audience';
+  document.querySelector('main').classList.toggle('audience-mode',audience);
+  $('inspector').hidden=audience;
+  $('download-notes').hidden=audience;
+  $('location').textContent=drawing?page().title:mode==='chain'?'标题链':chapter().title;
+  $('frame').hidden=!drawing||!visual();
+  $('empty').hidden=!drawing||!!visual();
+  $('canvas-controls').hidden=!drawing;
+  $('chain').hidden=mode!=='chain';
+  $('reading').hidden=!['reading','audience'].includes(mode);
+  const ready=pages().every(p=>state.visual[p.id]&&state.visual[p.id].status!=='outdated');
+  $('open-presenter').hidden=!ready||audience;$('download-presenter').hidden=!ready||audience;
+  $('notes-pptx').hidden=!ready||!state.has_pptx||audience;
+  $('reading').replaceChildren();
+  if($('reading').hidden)return;
+  for(const p of chapter().pages){
+    const block=document.createElement('article');
+    const title=document.createElement('h3');title.textContent=p.title;block.append(title);
+    const copy=document.createElement('p');copy.textContent=p.body;block.append(copy);
+    if(mode==='reading'){
+      for(const [name,key] of [['逐字稿','notes'],['讲解稿','guide']]){
+        if(!p[key])continue;
+        const label=document.createElement('h4'), text=document.createElement('p');
+        label.textContent=name;text.textContent=p[key];block.append(label,text);
+      }
+      block.append(button('查看此页',()=>showSlide(p.id)));
     }
-    $('index').append(group);
+    $('reading').append(block);
   }
-  const threads=state.document.review.threads;
+}
+function move(delta){
+  const list=pages(), index=list.findIndex(p=>p.id===selected);
+  if(list[index+delta])pick(list[index+delta].id);
+}
+function paintIndex(){
+  const list=$('index'), chain=$('chain');
+  const query=$('page-search').value.trim().toLocaleLowerCase();
+  list.replaceChildren();chain.replaceChildren();
+  for(const ch of state.document.chapters){
+    const matches=ch.pages.filter(p=>p.title.toLocaleLowerCase().includes(query));
+    if(!matches.length)continue;
+    const name=document.createElement('p');name.className='chap';
+    name.textContent=ch.title+' · '+statusLabels[state.chapters[ch.id].status];
+    list.append(name);
+    const group=document.createElement('div');group.className='group';
+    for(const p of matches){
+      const result=state.visual[p.id];
+      const row=button('',()=>pick(p.id));row.className='slide-link';
+      row.setAttribute('aria-current',String(p.id===selected));
+      const thumb=document.createElement(result?'img':'span');
+      if(result){thumb.src=preview(p.id,result);thumb.alt='';thumb.loading='lazy';}
+      const desc=document.createElement('span'), title=document.createElement('strong'), sub=document.createElement('span');
+      title.textContent=p.title;sub.className='sub';
+      sub.textContent=result?statusLabels[result.status]:statusLabels[state.pages[p.id].status];
+      desc.append(title,sub);row.append(thumb,desc);group.append(row);
+      const titleLink=document.createElement('li');titleLink.append(button(p.title,()=>showSlide(p.id)));chain.append(titleLink);
+    }
+    list.append(group);
+  }
+  if(!list.childElementCount)list.textContent='没有匹配的页面';
+}
+async function zoomRegion(thread){
+  const render=visual(), id=selected;
+  if(thread.render_sha256!==render?.sha256)return;
+  try{
+    const image=$('render');
+    await image.decode();
+    if(id!==selected||render.sha256!==visual()?.sha256)return;
+    const {x,y,w,h}=thread.region;
+    const width=Math.max(1,Math.round(w*image.naturalWidth)), height=Math.max(1,Math.round(h*image.naturalHeight));
+    const canvas=document.createElement('canvas');
+    const factor=Math.min(1,800/width,520/height);
+    canvas.width=Math.max(1,Math.round(width*factor));canvas.height=Math.max(1,Math.round(height*factor));
+    canvas.getContext('2d').drawImage(image,Math.floor(x*image.naturalWidth),Math.floor(y*image.naturalHeight),
+      width,height,0,0,canvas.width,canvas.height);
+    $('zoom-image').src=canvas.toDataURL('image/png');
+    $('zoom').showModal();
+  }catch{tell('画面尚未载入，稍后再打开选区。');}
+}
+function paintThreads(){
   $('threads').replaceChildren();
-  for(const thread of threads.filter(t=>t.page_id===selected)){
-    const item=document.createElement('li');
-    if(thread.resolved_at)item.className='resolved';
+  const filter=$('comment-filter').value;
+  const threads=state.document.review.threads.filter(t=>t.page_id===selected);
+  for(const thread of threads){
+    if(filter!=='all' && !!thread.resolved_at!==(filter==='resolved'))continue;
+    const row=document.createElement('li');row.className=thread.resolved_at?'resolved':'';
+    const render=visual();
+    if(thread.kind==='visual'){
+      const locate=button('查看框选位置',()=>{showSlide(selected);box=thread.region;boxVersion=render.sha256;paintBox()});
+      locate.disabled=thread.render_sha256!==render?.sha256;
+      if(locate.disabled)locate.textContent='上一版画面批注';
+      row.append(locate);
+      if(!locate.disabled)row.append(button('放大选区',()=>zoomRegion(thread)));
+    }
     if(thread.quote){
-      const q=document.createElement('blockquote');
-      q.textContent=(thread.sha256===state.pages[selected].sha256?'':'历史版本 · ')+thread.quote;item.append(q);
+      const q=document.createElement('p');q.className='anchor';
+      q.textContent=(thread.sha256===state.pages[selected].sha256?'':'上一版 · ')+thread.quote;row.append(q);
     }
     for(const message of thread.messages){
-      const p=document.createElement('p');p.textContent=message.author+' · '+message.text;item.append(p);
+      const p=document.createElement('p');p.className='thread-text';p.textContent=message.author+' · '+message.text;row.append(p);
     }
-    if(!thread.resolved_at){
+    if(thread.resolved_at){
+      const p=document.createElement('p');p.className='sub';p.textContent='已核对';row.append(p);
+    }else{
       const reply=document.createElement('textarea');reply.rows=2;reply.setAttribute('aria-label','回复内容');
       const actions=document.createElement('div');actions.className='threadbar';
-      actions.append(control('回复',()=>action('reply',thread.id,{text:reply.value})),
-                     control('标为已核对',()=>action('resolve',thread.id)));
-      item.append(reply,actions);
+      actions.append(button('回复',()=>send('reply',thread.id,{text:reply.value})),
+                     button('标为已核对',()=>send('resolve',thread.id)));
+      row.append(reply,actions);
     }
-    $('threads').append(item);
+    $('threads').append(row);
   }
-  availability();
+  if(!$('threads').childElementCount){
+    const empty=document.createElement('li');empty.className='sub';empty.textContent='当前没有符合条件的批注';$('threads').append(empty);
+  }
+}
+function paintCues(){
+  const cues=page().cues||[];
+  const current=page().cue_render_sha256===visual()?.sha256;
+  $('cue-title').hidden=!cues.length;
+  $('cue-title').textContent=current?'分步讲解':'上一版画面的讲解步骤';
+  $('cues').replaceChildren();
+  cues.forEach((cue,index)=>{
+    const row=document.createElement('li');row.textContent=cue.label+' ';
+    const locate=button('看位置',()=>{box=cue.region;boxVersion=visual().sha256;paintBox();});
+    locate.disabled=!current;
+    row.append(locate,button('移除',()=>send('remove_cue',selected,{index})));
+    $('cues').append(row);
+  });
+}
+function paintReviewAction(){
+  const copy=state.pages[selected].status, render=visual()?.status;
+  const box=$('review-next'), action=$('review-action');
+  let hint, label, run;
+  if(copy==='discussion'||render==='discussion'){
+    hint='这页有待核对的意见。'; label='查看批注'; run=()=>tab('comments');
+  }else if(copy!=='confirmed'){
+    hint='先核对这页准备讲什么。'; label='查看上屏文案'; run=()=>tab('copy');
+  }else if(!render||render==='outdated'){
+    hint=render?'文案已确认，等待同步新版画面。':'文案已确认，下一步制作画面。';
+  }else if(render!=='confirmed'){
+    hint='可以核对这一版画面。'; label='查看实渲'; run=()=>{showSlide(selected);$('frame').scrollIntoView({block:'nearest'});$('approve-visual').focus();};
+  }else{
+    const remaining=pages().filter(p=>state.pages[p.id].status!=='confirmed'||state.visual[p.id]?.status!=='confirmed');
+    hint=remaining.length?'这页文案和画面已确认。':'文案和画面已全部确认，可以下载确认稿或彩排。';
+    if(remaining.length){label='下一张待审页';run=()=>pick(remaining[0].id);}
+  }
+  $('review-status').textContent=hint;
+  action.hidden=!run;action.textContent=label||'';action.onclick=run||null;
+  box.hidden=false;
+}
+function paint(loadFields){
+  if(!pages().some(p=>p.id===selected))selected=pages()[0].id;
+  const current=page(), render=visual(), index=pages().findIndex(p=>p.id===selected);
+  if(boxVersion && boxVersion!==render?.sha256)clearAnchor();
+  $('name').textContent=state.document.title;
+  $('position').textContent=chapter().title+' · '+(index+1)+' / '+pages().length;
+  $('progress').textContent=Object.values(state.visual).filter(v=>v.status==='confirmed').length+' / '+pages().length+' 已审画面';
+  $('page-state').textContent=statusLabels[state.pages[selected].status];
+  $('visual-state').textContent=render?render.kind+' · '+statusLabels[render.status]:'尚未生成画面';
+  $('frame').hidden=!render;$('empty').hidden=!!render;
+  if(render){
+    const url=preview(selected,render);
+    if($('render').getAttribute('src')!==url)$('render').src=url;
+    $('render').alt=current.title;
+  }
+  if(loadFields)for(const field of fields)$(field).value=current[field]||'';
+  $('select-box').hidden=!render;$('approve-visual').hidden=!render;
+  $('previous').disabled=index===0;$('next').disabled=index===pages().length-1;
+  paintIndex();paintThreads();paintCues();paintView();paintReviewAction();availability();
 }
 function availability(){
   if(!state)return;
+  const render=visual();
   $('save').disabled=busy||!dirty;
   $('add').disabled=busy||dirty;
+  $('add-cue').disabled=busy||dirty||!render||render.status==='outdated';
+  $('select-box').disabled=busy||dirty;
+  $('approve-visual').disabled=busy||dirty||!render||['discussion','confirmed','outdated'].includes(render.status);
   $('approve-page').disabled=busy||dirty||['discussion','confirmed'].includes(state.pages[selected].status);
   $('approve-chapter').disabled=busy||dirty||state.chapters[chapter().id].status==='confirmed'||
-      chapter().pages.some(page=>state.pages[page.id].status==='discussion');
+      chapter().pages.some(p=>state.pages[p.id].status==='discussion');
   $('freeze').disabled=busy||dirty||Object.values(state.chapters).some(ch=>ch.status!=='confirmed');
+  $('open-presenter').disabled=busy||dirty;
+  $('review-action').disabled=busy||dirty;
 }
 async function refresh(force=false){
   if(busy)return;
   try{
-    const result=await fetch('/state',{cache:'no-store'}),value=await result.json();
-    if(!result.ok)throw new Error(value.error);
+    const response=await fetch('/state',{cache:'no-store'}),value=await response.json();
+    if(!response.ok)throw new Error(value.error);
     if(busy)return;
-    if(!force&&state&&state.revision===value.revision)return;
-    if(!force&&dirty){tell('磁盘版本已更新。当前输入保留。');return;}
-    state=value;dirty=false;anchor=null;$('anchor').hidden=true;paint(true);
+    if(!force&&state&&state.revision===value.revision&&state.render_revision===value.render_revision)return;
+    if(!force&&dirty){tell('磁盘版本已更新，当前输入已保留。');return;}
+    const firstOpen=!state;
+    state=value;dirty=false;clearAnchor();
+    if(firstOpen&&!Object.keys(state.visual).length){$('view-mode').value='reading';tab('copy');}
+    paint(true);
     if(force)tell('已载入磁盘版本');
-  }catch(error){tell(error.message)}
+  }catch(error){tell(error.message);}
 }
-async function action(name,id,extra={}){
-  if(busy)return;
+async function send(action,id,extra={}){
+  if(busy||!state||(dirty&&action!=='save'))return false;
   busy=true;availability();
   try{
     const response=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json','X-Workbench-Token':token},
-       body:JSON.stringify({action:name,id,revision:state.revision,...extra})});
+      body:JSON.stringify({action,id,revision:state.revision,...extra})});
     const result=await response.json();
     if(!response.ok)throw new Error(result.error);
-    state=result;dirty=false;anchor=null;$('anchor').hidden=true;paint(true);tell('已保存到母稿');
-  }catch(error){tell(error.message)}
+    state=result;dirty=false;clearAnchor();paint(true);tell('已保存');
+    return true;
+  }catch(error){tell(error.message);return false;}
   finally{busy=false;availability();}
 }
+for(const control of document.querySelectorAll('[data-tab]'))control.onclick=()=>tab(control.dataset.tab);
 for(const field of fields){
-  const node=$(field);
-  node.addEventListener('input',()=>{dirty=true;availability()});
-  node.addEventListener('select',()=>{
-    const start=Array.from(node.value.slice(0,node.selectionStart)).length;
-    const end=Array.from(node.value.slice(0,node.selectionEnd)).length;
-    const quote=node.value.slice(node.selectionStart,node.selectionEnd);
-    anchor=quote?{field,start,end,quote}:null;
-    $('anchor').textContent=quote;$('anchor').hidden=!anchor;
+  const input=$(field);
+  input.addEventListener('input',()=>{dirty=true;availability()});
+  input.addEventListener('select',()=>{
+    box=null;boxVersion=null;origin=null;
+    const start=Array.from(input.value.slice(0,input.selectionStart)).length;
+    const end=Array.from(input.value.slice(0,input.selectionEnd)).length;
+    const quote=input.value.slice(input.selectionStart,input.selectionEnd);
+    textAnchor=quote?{field,start,end,quote}:null;paintBox();
   });
 }
-$('view').onchange=()=>{
-  const view=$('view').value;
-  $('editor').hidden=view!=='editor';$('chain').hidden=view!=='chain';$('audience').hidden=view!=='audience';
-  $('discussion').hidden=view!=='editor';$('freeze').hidden=view!=='editor';$('page-state').hidden=view==='audience';
+function point(event){
+  const r=$('render').getBoundingClientRect(), clamp=x=>Math.min(1,Math.max(0,x));
+  return {x:clamp((event.clientX-r.left)/r.width),y:clamp((event.clientY-r.top)/r.height)};
+}
+$('frame').onpointerdown=event=>{
+  if(!$('frame').classList.contains('selecting')||event.button!==0)return;
+  event.preventDefault();
+  $('frame').setPointerCapture(event.pointerId);
+  origin=point(event);boxVersion=visual().sha256;
 };
-$('save').onclick=()=>action('save',selected,{fields:Object.fromEntries(fields.map(k=>[k,$(k).value]))});
+$('frame').onpointermove=event=>{
+  if(!origin)return;
+  const p=point(event);
+  box={x:Math.min(origin.x,p.x),y:Math.min(origin.y,p.y),w:Math.abs(origin.x-p.x),h:Math.abs(origin.y-p.y)};
+  paintBox();
+};
+$('frame').onpointerup=()=>{
+  if(!origin)return;
+  origin=null;$('frame').classList.remove('selecting');
+  if(!box||box.w<.006||box.h<.006)clearAnchor();
+  else{tab('comments');$('comment').focus();}
+};
+$('frame').onpointercancel=clearAnchor;
+$('select-box').onclick=()=>{
+  clearAnchor();$('frame').classList.add('selecting');tab('comments');tell('在幻灯片上拖动，框出需要修改的地方。');
+};
+$('clear-anchor').onclick=clearAnchor;
+$('save').onclick=()=>send('save',selected,{fields:Object.fromEntries(fields.map(k=>[k,$(k).value]))});
 $('reload').onclick=()=>refresh(true);
-$('add').onclick=async()=>{const text=$('comment').value;if(!text.trim())return;
-  await action('note',selected,{...(anchor||{field:'body',start:0,end:0,quote:''}),text});
-  if(state.document.review.threads.some(t=>t.page_id===selected&&t.messages[0].text===text.trim()))$('comment').value='';
+$('add').onclick=async()=>{
+  const text=$('comment').value;
+  if(!text.trim())return;
+  const saved=box
+    ?await send('note_visual',selected,{region:box,render_sha256:boxVersion,text})
+    :await send('note',selected,{...(textAnchor||{field:'body',start:0,end:0,quote:''}),text});
+  if(saved)$('comment').value='';
 };
-$('approve-page').onclick=()=>action('confirm_page',selected);
-$('approve-chapter').onclick=()=>action('confirm_chapter',chapter().id);
+$('add-cue').onclick=async()=>{
+  if(!box||!$('comment').value.trim())return;
+  if(await send('add_cue',selected,{region:box,render_sha256:boxVersion,text:$('comment').value})){
+    $('comment').value='';
+    tab('guide');
+  }
+};
+$('approve-page').onclick=()=>send('confirm_page',selected);
+$('approve-chapter').onclick=()=>send('confirm_chapter',chapter().id);
+$('approve-visual').onclick=()=>send('confirm_visual',selected,{render_sha256:visual().sha256});
 $('freeze').onclick=()=>{location.href='/freeze'};
-refresh();setInterval(refresh,900);
+$('previous').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('view-mode').onchange=()=>{
+  if(!state)return;
+  if(dirty&&$('view-mode').value==='audience'){
+    $('view-mode').value='reading';tell('先保存编辑，再打开只读视图。');
+  }
+  clearAnchor();paintView();
+};
+$('page-search').oninput=()=>{if(state)paintIndex();};
+$('comment-filter').onchange=()=>{if(state)paintThreads();};
+$('open-presenter').onclick=()=>window.open('/presenter?play=1&page='+encodeURIComponent(selected),'_blank','noopener');
+refresh();setInterval(refresh,1200);
 </script>
-</body></html>
+</body>
+</html>

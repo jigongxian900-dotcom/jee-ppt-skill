@@ -16,15 +16,48 @@ class LayerTests(unittest.TestCase):
  def test_no_contract_does_not_claim_saved_audit(self):self.assertEqual(audit_layers({'pages':[]})['status'],'not_requested')
 
 class CrossFormatLayerTests(unittest.TestCase):
- def fixture(self,p):
+ def fixture(self,p,display_effects=False):
   from build import svg
   from engine import compile_page
   ops=[dict(id='title',kind='text',text='先验证场景\n再扩大部署',x=40,y=40,w=520,h=130,size=34,color='#abCdEf',font='Microsoft YaHei',bold=True),
        dict(id='quote',kind='text',text='Evidence before scale.',x=40,y=200,w=520,h=55,size=24,color='#abCdEf',font='Georgia',italic=True),
        dict(id='amount',kind='text',text='¥ 192,000',x=40,y=280,w=520,h=60,size=30,color='#abCdEf',font='Georgia',align='right')]
+  if display_effects:
+   ops[0]['text_effects']={
+    'tracking': -0.8, 'outline': {'width': 1.2, 'color': '#141917'},
+    'gradient': ['#6D9C81', '#294F3C'],
+   }
   rules=[dict(page_id='pilot',object_id=o['id'],text=o['text'],style={k:o.get(k,default) for k,default in [('font','Microsoft YaHei'),('size',18),('bold',False),('italic',False),('color','#292929'),('line_height',1.4)]}) for o in ops]
   d=dict(size=[800,450],pages=[dict(id='pilot',title='pilot',background='#FFFFFF',components=[dict(id='content',type='primitives',ops=ops)])],layer_contract=dict(native_text=rules))
   f=p/'deck.pptx';build(d,f);(p/'page-01.svg').write_text(svg(compile_page(d['pages'][0],d['size'])),encoding='utf8');return d,f
+
+ def test_locked_copy_and_display_effects_audit_both_formats(self):
+  import xml.etree.ElementTree as ET
+  from pptx import Presentation
+  from pptx.oxml.ns import qn
+
+  with tempfile.TemporaryDirectory() as td:
+   p=Path(td)
+   deck, pptx=self.fixture(p, display_effects=True)
+   checked=audit_layers(deck, pptx, p)
+   self.assertEqual(checked['status'], 'pass', checked['findings'])
+
+   prs=Presentation(pptx)
+   run=prs.slides[0].shapes[0].text_frame.paragraphs[1].runs[0]
+   props=run._r.get_or_add_rPr()
+   props.remove(props.find(qn('a:ln')))
+   quote=prs.slides[0].shapes[1]
+   quote._element.getparent().remove(quote._element)
+   prs.save(pptx)
+
+   svg_file=p/'page-01.svg'
+   tree=ET.parse(svg_file)
+   tree.find('.//{http://www.w3.org/2000/svg}stop').set('stop-color', '#000000')
+   tree.write(svg_file, encoding='utf8')
+   findings=audit_layers(deck, pptx, p)['findings']
+   self.assertIn({'code':'SAVED_NATIVE_TEXT_EFFECTS_CHANGED','detail':'title'}, findings)
+   self.assertIn({'code':'SAVED_SVG_TEXT_EFFECTS_CHANGED','detail':'title'}, findings)
+   self.assertIn({'code':'NATIVE_TEXT_CHECK_FAILED','detail':'Saved layer object missing or ambiguous: quote'}, findings)
  def test_multilingual_styles_case_insensitive_color_default_lineheight_and_hashes(self):
   with tempfile.TemporaryDirectory() as td:
    p=Path(td);d,f=self.fixture(p);r=audit_layers(d,f,p)

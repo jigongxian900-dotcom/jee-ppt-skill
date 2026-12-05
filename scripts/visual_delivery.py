@@ -12,6 +12,7 @@ def inspect(root,evidence=None):
   manifest=json.loads((root/'office-render.json').read_text(encoding='utf-8-sig'))
   if not isinstance(e,dict) or not isinstance(prod,dict) or not isinstance(manifest,dict):raise ValueError('Records must be objects.')
   if prod.get('art_direction',{}).get('status')=='fail':errors.append('Declared art-direction decisions were not preserved.')
+  if prod.get('final_layer_audit',{}).get('status')=='fail':errors.append('Declared layer decisions were not preserved in the final PPTX.')
   n=manifest.get('page_count')
   if not isinstance(n,int) or isinstance(n,bool) or n<1:raise ValueError('Actual render must contain positive page count.')
   if prod.get('office',{}).get('status')!='rendered_saved_reopened' or manifest.get('status')!='rendered_saved_reopened':errors.append('Current generation has not been rendered and reopened.')
@@ -32,6 +33,24 @@ def inspect(root,evidence=None):
   if not isinstance(e.get('reviewer'),str) or not e['reviewer'].strip():errors.append('Reviewer identity missing.')
  except (OSError,ValueError,TypeError,AttributeError,KeyError) as exc:errors.append('Invalid or missing review artifact: '+str(exc))
  return {'status':'blocked' if errors else 'review_evidence_bound','errors':errors,'aesthetic_acceptance':'not_inferred','limits':['Checks current-generation artifact identity and review coverage, not truthful observations, taste, factual accuracy, or user acceptance.']}
-if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('output');p.add_argument('--evidence');a=p.parse_args();r=inspect(a.output,a.evidence)
- (Path(a.output)/'visual-delivery.json').write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf8');print(json.dumps(r,ensure_ascii=False));raise SystemExit(2 if r['status']=='blocked' else 0)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path, help='Existing production directory.')
+    parser.add_argument('--evidence', type=Path, help='Review observations bound to the actual renders.')
+    parser.add_argument('--final', action='store_true',
+                        help='Require reviewed renders for the current PPTX. Exit 3 if review has not run.')
+    args = parser.parse_args(argv)
+    result = inspect(args.output, args.evidence)
+    (args.output / 'visual-delivery.json').write_text(
+        json.dumps(result, ensure_ascii=False, indent=2), encoding='utf8'
+    )
+    print(json.dumps(result, ensure_ascii=False))
+    if result['status'] == 'blocked':
+        return 2
+    if args.final and result['status'] == 'draft_unreviewed':
+        return 3
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

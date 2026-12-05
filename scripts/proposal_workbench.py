@@ -1,4 +1,4 @@
-"""Serve a local proposal manuscript with revision checks and chapter confirmation."""
+"""Serve a local manuscript, rendered slides and versioned presentation review."""
 from __future__ import annotations
 
 import argparse
@@ -11,12 +11,18 @@ from pathlib import Path
 from secrets import compare_digest, token_urlsafe
 from tempfile import NamedTemporaryFile
 from threading import Lock
+from urllib.parse import parse_qs, urlsplit
 from webbrowser import open_new_tab
+from workbench_media import (
+    MIME, RenderedDeck, notes_markdown, offline_presenter, pptx_with_notes,
+    screen_version, validate_region,
+)
 
 
 SCHEMA = "slide-master/manuscript-v1"
 ASSET = Path(__file__).resolve().parents[1] / "assets/proposal-workbench.html"
 FIELDS = ("title", "body", "notes")
+EDITABLE = (*FIELDS, "guide", "notes_en")
 LIMIT = 1_000_000
 
 
@@ -29,7 +35,9 @@ def digest(value):
 
 
 def page_version(page):
-    return digest({key: page[key] for key in ("id", *FIELDS)})
+    copy = {key: page[key] for key in ("id", *FIELDS)}
+    copy.update({key: page[key] for key in ("guide", "notes_en") if page.get(key)})
+    return digest(copy)
 
 
 def chapter_version(chapter):
@@ -63,14 +71,27 @@ def read(path):
         for page in chapter["pages"]:
             if not all(isinstance(page.get(key), str) for key in FIELDS) or not page["title"].strip():
                 raise ValueError("页面需要标题、正文和讲稿字段")
+            if any(not isinstance(page.get(key, ""), str) for key in EDITABLE):
+                raise ValueError("讲稿和讲解稿需要使用文字")
+            cues = page.get("cues", [])
+            if not isinstance(cues, list):
+                raise ValueError("讲解步骤需要按播放顺序填写")
+            for cue in cues:
+                if not isinstance(cue, dict) or not isinstance(cue.get("label"), str) or not cue["label"].strip():
+                    raise ValueError("讲解步骤缺少提示文字")
+                validate_region(cue.get("region"))
     doc.setdefault("review", {})
-    for key, empty in (("threads", []), ("pages", {}), ("chapters", {}), ("history", [])):
+    for key, empty in (("threads", []), ("pages", {}), ("chapters", {}), ("history", []), ("visual", {})):
         doc["review"].setdefault(key, empty)
     return doc, sha256(raw).hexdigest()
 
 
-def page_pending(doc, page_id):
-    return any(thread["page_id"] == page_id and not thread.get("resolved_at") for thread in doc["review"]["threads"])
+def page_pending(doc, page_id, visual=False):
+    return any(
+        thread["page_id"] == page_id and not thread.get("resolved_at")
+        and (thread.get("kind") == "visual") == visual
+        for thread in doc["review"]["threads"]
+    )
 
 
 def chapter_receipt(doc, chapter):
@@ -88,24 +109,39 @@ def chapter_receipt(doc, chapter):
     return None
 
 
-def inspect(doc, revision):
+def inspect(doc, revision, previews=None, pptx=False):
     reviews = doc["review"]
     statuses = {}
     chapters = {}
+    visual = {}
     for chapter in doc["chapters"]:
         for page in chapter["pages"]:
             old = reviews["pages"].get(page["id"])
             current = page_version(page)
             status = "confirmed" if old and old["sha256"] == current else ("stale" if old else "pending")
             statuses[page["id"]] = {"sha256": current, "status": "discussion" if page_pending(doc,page["id"]) else status}
+            render = (previews or {}).get(page["id"])
+            if render:
+                approved = reviews.get("visual", {}).get(page["id"], {})
+                fresh = screen_version(page) == render["screen_sha256"]
+                if not fresh:
+                    view_status = "outdated"
+                elif page_pending(doc, page["id"], visual=True):
+                    view_status = "discussion"
+                elif approved.get("sha256") == render["sha256"] and approved.get("screen_sha256") == render["screen_sha256"]:
+                    view_status = "confirmed"
+                else:
+                    view_status = "stale" if approved else "pending"
+                visual[page["id"]] = {**render, "status": view_status}
         old = reviews["chapters"].get(chapter["id"])
         current = chapter_version(chapter)
         matched = chapter_receipt(doc,chapter)
         chapters[chapter["id"]] = {"sha256": current, "status": "confirmed" if matched else ("stale" if old else "pending")}
-    return {"document": doc, "revision": revision, "pages": statuses, "chapters": chapters}
+    return {"document": doc, "revision": revision, "pages": statuses, "chapters": chapters,
+            "visual": visual, "render_revision": digest(visual), "has_pptx": pptx}
 
 
-def update(doc, action):
+def update(doc, action, previews=None):
     review = doc["review"]
     name = action.get("action")
     target = action.get("id")
@@ -115,18 +151,57 @@ def update(doc, action):
     if name == "save":
         page = page_map[target]
         fields = action.get("fields", {})
-        if set(fields) != set(FIELDS) or not all(isinstance(text, str) for text in fields.values()) or not fields["title"].strip():
+        if (not isinstance(fields, dict) or not set(FIELDS) <= set(fields) <= set(EDITABLE)
+                or not all(isinstance(value, str) for value in fields.values()) or not fields["title"].strip()):
             raise ValueError("标题、正文和讲稿格式不正确")
-        before = {key:page[key] for key in FIELDS}
+        before = {key: page.get(key, "") for key in fields}
         if before != fields:
             review["history"].append({"page_id":target,"before":before,"sha256":page_version(page),"at":timestamp})
-        page.update(fields)
+            page.update(fields)
+    elif name in ("note_visual", "confirm_visual", "add_cue"):
+        page = page_map[target]
+        render = (previews or {}).get(target)
+        if not render or action.get("render_sha256") != render["sha256"]:
+            raise ValueError("画面已换版，请重新看稿")
+        if name == "note_visual":
+            region = validate_region(action.get("region"))
+            message = action.get("text", "").strip()
+            if not message:
+                raise ValueError("批注内容为空")
+            review["threads"].append({"id": token_urlsafe(10), "page_id": target, "kind": "visual",
+                "render_sha256": render["sha256"], "region": region,
+                "messages": [{"author": doc["owner"], "text": message, "at": timestamp}]})
+            review["visual"].pop(target, None)
+        elif name == "confirm_visual":
+            if screen_version(page) != render["screen_sha256"] or page_pending(doc, target, visual=True):
+                raise ValueError("请同步当前画面并核对待处理的画面批注")
+            review["visual"][target] = {"sha256": render["sha256"], "screen_sha256": render["screen_sha256"],
+                                        "record_id": token_urlsafe(10), "at": timestamp}
+        else:
+            region = validate_region(action.get("region"))
+            label = action.get("text", "").strip()
+            if not label:
+                raise ValueError("请为讲解步骤写一句提示")
+            if screen_version(page) != render["screen_sha256"]:
+                raise ValueError("请先同步当前上屏文案")
+            cues = page.setdefault("cues", [])
+            if cues and page.get("cue_render_sha256") != render["sha256"]:
+                raise ValueError("请在讲解稿中移除旧版讲解步骤，再为新版框选")
+            cues.append({"label": label, "region": region})
+            page["cue_render_sha256"] = render["sha256"]
+    elif name == "remove_cue":
+        page = page_map[target]
+        index = action.get("index")
+        cues = page.get("cues", [])
+        if type(index) is not int or not 0 <= index < len(cues):
+            raise ValueError("讲解步骤不存在")
+        del cues[index]
     elif name == "note":
         page = page_map[target]
         field, start, end, quote = (action.get(k) for k in ("field","start","end","quote"))
-        if field not in FIELDS or type(start) is not int or type(end) is not int or not 0 <= start <= end <= len(page[field]):
+        if field not in EDITABLE or type(start) is not int or type(end) is not int or not 0 <= start <= end <= len(page.get(field, "")):
             raise ValueError("选区无效")
-        if quote != page[field][start:end]:
+        if quote != page.get(field, "")[start:end]:
             raise ValueError("引文已变化，请重新选中文字")
         text = action.get("text", "").strip()
         if not text:
@@ -189,7 +264,16 @@ def save(path, doc, expected_revision):
         temp.unlink(missing_ok=True)
 
 
-def serve(path, port, open_browser=False):
+def serve(path, port, open_browser=False, deck_dir=None, owner="审阅者", authored_stage=None):
+    rendered = RenderedDeck(deck_dir) if deck_dir else None
+    if authored_stage:
+        if not rendered:
+            raise ValueError("绑定动效 HTML 时请同时指定制作目录")
+        authored_stage = authored_stage.resolve(strict=True)
+    if rendered and not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as stream:
+            stream.write(encode(rendered.draft(owner)))
     path = path.resolve(strict=True)
     read(path)
     token = token_urlsafe(32)
@@ -207,6 +291,8 @@ def serve(path, port, open_browser=False):
             self.send_header("Cache-Control","no-store")
             self.send_header("X-Content-Type-Options","nosniff")
             self.send_header("X-Frame-Options","DENY")
+            if kind == MIME[".svg"]:
+                self.send_header("Content-Security-Policy", "sandbox; default-src 'none'; img-src data:")
             if filename:
                 self.send_header("Content-Disposition",f'attachment; filename="{filename}"')
             self.end_headers()
@@ -220,16 +306,40 @@ def serve(path, port, open_browser=False):
         def do_GET(self):
             if not self.local():
                 return self.send_body(403,encode({"error":"仅本机工作台可用"}))
-            if self.path=="/":
+            request = urlsplit(self.path)
+            route = request.path
+            if route=="/":
                 return self.send_body(200,template,"text/html; charset=utf-8")
-            if self.path not in ("/state","/freeze"):
+            if route not in ("/state", "/freeze", "/preview", "/notes", "/presenter", "/notes-pptx"):
                 return self.send_body(404,encode({"error":"入口不存在"}))
             try:
                 with lock:
                     doc, revision = read(path)
-                    if self.path=="/freeze":
+                    if route=="/freeze":
                         return self.send_body(200,encode(frozen(doc)),filename="frozen-manuscript.json")
-                    self.send_body(200,encode(inspect(doc,revision)))
+                    if route=="/notes":
+                        return self.send_body(200, notes_markdown(doc), "text/markdown; charset=utf-8", "speaker-notes.md")
+                    if route=="/presenter" and rendered:
+                        filename = None if parse_qs(request.query).get("play") == ["1"] else "presenter.html"
+                        stage = authored_stage if filename else None
+                        return self.send_body(200, offline_presenter(rendered, doc, stage), "text/html; charset=utf-8", filename)
+                    if route=="/notes-pptx" and rendered:
+                        return self.send_body(200, pptx_with_notes(rendered, doc),
+                            "application/vnd.openxmlformats-officedocument.presentationml.presentation", "with-speaker-notes.pptx")
+                    previews, pptx = rendered.previews() if rendered else ({}, False)
+                    if route=="/preview" and rendered:
+                        key = parse_qs(request.query)
+                        render = previews.get(key.get("page", [""])[0])
+                        if not render or render["sha256"] != key.get("v", [""])[0]:
+                            return self.send_body(404, encode({"error":"画面已更新或尚未生成"}))
+                        image = rendered.file(render["file"])
+                        data = image.read_bytes()
+                        if sha256(data).hexdigest() != render["sha256"]:
+                            raise ValueError("画面已更新，请重新载入")
+                        return self.send_body(200, data, MIME[image.suffix])
+                    if route != "/state":
+                        return self.send_body(404, encode({"error":"尚未绑定制作目录"}))
+                    self.send_body(200,encode(inspect(doc,revision,previews,pptx)))
             except (OSError, ValueError, TypeError, KeyError) as exc:
                 self.send_body(409,encode({"error":str(exc)}))
 
@@ -247,10 +357,11 @@ def serve(path, port, open_browser=False):
                     doc, revision = read(path)
                     if command.get("revision")!=revision:
                         return self.send_body(409,encode({"error":"文件已更新。当前输入保留，确认新版后再保存。"}))
-                    update(doc,command)
+                    previews, pptx = rendered.previews() if rendered else ({}, False)
+                    update(doc,command,previews)
                     save(path,doc,revision)
                     updated, revision = read(path)
-                    self.send_body(200,encode(inspect(updated,revision)))
+                    self.send_body(200,encode(inspect(updated,revision,previews,pptx)))
             except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 self.send_body(400,encode({"error":str(exc)}))
 
@@ -267,5 +378,8 @@ if __name__=="__main__":
     parser.add_argument("manuscript",type=Path)
     parser.add_argument("--port",type=int,default=0)
     parser.add_argument("--open",action="store_true")
+    parser.add_argument("--deck", type=Path, help="Jee PPT 制作目录。母稿不存在时从当前页序创建。")
+    parser.add_argument("--owner", default="审阅者", help="新建母稿的确认人名称")
+    parser.add_argument("--stage", type=Path, help="将本项目的离线动效 HTML 与当前讲稿一起下载")
     config=parser.parse_args()
-    serve(config.manuscript,config.port,config.open)
+    serve(config.manuscript,config.port,config.open,config.deck,config.owner,config.stage)

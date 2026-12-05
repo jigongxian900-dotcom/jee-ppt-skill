@@ -1,4 +1,4 @@
-import json,tempfile,unittest
+import json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from visual_delivery import inspect,sha
 class Gate(unittest.TestCase):
@@ -32,4 +32,32 @@ class Gate(unittest.TestCase):
   f=self.p/'office-render.json';m=json.loads(f.read_text());m['generation_id']='old';f.write_text(json.dumps(m));self.assertEqual(self.check(),'blocked')
  def test_old_manifest_png(self):
   f=self.p/'office-render.json';m=json.loads(f.read_text());m['render_hashes']['1']='old';f.write_text(json.dumps(m));self.assertEqual(self.check(),'blocked')
+
+ def test_final_pptx_with_failed_layer_audit_cannot_pass(self):
+  production_file = self.p / 'production.json'
+  production = json.loads(production_file.read_text())
+  production['final_layer_audit'] = {'status': 'fail'}
+  production_file.write_text(json.dumps(production))
+  self.assertEqual(self.check(), 'blocked')
+
+ def test_final_cli_distinguishes_reviewed_pptx_from_draft(self):
+  command = [sys.executable, str(Path(__file__).with_name('visual_delivery.py')), str(self.p)]
+  draft = subprocess.run(command, capture_output=True, text=True)
+  self.assertEqual(draft.returncode, 0)
+  self.assertEqual(json.loads(draft.stdout)['status'], 'draft_unreviewed')
+  pending = subprocess.run([*command, '--final'], capture_output=True, text=True)
+  self.assertEqual(pending.returncode, 3)
+  self.assertEqual(json.loads(pending.stdout)['status'], 'draft_unreviewed')
+
+  evidence = self.p / 'review.json'
+  evidence.write_text(json.dumps(self.e), encoding='utf8')
+  final_command = [*command, '--final', '--evidence', str(evidence)]
+  final = subprocess.run(final_command, capture_output=True, text=True)
+  self.assertEqual(final.returncode, 0)
+  self.assertEqual(json.loads(final.stdout)['status'], 'review_evidence_bound')
+  (self.p / 'office-1.png').write_bytes(b'new render')
+  stale = subprocess.run(final_command, capture_output=True, text=True)
+  self.assertEqual(stale.returncode, 2)
+  self.assertEqual(json.loads(stale.stdout)['status'], 'blocked')
+
 if __name__=='__main__':unittest.main()

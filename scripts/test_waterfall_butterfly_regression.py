@@ -24,6 +24,14 @@ class HeldOutTests(unittest.TestCase):
         ops = compile({'kind': 'waterfall', 'data': data, 'show_end_label': False})
         self.assertGreater(bar(ops, 'bar-2')['h'], 0)
         self.assertFalse(any(op['id'].endswith('value-2') for op in ops))
+    def test_value_label_offset_preserves_waterfall_bar_geometry(self):
+        spec = {'kind': 'waterfall', 'data': {'start': 4, 'changes': [{'name': 'Queue', 'value': 16}], 'end': 20}}
+        original = compile(spec)
+        spaced = compile(dict(spec, value_label_offset=12))
+        self.assertEqual(bar(original, 'bar-1'), bar(spaced, 'bar-1'))
+        self.assertEqual(bar(spaced, 'value-1')['y'], bar(original, 'value-1')['y'] - 12)
+        with self.assertRaisesRegex(ValueError, 'value_label_offset'):
+            compile(dict(spec, value_label_offset=-1))
     def test_rank_holdouts_same_shared_axis(self):
         for left,right in [([6,3],[-3,-1]),([18,0],[-9,-4.5])]:
             ops=compile({'kind':'butterfly','axis_max':20,'data':{'categories':['A','B'],'left':{'values':left},'right':{'values':right}}})

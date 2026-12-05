@@ -1,6 +1,6 @@
 """Compile Slide Master source into SVG/HTML and, when requested, native editable PPTX."""
 import argparse, hashlib, html, json
-from text_runs import validated_runs
+from text_runs import validated_runs, validated_text_effects
 from pathlib import Path
 from engine import compile_page, resolve_image_paths, path_commands, vector_chart_output
 from native_pptx import build as build_native_pptx
@@ -13,6 +13,21 @@ def svg(scene):
         op=f' opacity="{o["opacity"]}"' if o.get('opacity') is not None else ''
         if k=='text':
             runs=validated_runs(o)
+            effects=validated_text_effects(o)
+            fill=o['color']
+            appearance=''
+            if 'gradient' in effects:
+                gradient_id=object_id(scene['id'],o['id'],'text-gradient')
+                top,bottom=effects['gradient']
+                out.append(f'<defs><linearGradient id="{gradient_id}" x1="0%" x2="0%" y1="0%" y2="100%">'
+                           f'<stop offset="0%" stop-color="{top}"/><stop offset="100%" stop-color="{bottom}"/>'
+                           '</linearGradient></defs>')
+                fill=f'url(#{gradient_id})'
+            if effects.get('tracking'):
+                appearance+=f' letter-spacing="{effects["tracking"]}px"'
+            if 'outline' in effects:
+                outline=effects['outline']
+                appearance+=f' stroke="{outline["color"]}" stroke-width="{outline["width"]}" stroke-linejoin="round" paint-order="stroke fill"'
             out.append(f'<g {attr} data-box="{o["x"]},{o["y"]},{o["w"]},{o["h"]}">')
             for j,line in enumerate(o['text'].split('\n')):
                 align=o.get('align','left'); tx=o['x']+o['w']/2 if align=='center' else o['x']+o['w'] if align=='right' else o['x']; anchor='middle' if align=='center' else 'end' if align=='right' else 'start'
@@ -22,7 +37,7 @@ def svg(scene):
                 content=esc(line)
                 if runs is not None:
                     content=''.join('<tspan fill="'+esc(r['color'])+'" font-weight="'+('700' if r['bold'] else '400')+'" font-style="'+('italic' if r['italic'] else 'normal')+'">'+esc(r['text'])+'</tspan>' for r in runs)
-                out.append(f'<text{space} x="{tx}" y="{o["y"]+o.get("size",18)+j*o.get("size",18)*o.get("line_height",1.4)}" text-anchor="{anchor}" fill="{o["color"]}" font-family="{font}" font-style="{italic}" font-size="{o.get("size",18)}" font-weight="{700 if o.get("bold") else 400}">{content}</text>')
+                out.append(f'<text{space}{appearance} x="{tx}" y="{o["y"]+o.get("size",18)+j*o.get("size",18)*o.get("line_height",1.4)}" text-anchor="{anchor}" fill="{fill}" font-family="{font}" font-style="{italic}" font-size="{o.get("size",18)}" font-weight="{700 if o.get("bold") else 400}">{content}</text>')
             out.append('</g>')
         elif k=='image':
             left,top,right,bottom=o.get('crop',[0,0,0,0])

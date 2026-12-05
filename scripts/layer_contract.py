@@ -1,9 +1,63 @@
-from text_runs import validated_runs
 """Verify declared fixed image/text layers from the saved artifact, not intent alone."""
 import hashlib,json,math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from text_baseline import effective_line_height
+from text_runs import validated_runs, validated_text_effects
+
+SVG = '{http://www.w3.org/2000/svg}'
+
+
+def native_effects_match(run, effects):
+    from pptx.oxml.ns import qn
+    props = run._r.get_or_add_rPr()
+    if int(props.get('spc', '0')) != round(effects.get('tracking', 0) * 75):
+        return False
+    outline = effects.get('outline')
+    if outline:
+        stroke = props.find(qn('a:ln'))
+        color = props.find('/'.join(map(qn, ('a:ln', 'a:solidFill', 'a:srgbClr'))))
+        if stroke is None or int(stroke.get('w', '0')) != round(outline['width'] * 9525):
+            return False
+        if color is None or color.get('val', '').upper() != outline['color'][1:].upper():
+            return False
+    if 'gradient' in effects:
+        gradient = props.find(qn('a:gradFill'))
+        if gradient is None:
+            return False
+        line = gradient.find(qn('a:lin'))
+        stops = gradient.findall(qn('a:gsLst') + '/' + qn('a:gs'))
+        observed = [(s.get('pos'), c.get('val', '').upper()) for s in stops for c in s.findall(qn('a:srgbClr'))]
+        expected = list(zip(('0', '100000'), (color[1:].upper() for color in effects['gradient'])))
+        if line is None or line.get('ang') != '5400000' or observed != expected:
+            return False
+    return True
+
+
+def svg_effects_match(node, root, effects):
+    tracking = effects.get('tracking', 0)
+    if node.get('letter-spacing', '0px') != (f'{tracking}px' if tracking else '0px'):
+        return False
+    outline = effects.get('outline')
+    if outline:
+        if node.get('stroke', '').upper() != outline['color'].upper():
+            return False
+        if node.get('stroke-width') != str(outline['width']) or node.get('paint-order') != 'stroke fill':
+            return False
+    if 'gradient' in effects:
+        fill = node.get('fill', '')
+        if not fill.startswith('url(#') or not fill.endswith(')'):
+            return False
+        gradients = [g for g in root.iter(SVG+'linearGradient') if g.get('id') == fill[5:-1]]
+        if len(gradients) != 1:
+            return False
+        gradient = gradients[0]
+        if [gradient.get(k) for k in ('x1', 'x2', 'y1', 'y2')] != ['0%', '0%', '0%', '100%']:
+            return False
+        observed = [(s.get('offset'), s.get('stop-color', '').upper()) for s in gradient.findall(SVG+'stop')]
+        return observed == list(zip(('0%', '100%'), map(str.upper, effects['gradient'])))
+    return True
+
 
 def audit_layers(deck,pptx=None,svg_dir=None):
     rules=deck.get('layer_contract')
@@ -72,11 +126,17 @@ def audit_layers(deck,pptx=None,svg_dir=None):
     for r in rules.get('native_text',[]):
         try:
             obj=find(r['page_id'],r['object_id'])
+            if obj.get('kind')!='text' or obj.get('text')!=r['text']:
+                fail('NATIVE_TEXT_SOURCE_CHANGED',r['object_id'])
+                continue
             specs=validated_runs(obj)
-            if obj.get('kind')!='text' or obj['text']!=r['text']:fail('NATIVE_TEXT_SOURCE_CHANGED',r['object_id'])
+            effects=validated_text_effects(obj)
             if saved:
                 sh=saved_shape(r['page_id'],r['object_id'])
-                if not sh.has_text_frame or sh.text!=r['text']:fail('SAVED_NATIVE_TEXT_MISSING',r['object_id'])
+                if not sh.has_text_frame or sh.text!=r['text']:
+                    fail('SAVED_NATIVE_TEXT_MISSING',r['object_id'])
+                    if not sh.has_text_frame:
+                        continue
                 if specs is not None:
                     from pptx.enum.text import MSO_AUTO_SIZE
                     if sh.text_frame.word_wrap is not False or sh.text_frame.auto_size!=MSO_AUTO_SIZE.NONE:
@@ -85,13 +145,17 @@ def audit_layers(deck,pptx=None,svg_dir=None):
                     fail('SAVED_NATIVE_RUN_COUNT_CHANGED',r['object_id'])
                 for para in sh.text_frame.paragraphs:
                     for ri,run in enumerate(para.runs):
+                        if effects and not native_effects_match(run,effects):
+                            fail('SAVED_NATIVE_TEXT_EFFECTS_CHANGED',r['object_id'])
                         for key,expected in {**{'font':obj.get('font','Microsoft YaHei'),'size':obj.get('size',18),'bold':bool(obj.get('bold',False)),'italic':bool(obj.get('italic',False)),'color':obj.get('color','#292929'),'line_height':effective_line_height(obj)},**r.get('style',{}),**({k:v for k,v in specs[ri].items() if k!='text'} if specs is not None and ri<len(specs) else {})}.items():
                             if specs is not None and ri<len(specs) and run.text!=specs[ri]['text']:fail('SAVED_NATIVE_RUN_TEXT_CHANGED',r['object_id'])
                             if key=='font':actual=run.font.name
                             elif key=='size':actual=run.font.size.pt/0.75 if run.font.size is not None else None
                             elif key=='bold':actual=bool(run.font.bold)
                             elif key=='italic':actual=bool(run.font.italic)
-                            elif key=='color':actual=('#'+str(run.font.color.rgb)) if run.font.color.type==1 else None
+                            elif key=='color':
+                                if 'gradient' in effects:continue
+                                actual=('#'+str(run.font.color.rgb)) if run.font.color.type==1 else None
                             elif key=='line_height':actual=para.line_spacing
                             else:raise ValueError('Unsupported native style field: '+key)
                             if key=='color' and isinstance(actual,str):actual=actual.upper();expected=expected.upper()
@@ -114,7 +178,7 @@ def audit_layers(deck,pptx=None,svg_dir=None):
                     if not math.isclose(val,obj[key],abs_tol=.03):fail('SAVED_TEXT_BOX_CHANGED',r['object_id']+':'+key)
             if svg_roots:
                 g=svg_text(r['page_id'],r['object_id'])
-                lines=list(g.findall('{http://www.w3.org/2000/svg}text'))
+                lines=list(g.findall(SVG+'text'))
                 if '\n'.join(''.join(n.itertext()) for n in lines)!=r['text']:fail('SAVED_SVG_TEXT_CHANGED',r['object_id'])
                 box=[float(v) for v in g.get('data-box','').split(',')]
                 if len(box)!=4 or any(not math.isclose(v,obj[k],abs_tol=.03) for v,k in zip(box,('x','y','w','h'))):
@@ -123,6 +187,10 @@ def audit_layers(deck,pptx=None,svg_dir=None):
                 expected.update(r.get('style',{}))
                 for i,node in enumerate(lines):
                     actual={'font':node.get('font-family','').split(',')[0].strip(),'size':float(node.get('font-size',0)),'bold':node.get('font-weight')=='700','italic':node.get('font-style')=='italic','color':node.get('fill')}
+                    if effects and not svg_effects_match(node,svg_roots[r['page_id']],effects):
+                        fail('SAVED_SVG_TEXT_EFFECTS_CHANGED',r['object_id'])
+                    if 'gradient' in effects:
+                        actual.pop('color')
                     for key,value in actual.items():
                         wanted=expected[key]
                         if key=='color' and isinstance(value,str):value=value.upper();wanted=wanted.upper()

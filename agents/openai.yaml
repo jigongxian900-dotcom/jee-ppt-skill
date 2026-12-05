@@ -1,4 +1,4 @@
 interface:
-  display_name: "Jee PPT"
+  display_name: "jee-ppt"
   short_description: "从一句话或资料出发，查证、做图并设计演示文稿"
   default_prompt: "使用 $jee-ppt，把这句话或资料做成可直接使用的演示文稿。主动查证和组织内容，让复杂关系长成可读的图和完整画面。实际打开、检查并修好交付稿。"

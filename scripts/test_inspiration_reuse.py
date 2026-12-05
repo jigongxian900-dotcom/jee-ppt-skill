@@ -67,7 +67,11 @@ class InspirationReuseTests(unittest.TestCase):
    with self.subTest(query=query):
     match=search_pages(query,cases,1)[0]
     self.assertEqual(match['id'],want)
-    self.assertTrue(all(match[field] for field in ('locator','focus','composition','condition','pptx','evidence')))
+    destination=match['url']
+    if not destination.startswith('https://'):
+     target=(INDEX.parent/destination).resolve()
+     self.assertTrue(target.is_relative_to(INDEX.parent.parent.resolve()) and target.is_file())
+    self.assertTrue(all(match[field] for field in ('locator','focus','composition','condition','pptx','url')))
   self.assertFalse(search_pages('无法配对的陌生问题',cases))
 
  def test_retired_page_cases_are_absent_from_default_search(self):

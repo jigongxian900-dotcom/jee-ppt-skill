@@ -25,12 +25,22 @@ def pacing(slides):
     return segments
 
 
+def attach_console(raw, config):
+    if "window.slideMasterPresenter" not in raw or "data-sm-console-actions" not in raw:
+        raise ValueError("The offline deck must provide window.slideMasterPresenter and data-sm-console-actions")
+    if re.search(r'\bid\s*=\s*["\']sm-console-config["\']', raw):
+        raise ValueError("Use the editable stage before the speaker console was added")
+    if not re.search(r"</body\s*>", raw, re.IGNORECASE):
+        raise ValueError("Missing body closing tag")
+    payload = json.dumps(config, ensure_ascii=False).replace("<", "\\u003c")
+    snippet = '<script type="application/json" id="sm-console-config">'+payload+"</script><script>"+ASSET.read_text(encoding="utf-8")+"</script>"
+    return re.sub(r"</body\s*>", lambda _m: snippet+"</body>", raw, count=1, flags=re.IGNORECASE)
+
+
 def build(html, manifest, output, report=None):
     if output.resolve() == html.resolve():
         raise ValueError("Use a new output file")
     raw = html.read_text(encoding="utf-8")
-    if "window.slideMasterPresenter" not in raw or "data-sm-console-actions" not in raw:
-        raise ValueError("The offline deck must provide window.slideMasterPresenter and data-sm-console-actions")
     config = json.loads(manifest.read_text(encoding="utf-8-sig"))
     items = config.get("slides", [])
     if not isinstance(config.get("title"),str) or not config["title"].strip() or not items:
@@ -57,11 +67,7 @@ def build(html, manifest, output, report=None):
         slide["preview"] = f"data:{mime};base64," + b64encode(image.read_bytes()).decode("ascii")
     identity = raw + json.dumps(config,ensure_ascii=False,sort_keys=True,separators=(",",":"))
     config["bundle_id"] = sha256(identity.encode("utf-8")).hexdigest()[:16]
-    payload = json.dumps(config,ensure_ascii=False).replace("<","\\u003c")
-    snippet = '<script type="application/json" id="sm-console-config">'+payload+"</script><script>"+ASSET.read_text(encoding="utf-8")+"</script>"
-    if not re.search(r"</body\s*>",raw,re.IGNORECASE):
-        raise ValueError("Missing body closing tag")
-    final = re.sub(r"</body\s*>",lambda _m:snippet+"</body>",raw,count=1,flags=re.IGNORECASE)
+    final = attach_console(raw, config)
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(final,encoding="utf-8")
     if report:

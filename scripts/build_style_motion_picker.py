@@ -24,15 +24,15 @@ def photo_uri(path):
 
 def card(case):
     style_id, title, use, desc, source, group = (case[k] for k in ("id","title","use","desc","source","group"))
-    img = photo_uri(ROOT/source)
+    img = photo_uri(SAMPLES/source)
     compare = ""
     if case.get("compare"):
-        earlier=photo_uri(ROOT/case["compare"])
+        earlier=photo_uri(SAMPLES/case["compare"])
         compare = f'<button class="compare" type="button" data-baseline="{earlier}">看同内容对照</button>'
     return f'''<article class="style" data-group="{escape(group)}">
   <button class="zoom" type="button" aria-label="放大{escape(title)}"><img width="960" height="540" alt="{escape(title)}实渲" src="data:image/jpeg;base64,{img}"></button>
   <div class="body"><span class="use">{escape(use)} · PowerPoint 实渲</span><h3>{escape(title)}</h3><p>{escape(desc)}</p>{compare}
-  <label class="option"><input type="radio" name="style" value="{escape(title)}（{escape(style_id)}）">选作参考</label></div></article>'''
+  <label class="option"><input type="radio" name="style" value="{escape(title)}（{style_id}）">选作参考</label></div></article>'''
 
 
 def uri(path, mime):

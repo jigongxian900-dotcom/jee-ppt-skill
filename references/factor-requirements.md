@@ -14,4 +14,4 @@ requirement = remaining_requirement(actual_order, monthly_target,
 - Order must be explicit. A-then-B means `(A1-A0)*B0`, then `A1*(B1-B0)`; B-then-A produces different factor amounts with the same reconciled total. No causal attribution or unique attribution claim.
 - Inputs are finite nonnegative factors, and caller must verify compatible period/unit/denominator. It cannot infer whether store-days or store count is the appropriate factor.
 - Remaining-day requirement assumes the cutoff day is completed and counts later complete calendar days. Gap/remaining days is a requirement, not forecast, feasibility or authorized action. At period end with an unmet target, per-day result is null, not infinity; achieved targets return zero remaining requirement.
-- Tests cover growth, decline, zero factors, both orderings, invalid input, and closed or overachieved periods.
+- Tests cover growth/decline/zero factors, both orderings, invalid input and closed/overachieved periods. Actual Indonesia case compares against existing same-topic external-skill pages; it closes identified analytical gaps but does not demonstrate mainstream quality leadership.

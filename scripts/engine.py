@@ -715,6 +715,9 @@ def _chart_ops(spec,at):
             zero_y=py+ph-(0-vmin)/(vmax-vmin)*ph
             L('zero-baseline',px,zero_y,px+pw,zero_y,'#7B818A',1.6)
             n=len(vals); slot=pw/n; bw=min(88,slot*.56)
+            label_offset = spec.get('value_label_offset', 0)
+            if not finite(label_offset) or label_offset < 0:
+                raise ValueError('Waterfall value_label_offset must be a finite non-negative number')
             def yy(v): return py+ph-(v-vmin)/(vmax-vmin)*ph
             if len(vals)>2: L('connector-start',px+slot*.5+bw/2,yy(start),px+slot*1.5-bw/2,yy(start),'#B9BBC0',1)
             for i,(lo,hi,val,name) in enumerate(zip(lows,highs,vals,names)):
@@ -725,7 +728,7 @@ def _chart_ops(spec,at):
                 R(f'bar-{i}',cx-bw/2,top,bw,max(0,bottom-top),color)
                 endpoint_label = 'show_start_label' if i == 0 else 'show_end_label' if i == n-1 else None
                 if endpoint_label is None or spec.get(endpoint_label, True):
-                    T(f'value-{i}',f'{val:+,.{decimals}f}' if 0<i<n-1 else f'{val:,.{decimals}f}',cx-slot*.55,top-27,slot*1.1,22,13,color,True,'center')
+                    T(f'value-{i}',f'{val:+,.{decimals}f}' if 0<i<n-1 else f'{val:,.{decimals}f}',cx-slot*.55,top-27-label_offset,slot*1.1,22,13,color,True,'center')
                 T(f'label-{i}',name,cx-slot*.52,py+ph+12,slot*1.04,34,13,muted,False,'center')
                 if 0<i<n-1:
                     prev=hi if val>=0 else lo; L(f'connector-{i}',cx+bw/2,yy(prev),px+slot*(i+1.5)-bw/2,yy(prev),'#B9BBC0',1)

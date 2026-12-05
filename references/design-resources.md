@@ -34,7 +34,7 @@
 
 ### 图标库选用
 
-1. **选一套画法。** 小版面、细证据用线描 Tabler。希望投影上更实、边界更紧凑时试 Tabler Filled。需要厚重直角或双色面时，从现有 [PPT Master 图标库](https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/templates/icons/README.md)打开 CHUNK 或 Phosphor 实物，并查[各库授权](https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/templates/icons/THIRD_PARTY_NOTICES.md)。官方标识使用品牌给的素材。
+1. **选一套画法。** 小版面、细证据用线描 Tabler。希望投影上更实、边界更紧凑时试 Tabler Filled。需要厚重直角或双色面时，从现有 PPT Master 图标库打开 CHUNK 或 Phosphor 实物，并查各库授权。官方标识使用品牌给的素材。
 2. **用实物搜图标。** 把「进展」「经营」等概念换成箱件、靶标、路线或节点。优先沿用同一图标家族、可见尺寸、笔画和间距。同一个意思在相邻页用同一个图标。需要自绘标志或专用结构时保留原始路径。
 3. **查放映结果。** 用 `design_kit.py` 的本地 Tabler 放置命令生成原生矢量，沿标题文字的实际视觉中心排。其他 SVG 走支持的[原生转换](native-pptx-workflow.md)，按成品里的对象确认能否独立改色、移位。缩小后若形状辨不清，换更简单的轮廓或调笔画。图标靠近它所指的对象，数字和主图拥有更大的视觉权重。
 

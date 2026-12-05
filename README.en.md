@@ -1,4 +1,4 @@
-# Jee PPT · Jee吉吉
+# jee-ppt · Jee吉吉
 
 [Four sample decks and editable PowerPoint files](README.md#作品集).
 
@@ -11,4 +11,4 @@ Field Notes is an original slide with synthetic data. Its chart has an embedded 
 
 Download the entire case directory and open `index.html` to compare the authored reference, browser rendering and PowerPoint rendering. This showcases one verified workflow, not a quality score or performance guarantee.
 
-The main branch contains Jee PPT v0.100.4. Oil Slide's full-slide prompts guide composition before reconstruction. The optional SlideMuse route rebuilds dense tables and text as native PowerPoint objects. Decorative lettering that relies on brushwork or texture can be a separate, replaceable transparent asset. Body text stays editable. See [reference reconstruction](references/visual-to-editable.md) and [installation](INSTALL.md).
+The main branch contains jee-ppt v0.101.15. Oil Slide's full-slide prompts guide composition before reconstruction. The optional SlideMuse route rebuilds dense tables and text as native PowerPoint objects. Decorative lettering that relies on brushwork or texture can be a separate, replaceable transparent asset. Body text stays editable. See [reference reconstruction](references/visual-to-editable.md) and [installation](INSTALL.md).

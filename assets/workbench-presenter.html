@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<style>
+:root{font:15px/1.5 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#eef3ee;background:#101614}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}
+[data-sm-console-chrome]{margin:0;padding:11px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;padding:6px 10px;border:1px solid #586860;border-radius:5px;background:#1f2d28;color:#f6f9f6}
+button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:2px solid #aee1cf;outline-offset:2px}
+#wb-count{padding-right:10px}#wb-cue-name{color:#adccc0}
+#wb-screen{--ratio:1.77778;--chrome:74px;min-height:0;display:grid;place-items:center}
+#wb-art{width:min(100vw,calc((100dvh - var(--chrome)) * var(--ratio)));aspect-ratio:var(--ratio);overflow:hidden;position:relative;background:#17221e}
+#wb-art img{width:100%;height:100%;display:block;object-fit:contain}
+#wb-art[data-motion="on"] img{animation:wb-appear .22s ease-out}
+#wb-focus{position:absolute;border:2px solid #fbfff9;border-radius:8px;box-shadow:0 0 0 200vmax rgba(10,21,19,.48);pointer-events:none}
+#wb-art[data-motion="on"] #wb-focus{transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+body.sm-projection #wb-screen{--chrome:0px;min-height:100dvh}
+@keyframes wb-appear{from{opacity:.76}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#wb-art img,#wb-focus{animation:none!important;transition:none!important}}
+@media print{body{background:white}header,#wb-focus{display:none!important}#wb-art{width:100%;box-shadow:none}}
+</style>
+</head>
+<body>
+<header data-sm-console-chrome data-sm-console-actions>
+  <span id="wb-count"></span><button id="wb-prev" type="button">上一页</button><button id="wb-next" type="button">下一页</button>
+  <button id="wb-step" type="button">讲解下一步</button><button id="wb-whole" type="button">完整画面</button>
+  <button id="wb-motion" type="button">暂停动效</button><button id="wb-clean" type="button">全屏投影</button><span id="wb-cue-name"></span>
+</header>
+<main data-sm-console-shell id="wb-screen"><div id="wb-art"><img id="wb-slide" alt=""><div id="wb-focus" hidden></div></div></main>
+<script type="application/json" id="sm-console-config">%%CONFIG%%</script>
+<script>%%PRESENTER_JS%%</script>
+<script>%%SPEAKER_JS%%</script>
+</body>
+</html>

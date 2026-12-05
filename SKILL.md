@@ -1,15 +1,15 @@
 ---
 name: jee-ppt
-description: "当用户需要根据一句话、资料或参考制作、改版及复刻演示文稿、课件和图文时使用。主动补证、组织内容、设计图表和整套画面，可交可编辑 PPTX、HTML、PDF 或图片。仅查数、论文审读或品牌全案用对应业务技能。"
+description: "制作、改版和复刻演示文稿、课件及图文，或在浏览器逐页看稿、改讲稿、彩排放映。主动补证、组织内容、设计图表与画面，可交可编辑 PPTX、HTML、PDF 或图片。仅查数、论文审读或品牌全案用对应业务技能。"
 metadata:
   keywords:
     - jee ppt
     - 演示文稿
     - PowerPoint
-  version: "0.100.4"
+  version: "0.101.15"
 ---
 
-# Jee PPT
+# jee-ppt
 
 画面让人愿意看，图表让人看懂关系，内容经得起追问。
 
@@ -21,27 +21,29 @@ metadata:
 
 **禁止装饰性的小竖条、小横条。** 标题旁、页眉下、KPI 卡和说明框边缘用字重、间距、对齐或整块语义底色建立层级。按[形状职责](references/type-and-shape.md#形状先有职责)保留承担读数、分组或关系的图形。
 
-## 共用制作顺序
-
-1. **先确定任务与参考的用途。** 有指定参考时，在起稿前[区分复刻同页、延续风格和借鉴做法](references/visual-to-editable.md#起稿前在原件上试读)。同页复刻从原件提取首稿的画面与读序。品牌视觉先用[品牌原件](references/brand-art-direction.md)定识别线索。新内容从[一句话或资料](references/from-brief.md)确定读者要判断什么。模糊任务和原始材料先[找能改变判断的发现](references/from-brief.md#找能改变判断的发现)，把证据和新的选择放进首稿。新做多页先在对话展示[逐页内容稿](references/04-叙事与幽灵稿.md#在对话展示逐页内容稿)，按已有确认或委托推进。
-2. **先定整页，再做成稿。** 新稿或整体改版走 [Oil Slide 整页流程](references/styles/oil-slide.md#整页流程)，先选一张最难内页。连续经营内页先[试排全章的证据与读序](references/scenes/data-analysis.md#连续经营页从总盘读到明细)。多图内页先[按证据安排主图和细节](references/visual-gen.md#按证据安排主图和细节)。投屏讲结构或交接时，先写[短语式上屏文案](references/html-stage.md#用短语讲清技术关系)。数据页先[按读者怎么认图选型](references/scenes/chart-integration.md#先定读法再定图型)，再查见数的实际图例。正式数据页用[同一底表定图形和构图](references/scenes/chart-integration.md#让图表从底表进入整页)，图像候选定场景、材质和字图关系。探索整页生图时，把实际数据和图形读法写入请求，检查成品后按交付形式制作。指定参考、已有母版或只改局部时直接沿用。用户要先选方向时交[三张同题实稿](references/autonomous-style-choice.md#同题三方向首稿)。请求生图同题对照时[独立保留两条首稿](references/benchmark.md#与生图直出独立对照)。
-3. **选定视觉稿后进入交付格式。** 只要图片时交[选中的整页图](references/visual-gen.md#整页生图直出)。需要继续制作时，拆层到 [HTML 主稿](references/general-design-pipeline.md#html-主稿与浏览器演示)，再按需导出可编辑 PPTX。有 GIF、视频或动态背景时走[媒体嵌入与播放](references/slide-media.md)。用户要求 PPTX 也能播放时，把媒体嵌进文件，在桌面 PowerPoint 放映验证。参考是动态原作时按[实际关键帧](references/visual-to-editable.md#动态原作按关键帧对照)复刻。整页图片按[原版选图与还原](references/visual-to-editable.md#原版选图与还原)保住材质。有复杂底纹和密表时，通过这里的 SlideMuse 单页流程重建，保留合并表头和逐格样式。原有 PPTX 从最新副本[原位修改](references/pptx-revision.md)。
-4. **逐页审文字。** 先问读者必须从本页知道什么。主画面保留判断及其直接证据，完整明细按需放在可查位置。图上的原值、名次、单位和比较期随图可读。小字只容纳确有必要的短说明。[按成品画面检查字面](references/visual-gen.md#新制页用正文级文字)，再[读顺句意、核对证据](references/content-review.md#逐页去-ai-味措辞审查)。改过的页重读。
-5. **看实渲，沿读序验成品。** 半宽指出题目、证据和要做的判断。画面散或扫读不顺时，等宽参看[版心、字阶和读数路径](references/styles/oil-slide.md#画面成立和连续扫读)。原尺寸查原值、单位、基准和文字，并[核对承载结论的实际图形比例](references/scenes/chart-integration.md#核对图形实际比例)。改版时保住原稿有效的画面关系和读数路径。可编辑稿在副本实改、保存和重开。按画面、读序、证据[审实稿](references/benchmark.md#逐页审美判断)。用户提供参考或明确要求时做外部对照，为国内受众优先用[国内同场景原件](references/inspiration-routing.md#国内受众的原作怎么选)。拆标杆或升级技能时，保留首稿，用[同题和换题](references/benchmark.md#把标杆做法写成可验证的规则)复验。
-
 ## 按用途选做法
 
-从[场景、页面职责和风格](references/design-handbook/scenes-and-styles.md)确定设计方向。先定这一页要让读者理解的关系、需要读到的证据，再定主视觉。下面的场景入口补充各自的专业要求。跨场景验收时，[按读者任务选真实样页](references/benchmark.md#跨场景把规划与成品分开验证)。定题材专属画风或精修模板感明显的内页时，[把视觉规范、参考和素材落实到实稿](references/design-handbook/aesthetic-direction.md#把视觉方向落实到实稿)。
+按表选第一条命中的入口。用户指定的格式、风格、原件和确认点优先。混合稿按页面的主要任务选后两类技法。
 
-| 场景 | 让读者最快看懂什么 |
+| 当前任务 | 开工的第一步 |
 | --- | --- |
-| [经营分析](references/scenes/data-analysis.md) | 先定[看板或下钻的阅读任务](references/scenes/chart-integration.md#看板与下钻各自怎样接见数)，再用可运行图件定组合。延续已有报告时按[原稿基准](references/scenes/data-analysis.md#经营报告的设计基准)制作。 |
-| [工作汇报](references/scenes/work-report.md) | 用流程、分支或同栏对照说清状态、责任和下一步。 |
-| [论文答辩](references/scenes/thesis-defense.md) | 先给原图位置，比较条件和结论就近读。 |
-| [品牌提案](references/scenes/brand-visual.md) | 主视觉表现一个动作或特征，让标题、素材和应用认得出是同一件事。 |
-| [培训与教学](references/scenario-playbooks.md#专项技法培训与演示) | 让学员看得见做法、练得出结果、查得到怎么改。 |
-| [技术发布演讲](references/html-stage.md#技术发布讲交接依赖与结果) | 放大流程、架构或证据的关系。现场逐步讲，静态终态可以独立读。 |
-| [产品发布](references/scenes/brand-visual.md#产品发布按镜头排页) | 用不同景别带观众看清产品、实物细节、系列差异和使用结果。 |
-| [其他需求](references/scenario-playbooks.md) | 路演、公开演讲、展陈、社交图文等按观看方式、读者任务与画幅组织，混合任务按页切换。 |
+| 在线逐页看稿、框选修改、改讲稿或彩排 | 打开[审阅与放映工作台](references/proposal-workflow.md#母稿工作台)，把已有真实页面和母稿按稳定页 ID 对上。 |
+| 只改已有稿件的指定内容 | 从最新副本锁定页、对象和编辑范围，走[原位修改](references/pptx-revision.md)。沿用原稿构图。 |
+| 整套旧稿重构或翻新老模板 | 走[从旧稿到新版](references/pptx-revision.md#从旧稿到新版)。先清点原文、数据、图解和母版职责，再按受众决定内容重排或版式翻新。 |
+| 按指定原件复刻或延续画面 | 同页复刻先[锁原文和字面](references/visual-to-editable.md#先锁上屏原文再校准字形)，核对标签和页底结论。换题时[确定参考的用途](references/visual-to-editable.md#起稿前在原件上试读)，用新内容定布局。 |
+| 多章节提案或已有逐章确认约定 | 按[提案工作流](references/proposal-workflow.md)先定听众要拍板的事和章节承接，再整章起草、选风格、校准及生产。 |
+| 述职数据汇报风、品牌经营成果页 | 按[述职数据汇报风](references/scenes/performance-review.md)，有视觉标杆且要求接近原稿时先量参考，全套用总览与一张密页校准品牌氛围和证据。 |
+| 发布会数据大屏、主舞台报数 | 按[发布会数据大屏先定图形语言](references/scenes/data-analysis.md#发布会数据大屏先定图形语言)，用真实数据把主判断画成远处能读的舞台图形，再沿同一风格做后续证据。 |
+| 现代数据大屏、看板式经营演示 | 按[同一画面组织数据大屏](references/scenes/data-analysis.md#同一画面组织数据大屏)，先把主判断、图表尺度和整页气氛做进同一张难页。 |
+| 经营分析或数据密页 | [让主证据参与整页起稿](references/scenes/data-analysis.md#主证据参与整页起稿)。核对期间、口径、原值和结论，用一张最难内页校准画面与读序。 |
+| 展陈、品牌、产品等视觉主导新稿 | 用[整页视觉设计](references/styles/oil-slide.md#整页流程)定风格与构图。已定的字形、材质、光向和正式上屏文字进入实际生图请求。 |
+| 其他新稿 | 按[场景和页面职责](references/scenario-playbooks.md)选一张代表页，再用共同构图语言组织整套。 |
 
-长报告先定[左上角章节导航](references/general-design-pipeline.md#长报告的左上角章节导航)。需要用照片、生成素材或整页图片时，查[图文融合](references/visual-gen.md)。旧稿翻新或按图还原时[先清点原件和量测](references/visual-to-editable.md#开工前提取与量测)。参考的质感取决于字形、遮叠、局部取景或证据图时，[保住关键图文关系](references/visual-to-editable.md#还原影响观感的图文关系)。点名创意三三和京巴萝莉，查[原作中能迁移的做法](references/benchmark.md#从两位作者的内页学构图)。其余按需找[风格与制作索引](references/framework.md)、[浏览器工作台](references/browser-studio.md)或[原生动效](references/native-motion.md)。跨轮先读[已经确认的决定](references/proposal-workflow.md#跨阶段沿用项目决定)。
+## 共用制作顺序
+
+1. **定读者任务。** 从[一句话或资料](references/from-brief.md)找出读者需要理解或决定的事。先核关键证据。依据不足时缩小结论，或只追问会改变结果的缺口。新做多页先给[逐页内容稿](references/04-叙事与幽灵稿.md#在对话展示逐页内容稿)。需要分轮审稿时，从母稿阶段就交[同一个工作台](references/proposal-workflow.md#每一轮交用户看什么)，按已有确认或委托推进。
+2. **选整页方向。** 单一真实公司、产品或活动是整套汇报主体时，先按[品牌原件与署名](references/brand-art-direction.md#起稿前定身份和署名)核对官方标志、已有母版和用途。用户要求体现品牌调性时，从同用途的官方内页提取视觉语言，再选配色和构图。新做或整体改版且方向待定时，用同一份内容出[三种实稿](references/autonomous-style-choice.md#同题三方向首稿)。已有指定方向或已委托代选时按决定推进。用最难内页验证主视觉、字面和证据能否同页成立。
+3. **做目标格式。** 图片任务交选定成图。需要编辑时建立 [HTML 主稿](references/general-design-pipeline.md#html-主稿与浏览器演示)，按需导出原生 PPTX。用整页影像时，从选定设计提取[同一画面的无字底板](references/visual-gen.md#用选定构图提取无字底板)，接回可编辑正文和图形。已有截图或复杂纹理、密表走[按图还原](references/visual-to-editable.md#原版选图与还原)，按对象说明能否改字、改形状或改数。
+4. **实看再交。** 半宽读出主张和主证据，原尺寸核对字形、读数与口径。已选择的正式标志在实际交付中核对原比例、净空与独立对象。需要逐页审阅时同步交[浏览器工作台](references/proposal-workflow.md#母稿工作台)。可编辑稿在副本实改、保存并重开，正式 PPTX 通过[同版本实渲](references/07-验收与修改.md#正式可编辑-pptx-的实渲验收)后交付。
+
+专项按需进入[风格与制作索引](references/framework.md)，涉及编排多种媒体时看[媒体与播放](references/slide-media.md)。按原作对照、比较生图首稿或升级能力时，保留首稿并用[同题与换题](references/benchmark.md#把标杆做法写成可验证的规则)复验。

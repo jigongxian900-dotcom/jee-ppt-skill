@@ -28,7 +28,7 @@
 powershell.exe -NoProfile -File scripts/apply_native_motion.ps1 -Source input.pptx -Recipe motion.json -Pptx playback.pptx -Playback review.mp4
 ```
 
-省略 `-Playback` 时构建并核对原生时序，放映另行检查。实际交付还应核查第一信息组出现前、转场中间态和终态。[合成动效样件](../examples/native-motion/README.md)提供可复验的演示。导出采用 [PowerPoint CreateVideo](https://learn.microsoft.com/en-us/office/vba/api/powerpoint.presentation.createvideo)。
+省略 `-Playback` 时构建并核对原生时序，放映另行检查。实际交付还应核查第一信息组出现前、转场中间态和终态。画面证据与文件哈希见 [合成动效样例](../examples/native-motion/)。导出采用 [PowerPoint CreateVideo](https://learn.microsoft.com/en-us/office/vba/api/powerpoint.presentation.createvideo)。
 
 ## 按讲者点击揭示证据
 

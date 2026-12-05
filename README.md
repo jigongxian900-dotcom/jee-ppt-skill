@@ -1,18 +1,18 @@
-# Jee PPT · Jee吉吉
+# jee-ppt · Jee吉吉
 
 **把内容做成一整套有主见的演示。拿到 PowerPoint，仍然能编辑。**
 
-![Jee PPT 精选作品](showcase/portfolio/selected-works.jpg)
+![jee-ppt 精选作品](showcase/portfolio/selected-works.jpg)
 
 [看完整作品](#作品集) · [安装](#安装) · [第一次使用](#第一次使用) · [English](README.en.md)
 
-## v0.100.4
+## v0.101.15
 
-先用 Oil Slide 的整页提示词确定主角、图文关系和排印。从选中的设计稿拆层，按需要交付 HTML 或可编辑 PPTX。包含纹理底图与密集表格的参考页，可调用 SlideMuse 还原为可编辑文字和原生表格。
+从逐页构思、整页生图与三版选稿，到可编辑 HTML 和原生 PowerPoint。新增浏览器看稿、画面批注、讲稿和双窗口彩排，支持旧稿重构、模板翻新及原生图表和表格核对。
 
-照片可以沿原图裁成圆形或椭圆，边框随图移动。科研资料图保留原比例尺和图例，说明文字独立可改。笔形或纹理影响构图的艺术标题保留为透明图层，可替换。需要直接改字时可交同构图的活字版。
+品牌内页先核对真实标志、包装和门头，再做参考生图。经营内页支持述职数据汇报、发布会大屏和常规数据分析，交付前核对真实数据与实渲效果。
 
-[整页设计流程](references/styles/oil-slide.md#整页流程) · [参照还原与验收](references/visual-to-editable.md) · [版本记录](CHANGELOG.md)
+[品牌参考生图](references/brand-art-direction.md) · [审阅与放映](references/proposal-workflow.md#母稿工作台) · [版本记录](CHANGELOG.md)
 
 ## 作品集
 
@@ -73,7 +73,7 @@
 适用于支持 SKILL.md 的 Agent。PPTX 构建需要 Python 3.10+；要做实际 Office 验收，还需要能打开 PowerPoint 的环境。
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/ornn-ppt.git .agents/skills/jee-ppt
+git clone https://github.com/jigongxian900-dotcom/jee-ppt-skill.git .agents/skills/jee-ppt
 ```
 
 Claude Code 安装到 `.claude/skills/jee-ppt`。打开新会话，使用 `$jee-ppt` 或 `/jee-ppt`。环境准备、旧快照和字体说明见 [INSTALL.md](INSTALL.md)。
@@ -81,7 +81,7 @@ Claude Code 安装到 `.claude/skills/jee-ppt`。打开新会话，使用 `$jee-
 ## 第一次使用
 
 1. 发主题、材料、读者和页数。若是经营分析，再给数据口径；若有参考，说清是照着做还是只学视觉语言。
-2. 让 Jee PPT 先给代表页。看最密一页和最疏一页是不是同一套，同时能一眼找到重点。
+2. 让 jee-ppt 先给代表页。看最密一页和最疏一页是不是同一套，同时能一眼找到重点。
 3. 拿到 PPTX 后清楚知道哪里能改。改一个标题；右击原生图选「编辑数据」，保存重开核对。
 
 > 用 $jee-ppt 做一份给区域负责人的月度复盘。先用我给的数据写判断，再从缺口、趋势和经营动作组织整套。交 PowerPoint 原生可编辑稿，先给最密的一页实渲核对。
@@ -102,4 +102,4 @@ Python 3.10+ 用于构建。Windows PowerPoint 可用于导出实渲和检查保
 
 ## 适用边界
 
-主分支提供 Jee PPT v0.100.4 的公开工作流。交付前用实际读者的 PowerPoint 核对字体、裁切和可编辑对象。旧快照可按 [安装指南](INSTALL.md) 取得。封面、示例及上游资料的署名和许可见各自的说明。
+主分支提供 jee-ppt v0.100.4 的公开工作流。交付前用实际读者的 PowerPoint 核对字体、裁切和可编辑对象。旧快照可按 [安装指南](INSTALL.md) 取得。封面、示例及上游资料的署名和许可见各自的说明。

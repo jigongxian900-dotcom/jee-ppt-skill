@@ -81,6 +81,19 @@
 
 参考 Oil Slide 的[品牌与画布](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/brand-and-canvas.md)和[净板与素材处理](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/restore-and-pptx.md)。
 
+### 用选定构图提取无字底板
+
+1. **先把净区放进整页设计。** 需要原生编辑且画面由影像、材质或连续空间构成时，在整页简报的 `editable_layout` 写三项。`backdrop` 写本页主题场景、取景、主体位置和光色。`quiet_area` 写文字、最宽标签、轴和关键读数的落位、对比与底色。`editable_content` 写交给 HTML 和原生 PPTX 的对象。用真实版心实排最长文案和标值，让摄影入画时留好位置。
+2. **同一幅图拆前后层。** 从完整设计中选图，再用下面的命令编译取底板的编辑请求。实际附上命令给出的选中整页。底板保留原画的取景、主体位置、暗部和高光，去除要重建的前景。原尺寸看净区是否有残字、遮挡或主图位置移动。沿用官方照片或自主原图时，也可直接用已经留好净区的满幅素材。
+
+   ```text
+   python scripts/compile_slide_prompt.py --brief page.json --backdrop-from selected.png --out clean-plate-prompt.txt --request-record clean-plate-request.json
+   ```
+
+3. **用一张难页锁下视觉和导出。** 选定字号、字体、裁切及颜色职责，重建实际文字、图形与数据。并排看选中设计、HTML 与 PowerPoint 实渲，优先检查最大标题、最窄读数、主视觉及焦点引导。校准页通过后复用底材与字阶；邻页根据主张改变主图和画面比例。图片版仍用完整设计稿。
+
+制作机制参考[起飞的整页设计与字区](https://github.com/chenxupeng1990-eng/qifei-proposal-skill/blob/46efce6c024ca6675da43d338a79dc2259073a9c/skills/qifei-proposal-v2/references/design-and-generation.md)与 [Oil Slide 的净板路线](https://github.com/oil-oil/oil-slide/blob/b06e186eaf6ff2bfa30242d7903c5b0ba64d29bf/oil-slide/references/restore-and-pptx.md)。
+
 把封面的光向、材质和主体特征延伸到最难内页，再用不同景别控制画面的强弱。熟龄营养提案的四页用了罐身全景、浅石面俯拍、饮用近景和罐盖微距。同一块石面延伸到三步路径的下方。饮用近景让晨光过渡到左侧，让正文和右侧的手与杯连在一起。收束页把罐盖的亮部收在角落，深绿暗部托住流程。
 
 缩小连翻封面和内页，找出哪一页看起来像换了容器或换了布景。原尺寸核对最长文字和证据是否落在净区。画面割裂时，从镜头、光线和内容位置入手，实渲后比较。用当前页的编辑方式和导出文件确认最终画面。
@@ -135,6 +148,8 @@
 
 用 [整页提示词编译](../scripts/compile_slide_prompt.py) 从已有内容稿和构图记录组装实际请求。也可按相同字段在宿主内编写，保存实际发送的完整文本。
 
+按用户指定和已选参考确定字形、媒介、配色与图标。然后按本页证据安排版面。通用基线只补未定的细节。展陈要求书法标题时，将笔形写进风格段，并在发送前逐句核对整个请求，清理冲突的默认限制。图表原值、比例与必要限定照源证据保留。Oil Slide 上游原文从[来源登记](source-register.md)查阅。
+
 | 字段 | 内容 |
 | --- | --- |
 | `style` | 指名媒介或工艺，写清底材、冷暖、光向、墨色与强调色职责、字形和辨识对象。套稿确认后放在共用的画风文件中。 |
@@ -144,6 +159,7 @@
 | `reading` | 写画幅下的景别、大小主次、文字净区与视线顺序。让讲某件东西的文字与它靠近。 |
 | `on_slide` | 按顺序列标题、正文、单位与必要图注。技术演讲页先写[短语式上屏文案](html-stage.md#用短语讲清技术关系)，将定稿逐字列入。精确内容在正式导出逐项核对。 |
 | `reference_roles`（可选） | 按实际附图顺序列单页参考职责。套稿模式下，母图与可选底景先附，本字段对应其后附入的真实物件或证据图。 |
+| `reference_files`（可选） | 对应 `reference_roles` 的实际文件路径，按同一顺序填写。相对路径以本页 brief 所在目录为准。 |
 | `shot`（套稿续页） | 写具体景别、观察方向或构图变化。把变化和本页任务连起来，例如示范用侧面看相对姿态，练习改成俯看并比较两个结果。 |
 | `aspect`（可选） | 目标画幅，默认 16:9。 |
 | `reading_mode`（可选） | 高密度自读或咨询分析页填 `report`。演讲、展示等沿用默认 `presentation`。 |
@@ -162,7 +178,9 @@ python scripts/compile_slide_prompt.py --brief visual-brief.json --out page-prom
 python scripts/compile_slide_prompt.py --brief visual-brief.json --deck-style deck-style.json --out page-prompt.txt
 ```
 
-编译器输出母图及底景的实际路径和附图顺序。按此顺序附图，再接本页参考。直接引用同一张所选母图，续页的文字、主角占幅和构图随本页证据变化。指定参考用来复刻同一页时，仍沿用参考图的构图。纯数据图或原图本身足以定调时，用真实数据和原件直接试排完整页面。
+有本页参考图时，将允许传入的原件填到 `reference_files`，它和 `reference_roles` 逐项对应。输出 `attach_in_order` 依次列出母图、可选底景、本页参考。需要留证时加 `--request-record page-request.json`，保存提示词以及各附图的文件指纹。从这份清单实际附图，另存真实调用与返回原图。编译回执记录准备发送的内容，调用是否执行按工具结果核对。
+
+直接引用同一张所选母图，续页的文字、主角占幅和构图随本页证据变化。指定参考用来复刻同一页时，仍沿用参考图的构图。纯数据图或原图本身足以定调时，用真实数据和原件直接试排完整页面。
 
 先看半宽总览，分别核对两件事。相邻页的底材、光色、字形或角色身份是否稳定。换页后，画面重心、观察角度或读图任务是否有变化。原尺寸沿每个标记追到实际证据。某页掉线时，从同一母图只修那一页，再放回总览。
 
@@ -188,7 +206,7 @@ python scripts/compile_slide_prompt.py --brief visual-brief.json --deck-style de
 - **插图和证据分别选介质。** 连续实景或插图用无字成图层；需移动的独立对象用单独的透明资产；官方 Logo、科学原图及界面截图来自原件。图表、表格、路线和文字按源证据制作，复杂经营图在 PowerPoint 保有可改数的数据层。用正常正文级别排真实限定和查数条件。
 - **同尺寸验收。** 有 HTML 时先把它和获选构图稿等宽并看，重点查底景是否缩水成平涂、标题的字高和字重是否变弱、主体和说明是否失去邻接。精修后导出所需格式，打开 PowerPoint 看真实字重、断行和图形落点。半宽先看第一眼、路径和共用轴，原尺寸追到证据、日期和单位。用五秒浏览和同一道查找题收读者反馈，记录实际观察和技术验收结果。
 
-当活动路径承载交接时，用同一幅示意图串起节点并保留原生路线和文字。可比较独立流程卡与连续路线，让两版使用相同事实，再看读者能否从任一节点找到动作。参考 [Oil Slide 的还原流程](https://github.com/oil-oil/oil-slide/blob/d6ec982999da3a470b9e870ad0ca755c5039677b/oil-slide/references/restore-and-pptx.md)。
+马来西亚市集样页用一张示意图串出扫码与门店交接，路线图和文字仍为原生对象。两版同题保留相同来源文字；对照组用独立流程卡，新版把四站的解释落到连续路线。此处验证单页构图传递。参考 [Oil Slide 的还原流程](https://github.com/oil-oil/oil-slide/blob/d6ec982999da3a470b9e870ad0ca755c5039677b/oil-slide/references/restore-and-pptx.md) 和 两版首渲。
 
 ### 从生图候选迁移构图
 

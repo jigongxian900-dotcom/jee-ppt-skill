@@ -1,3 +1,4 @@
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -5,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from compile_slide_prompt import OIL_DESIGN_BASELINE, compile_prompt
+from compile_slide_prompt import compile_prompt
 
 
 class CompileSlidePromptTest(unittest.TestCase):
@@ -34,6 +35,34 @@ class CompileSlidePromptTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             compile_prompt(self.brief)
 
+    def test_same_layout_is_used_for_full_slide_and_clean_plate_requests(self):
+        self.brief["editable_layout"] = {
+            "backdrop": "右侧为原有船闸场景，保持原裁切。",
+            "quiet_area": "左侧为蓝灰暗部，河面延展至左缘。",
+            "editable_content": "标题、−14.62 的标值、柱形与轴线。",
+        }
+        prompt = compile_prompt(self.brief)
+        self.assertIn("为实际文字与图表留净区：左侧为蓝灰暗部", prompt)
+        self.assertIn("−14.62", prompt)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            brief_path = root / "brief.json"
+            selected = root / "selected.png"
+            output = root / "plate.txt"
+            record = root / "request.json"
+            brief_path.write_text(json.dumps(self.brief), encoding="utf-8")
+            selected.write_bytes(b"image selected for the clean plate")
+            script = Path(__file__).with_name("compile_slide_prompt.py")
+            subprocess.run([sys.executable, str(script), "--brief", str(brief_path),
+                            "--backdrop-from", str(selected), "--out", str(output),
+                            "--request-record", str(record)], check=True, capture_output=True)
+            text = output.read_text(encoding="utf-8")
+            self.assertIn("完全移除并补净这些前景：标题、−14.62 的标值", text)
+            self.assertNotIn("船闸通行", text)
+            attachment = json.loads(record.read_text(encoding="utf-8"))["attachments"]
+            self.assertEqual(attachment, [{"position":1,"file":str(selected.resolve()),
+                                           "sha256":sha256(selected.read_bytes()).hexdigest()}])
+
     def test_report_keeps_visual_grouping_and_real_data_in_one_prompt(self):
         self.brief["reading_mode"] = "report"
         self.brief["on_slide"] += ["上游数量 10", "下游数量 7"]
@@ -44,7 +73,7 @@ class CompileSlidePromptTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reading_mode"):
             compile_prompt(dict(self.brief, reading_mode="other"))
 
-    def test_chart_details_and_original_oil_finish_are_in_the_actual_request(self):
+    def test_chart_details_and_composition_baseline_are_in_the_actual_request(self):
         chart = {
             "question": "哪些对象发生迁移",
             "form": "迁移矩阵",
@@ -60,13 +89,24 @@ class CompileSlidePromptTest(unittest.TestCase):
         self.assertLess(prompt.index("【主图制作要求】"), prompt.index("【构图与读序】"))
         self.assertIn("原值用于定位置和比例", prompt)
         self.assertIn("主图先占一块连续画幅", prompt)
+        self.assertIn("将最强对比给证明结论的图形或差值", prompt)
         self.assertIn("图点以图标的锚点读值", prompt)
         talk_prompt = compile_prompt(dict(self.brief, chart=chart))
         self.assertNotIn("主图先占一块连续画幅", talk_prompt)
+        self.assertNotIn("将最强对比给证明结论的图形或差值", talk_prompt)
         self.assertNotIn("[9, 2]", prompt.split("【逐字上屏文字】")[1])
-        self.assertTrue(prompt.strip().endswith(OIL_DESIGN_BASELINE.read_text(encoding="utf-8-sig").strip()))
+        self.assertIn("让主要对象和文字沿清楚的阅读顺序组织成整页", prompt)
         with self.assertRaisesRegex(ValueError, "encoding"):
             compile_prompt(dict(self.brief, chart={**chart, "encoding": ""}))
+
+    def test_explicit_lettering_and_icon_style_are_not_countermanded(self):
+        brief = dict(self.brief, style="展陈页。标题用金墨毛笔书法，图例采用同套矢量图标。")
+        prompt = compile_prompt(brief)
+        self.assertIn(brief["style"], prompt)
+        self.assertLess(prompt.index("【风格优先级】"), prompt.index("【整套画风】"))
+        self.assertIn("通用设计基线补齐尚未指定的细节", prompt)
+        self.assertNotIn("不要书法体", prompt)
+        self.assertNotIn("图标库图标", prompt)
 
     def test_deck_style_stays_fixed_as_the_shot_changes(self):
         del self.brief["style"]
@@ -92,6 +132,39 @@ class CompileSlidePromptTest(unittest.TestCase):
         del self.brief["style"]
         with self.assertRaisesRegex(ValueError, "shot"):
             compile_prompt(self.brief, deck_style=style)
+
+    def test_verified_mark_is_a_composition_asset_not_an_image_request_attachment(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp).resolve()
+            brief_path = folder / "brief.json"
+            asset = folder / "mark.png"
+            output = folder / "prompt.txt"
+            record = folder / "request.json"
+            self.brief["brand_identity"] = {
+                "subject": "企业甲",
+                "source": "用户提供的品牌手册",
+                "asset": asset.name,
+                "placement": "页眉左端留一方形净区",
+                "visual_roles": "橙用于重点数量关系，墨色用在正文",
+            }
+            script = Path(__file__).with_name("compile_slide_prompt.py")
+            brief_path.write_text(json.dumps(self.brief), encoding="utf-8")
+            args = [sys.executable, str(script), "--brief", str(brief_path),
+                    "--out", str(output), "--request-record", str(record)]
+            missing = subprocess.run(args, capture_output=True)
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn(b"Official mark asset is missing", missing.stderr)
+            self.assertFalse(output.exists())
+
+            asset.write_bytes(b"approved source mark")
+            subprocess.run(args, check=True, capture_output=True)
+            prompt = output.read_text(encoding="utf-8")
+            self.assertIn("页眉左端留一方形净区", prompt)
+            self.assertIn("后续使用官方原件单独合成", prompt)
+            result = json.loads(record.read_text(encoding="utf-8"))
+            self.assertEqual(result["attachments"], [])
+            self.assertEqual(result["overlay_assets"][0]["sha256"], sha256(asset.read_bytes()).hexdigest())
+            self.assertEqual(result["overlay_assets"][0]["source"], "用户提供的品牌手册")
 
     def test_cli_reports_files_to_attach_and_rejects_missing_references(self):
         with TemporaryDirectory() as temp:
@@ -133,4 +206,38 @@ class CompileSlidePromptTest(unittest.TestCase):
             self.assertIn("图 1。本套的材质与色板采样", prompt)
             self.assertNotIn("无字底景", prompt)
             self.assertIn("【整套画风】\n浅纸深墨", prompt)
+
+    def test_cli_binds_page_reference_files_and_the_actual_written_prompt(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp).resolve()
+            brief_path = folder / "brief.json"
+            style_path = folder / "deck-style.json"
+            prompt = folder / "prompt.txt"
+            record = folder / "request.json"
+            images = [folder / name for name in ("master.png", "plate.png", "evidence.png")]
+            for image in images:
+                image.write_bytes(image.name.encode())
+            del self.brief["style"]
+            self.brief.update(shot="闸门特写", reference_roles=["采用真实设备截图"])
+            style_path.write_text(json.dumps({"style": "浅纸深墨", "master_image": "master.png",
+                                             "background_image": "plate.png"}), encoding="utf-8")
+            command = [sys.executable, str(Path(__file__).with_name("compile_slide_prompt.py")),
+                       "--brief", str(brief_path), "--deck-style", str(style_path),
+                       "--out", str(prompt), "--request-record", str(record)]
+            brief_path.write_text(json.dumps(self.brief), encoding="utf-8")
+            failure = subprocess.run(command, capture_output=True, text=True)
+            self.assertIn("one reference_files path", failure.stderr)
+            self.assertFalse(prompt.exists())
+            self.assertFalse(record.exists())
+
+            self.brief["reference_files"] = ["evidence.png"]
+            brief_path.write_text(json.dumps(self.brief), encoding="utf-8")
+            success = subprocess.run(command, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(success.stdout)["attach_in_order"], [str(path) for path in images])
+            evidence = json.loads(record.read_text(encoding="utf-8"))
+            self.assertEqual(evidence["prompt_sha256"], sha256(prompt.read_bytes()).hexdigest())
+            self.assertEqual(evidence["attachments"], [
+                {"position": index, "file": str(path), "sha256": sha256(path.read_bytes()).hexdigest()}
+                for index, path in enumerate(images, 1)])
+            self.assertIn("图 3。采用真实设备截图", prompt.read_text(encoding="utf-8"))
 

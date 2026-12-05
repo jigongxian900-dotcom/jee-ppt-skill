@@ -58,6 +58,8 @@ QIFEI的Image2整页视觉底图＋HTML精确层是提案/品牌视觉的强路�
 
 项目记录对话审稿时，可在 `content.presented` 填当前版本的 `sha256` 及 `locations` 数组。位置对应实际发过的逐页内容块。校验会对照冻结版本与定位是否齐备。生图六宫格用[选稿清单](autonomous-style-choice.md#多页稿用六宫格选风格)接续，校验实际参考裁片和获选总览的像素关系。
 
+用工作台确认母稿时，把其下载稿的 `snapshot`、内容批准和有序 `pages` 带进制作项目，补各页的设计与渲染字段。进入正式制作或导出前，从项目目录运行 `python "<技能目录>/scripts/workflow_gate.py" project.json --phase production --manuscript manuscript.json`，导出时用 `--phase export`。程序会比对冻结稿里的页序和每页内容版本，并读回当前母稿的批准状态。母稿修订后先重新确认受影响的章，再用当前下载稿更新生产清单。逐页续用仍有效的画面和评审，复核变化处与相关转场。
+
 ## 来源与许可边界
 
 起飞仓库以 [PolyForm Noncommercial 1.0.0](https://github.com/chenxupeng1990-eng/qifei-proposal-skill/blob/codex/qifei-proposal-base/LICENSE) 发布。Jee PPT 的商业提案由自有工作流、代码、模板和素材生产；上游仅作为非商业对照与方法研究。可运行的母稿工作台与双窗口讲解见[提案制作](proposal-workflow.md)。

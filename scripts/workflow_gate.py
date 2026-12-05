@@ -6,7 +6,43 @@ from style_selection import check_selection, text_field
 SCHEMA='slide-master/project-v1'; PHASES=('content','design','production','review','export'); MODES=('full_deck','standalone_module','inherited_module'); PROFILES={'compact':6,'standard':8,'extended':10,'module':1}; HASH=re.compile(r'^[0-9a-f]{64}$')
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def issue(code,message,scope='project'): return {'code':code,'scope':scope,'message':message}
-def validate(project,phase,project_root='.'):
+
+
+def check_manuscript_binding(project, live_path=None):
+    """Compare the production list to the local workbench's frozen master."""
+    from proposal_workbench import frozen, page_version, read
+    from workbench_media import ordered_pages
+
+    snapshot = project.get("snapshot")
+    errors = []
+    if isinstance(snapshot, dict) and "chapters" in snapshot:
+        try:
+            frozen_pages = ordered_pages(snapshot)
+            expected = {page["id"]: page_version(page) for page in frozen_pages}
+            if not expected or len(frozen_pages) != len(expected):
+                raise ValueError("Frozen page IDs must be present and unique")
+            actual = project.get("pages", [])
+            if [page["slide_id"] for page in actual] != list(expected):
+                errors.append(issue("frozen_page_order_changed", "Production page IDs and order must match the frozen manuscript."))
+            for page in actual:
+                slide_id = page["slide_id"]
+                if slide_id in expected and page.get("content_sha256") != expected[slide_id]:
+                    errors.append(issue("frozen_page_content_changed", "Page content fingerprint differs from the frozen manuscript.", slide_id))
+        except (AttributeError, KeyError, TypeError, ValueError):
+            errors.append(issue("frozen_page_binding_invalid", "The manuscript snapshot and page list need valid chapter and page records."))
+    if live_path is not None:
+        try:
+            live, _ = read(Path(live_path))
+            current = frozen(live)
+            if (current["project_id"] != project.get("project_id") or current["owner"] != project.get("owner")
+                    or current["content"]["sha256"] != (project.get("content") or {}).get("sha256")):
+                errors.append(issue("live_manuscript_changed", "Download the current confirmed manuscript before continuing."))
+        except (OSError, AttributeError, KeyError, TypeError, ValueError):
+            errors.append(issue("live_manuscript_unconfirmed", "Review the current manuscript and confirm changed chapters before continuing."))
+    return errors
+
+
+def validate(project,phase,project_root='.',manuscript=None):
  errors=[]; warnings=[]
  if not isinstance(project,dict) or project.get('schema')!=SCHEMA:return {'schema':'slide-master/workflow-gate-v1','status':'fail','phase':phase,'errors':[issue('schema','Expected '+SCHEMA)],'warnings':[]}
  if phase not in PHASES:return {'schema':'slide-master/workflow-gate-v1','status':'fail','phase':phase,'errors':[issue('phase','Unknown phase')],'warnings':[]}
@@ -35,7 +71,10 @@ def validate(project,phase,project_root='.'):
    if 'snapshot' in project:
     payload=json.dumps(project['snapshot'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
     if hashlib.sha256(payload).hexdigest()!=content.get('sha256'):errors.append(issue('content_snapshot_changed','Frozen source snapshot no longer matches its approval'))
+   if 'snapshot' in project or manuscript is not None:
+    errors.extend(check_manuscript_binding(project,manuscript))
   else:
+   if manuscript is not None:errors.append(issue('parent_manuscript_required','Check the live manuscript through the parent project.'))
    parent=project.get('parent') or {}
    if not parent.get('project_id') or not parent.get('content_freeze_id') or not parent.get('design_version'):errors.append(issue('parent_contract_missing','Inherited module must identify parent project, content freeze and design version'))
  if phase in ('design','production','review','export'):
@@ -94,14 +133,15 @@ def validate(project,phase,project_root='.'):
    if project.get('phase_gates_passed') is not True:errors.append(issue('parallel_before_gates','Parallel production cannot start before content/design gates pass'))
  return {'schema':'slide-master/workflow-gate-v1','status':'fail' if errors else 'pass','phase':phase,'task_mode':mode,'page_count':len(ids),'errors':errors,'warnings':warnings,'limits':['Checks declared approvals and file hashes only.','Does not judge narrative quality, visual taste, factual truth or user satisfaction.','Does not launch agents or perform browser/Office rendering.']}
 if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('project');ap.add_argument('--phase',choices=(*PHASES,'style-preview','style-choice'),required=True);ap.add_argument('--root');ap.add_argument('--out');a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('project');ap.add_argument('--phase',choices=(*PHASES,'style-preview','style-choice'),required=True);ap.add_argument('--root');ap.add_argument('--out');ap.add_argument('--manuscript',type=Path,help='Check the current local workbench manuscript against the frozen snapshot.');a=ap.parse_args()
  try:
   manifest=json.loads(Path(a.project).read_text(encoding='utf-8-sig'))
   if a.phase in ('style-preview','style-choice'):
+   if a.manuscript:raise ValueError('--manuscript applies to project workflow phases')
    errors=check_selection(manifest,a.root or Path(a.project).parent,require_choice=a.phase=='style-choice')
    result={'schema':'slide-master/workflow-gate-v1','status':'fail' if errors else 'pass','phase':a.phase,'errors':errors,'warnings':[]}
   else:
-   result=validate(manifest,a.phase,a.root or '.')
+   result=validate(manifest,a.phase,a.root or '.',a.manuscript)
  except Exception as exc:result={'schema':'slide-master/workflow-gate-v1','status':'fail','phase':a.phase,'errors':[issue('input_invalid',str(exc))],'warnings':[]}
  payload=json.dumps(result,ensure_ascii=False,indent=2);print(payload)
  if a.out:Path(a.out).write_text(payload,encoding='utf-8')

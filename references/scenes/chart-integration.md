@@ -1,6 +1,6 @@
 # 证据图设计
 
-经营分析用[见数](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/SKILL.md)先定证据和图形，再由 Jee PPT 将图、直标、解读和明细排成一页。[按问题选图](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/chart-choice.md)，打开对应的[实物目录](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/catalog.html)看数据条件、图形和读数。交接沿用已有 Page Spec，写入原值、单位、期间、分母、共轴关系、强调对象和需要直接读出的数字。用户指定制图工具时直接沿用该工具及原值。
+经营分析用[见数](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/SKILL.md)先定证据和图形，再由 Jee PPT 将图、直标、解读和明细排成一页。[按问题选图](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/chart-choice.md)，打开对应的[实物目录](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/catalog.html)看数据条件、图形和读数。交接沿用已有 Page Spec，写入原值、单位、期间、分母、共轴关系、强调对象和需要直接读出的数字。用户指定制图工具时直接沿用该工具及原值。
 
 ## 看板与下钻各自怎样接见数
 
@@ -8,16 +8,16 @@
 
 | 页的任务 | 从见数试哪类实图 | 完成后读者能做什么 |
 | --- | --- | --- |
-| **看状态并查异常。** 同屏查看本期和基准，找出要优先看的对象 | [看板指标与小图](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/dashboard-chart-patterns.md)。按指标职责选择达成卡、子弹、趋势、状态矩阵或带读数的分面。主指标和图中对象保持同名同色 | 读出现值、基准、差额和异常所在的行列。从某张卡直接在明细找到同一对象 |
-| **解释差异或转折。** 找到差额落在哪些分项和期间，核对证据 | [复杂关系选图](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/decision-atlas.md)。先画能够支持主判断的组合，再用同时间的分面、贡献桥、结构/分布或实际配对迁移补证 | 从总体判断找到贡献最大的对象，再回到其时期、分组、原值和比较基准。分项可加时对账。业务原因需要相应变量的证据 |
+| **看状态并查异常。** 同屏查看本期和基准，找出要优先看的对象 | [看板指标与小图](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/dashboard-chart-patterns.md)。按指标职责选择达成卡、子弹、趋势、状态矩阵或带读数的分面。主指标和图中对象保持同名同色 | 读出现值、基准、差额和异常所在的行列。从某张卡直接在明细找到同一对象 |
+| **解释差异或转折。** 找到差额落在哪些分项和期间，核对证据 | [复杂关系选图](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/decision-atlas.md)。先画能够支持主判断的组合，再用同时间的分面、贡献桥、结构/分布或实际配对迁移补证 | 从总体判断找到贡献最大的对象，再回到其时期、分组、原值和比较基准。分项可加时对账。业务原因需要相应变量的证据 |
 
-1. **先看实物再定组合。** 打开见数的[复杂图目录](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/chart-catalog.md)与[图形表现](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/figure-forms.md)，核对字段粒度、正负、分母、共轴及可加关系。基础图能清楚表达某层关系时，将它用于那层证据。整页用组合、分面、嵌入读数或条件对照讲透主判断。
-2. **把真实几何带进排版。** 由[见数的制作入口](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/production-routes.md)先从真值产出图件和几何。对于其 Python 图件，`scripts/jee_chart_bridge.py` 的 `JeeCharts` 可验证图件，`marks(chart)` 返回原生 SVG 与数值几何，`geometry` 提供共尺度与分类定位。以同一几何重排可编辑图元，沿用业务对象标识、轴、单位和比例。见数没有可运行的对应图时，用同一数据条件组合，记录实际实现。
+1. **先看实物再定组合。** 打开见数的[复杂图目录](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/chart-catalog.md)与[图形表现](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/figure-forms.md)，核对字段粒度、正负、分母、共轴及可加关系。基础图能清楚表达某层关系时，将它用于那层证据。整页用组合、分面、嵌入读数或条件对照讲透主判断。
+2. **把真实几何带进排版。** 由[见数的制作入口](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/production-routes.md)先从真值产出图件和几何。对于其 Python 图件，`scripts/jee_chart_bridge.py` 的 `JeeCharts` 可验证图件，`marks(chart)` 返回原生 SVG 与数值几何，`geometry` 提供共尺度与分类定位。以同一几何重排可编辑图元，沿用业务对象标识、轴、单位和比例。见数没有可运行的对应图时，用同一数据条件组合，记录实际实现。
 3. **从一处证据读到另一处。** PPTX 按共同对象或时间标记顺读，网页有交互时再加联动。做看板时选一项异常，沿它从卡查到原值。做下钻时追一项主张，从整体到分项再到期间或明细。若后一图只重复前图的答案，给有解释力的证据腾空间。报告取整造成的汇总差保留原口径。
 
 ### 架构图、流程图和数据混排
 
-技术架构、依赖、时序和闭环优先在[见数的图形图谱](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/diagram-atlas.md)选关系，在[制作入口](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/workflow-diagrams.md#独立说明图)核对节点、方向、边界、责任和讲述顺序。将同一份关系落入 Jee PPT 的 HTML 版式，保留独立标签、几何和连线。图旁含评测或业务数字时，让图形和同屏文字的比较范围一致。
+技术架构、依赖、时序和闭环优先在[见数的图形图谱](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/diagram-atlas.md)选关系，在[制作入口](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/workflow-diagrams.md#独立说明图)核对节点、方向、边界、责任和讲述顺序。将同一份关系落入 Jee PPT 的 HTML 版式，保留独立标签、几何和连线。图旁含评测或业务数字时，让图形和同屏文字的比较范围一致。
 
 按指定原作复刻时，先重建原稿的节点、连线、阅读分区及配色角色。对技术架构，多个入口应先汇合再接共享底座，单个入口高亮只标识焦点。箭头头尾指向实际层级。原作无图标时靠标签、层级和形状区分；需要辅助识别时用同一套本地矢量符号。
 
@@ -35,7 +35,7 @@
 
 ## 图表提示词
 
-先从实际数据确认本页最值得读者看到的发现。按比较、趋势、构成或迁移等读图任务查[见数图表目录](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/chart-catalog.md)，打开[对应实物](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/catalog.html)或目录直达的实例，看图形怎样表达关系。需要找类似表现手法时再查 [Lieflat Charts 实例](https://github.com/larashero3-dotcom/lieflat-charts/blob/main/catalog.md)。图法有取舍时，比较哪一种让读者更快看到关键关系并查到原值。全量配对可用迁移矩阵或流向；只有分期汇总就比两期构成。需要画流向时核对真实路径与数量守恒。
+先从实际数据确认本页最值得读者看到的发现。按比较、趋势、构成或迁移等读图任务查[见数图表目录](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/chart-catalog.md)，打开[对应实物](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/catalog.html)或目录直达的实例，看图形怎样表达关系。需要找类似表现手法时再查 Lieflat Charts 实例。图法有取舍时，比较哪一种让读者更快看到关键关系并查到原值。全量配对可用迁移矩阵或流向；只有分期汇总就比两期构成。需要画流向时核对真实路径与数量守恒。
 
 整页请求的 `chart` 写六项。[编译入口](../../scripts/compile_slide_prompt.py)把它们放在画面主角之后、版面安排之前。手写 Oil Slide 原版提示词时放进「画面主角」段。把目录里选中的画法改写成对本题可执行的描述，保留本题的实际数值与数据关系。引用图件时可用本题真值先画一张图，按附图顺序写明它是证据图，需保留数据与几何比例。
 
@@ -87,14 +87,14 @@
 python scripts/verify_plot_measurements.py 成品实渲.png 实测记录.json --out 图形复核.json
 ```
 
-生图能力测试按实际生成图交审，比例偏差记在看稿记录。正式数据页遇到几何失真，按已选视觉稿的图幅和读序，用[见数的制作入口](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/production-routes.md)把出错的图从原值重绘，保留完整画面。再按最终交付格式重测相关图形。生图定调所用的照片、背景、文字留位和图标可以沿用，其余复核仍在同一张实渲上完成。
+生图能力测试按实际生成图交审，比例偏差记在看稿记录。正式数据页遇到几何失真，按已选视觉稿的图幅和读序，用[见数的制作入口](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/production-routes.md)把出错的图从原值重绘，保留完整画面。再按最终交付格式重测相关图形。生图定调所用的照片、背景、文字留位和图标可以沿用，其余复核仍在同一张实渲上完成。
 
 ## 从阅读任务到成稿
 
 1. **问法与分母。** 写明比较对象、期间、单位、基准、粒度和必需原值。先复述原图已经能完成的读图任务。
 2. **主图与组合。** 按 [图表决策](../chart-decision-and-gates.md) 和 [图表语义](../chart-semantics.md) 选时间、尺度、大小、位置或流向。给关键关系最大的图幅。数字贴端点、阈值、缺口或类别。多图共轴时复核单位、时间窗和分母。
 3. **色彩与尺度。** 按 [图表色彩](../chart-color-system.md) 维护主对象、参照和强调。类别色跨图一致，正负和缺失另由位置、符号或直标表达。管理内页保留有判读价值的零线、目标线与刻度。
-4. **实现和编辑。** HTML 按[见数的制作入口](https://github.com/jigongxian900-dotcom/data-charts-master/blob/main/references/production-routes.md)取需要的图件，让图形、读数、正文与交互共用原值。PPTX 将见数确定的图形、轴域和读数落进[原生制作](../native-pptx-workflow.md)，用内嵌工作簿提供原生改数。特殊结构可用同源值生成可编辑形状，按[图表绑定](../chart-bindings.md)核查图外数字及派生结论。两条路线均先完成可独立阅读的静止终态。
+4. **实现和编辑。** HTML 按[见数的制作入口](https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/references/production-routes.md)取需要的图件，让图形、读数、正文与交互共用原值。PPTX 将见数确定的图形、轴域和读数落进[原生制作](../native-pptx-workflow.md)，用内嵌工作簿提供原生改数。特殊结构可用同源值生成可编辑形状，按[图表绑定](../chart-bindings.md)核查图外数字及派生结论。两条路线均先完成可独立阅读的静止终态。
 5. **看成稿再决定。** 在目标格式实际渲染：HTML 实开检查读数、状态切换、返回与静态导出；PPTX 在 PowerPoint 实际导出，代表对象改数后保存重开。半宽看首眼和读序，原尺寸查类别、数轴、直标、对齐和遮挡。新旧对照保留精确数值和必要比较，写清阅读收益。
 
 ### 选主图先过三问
@@ -129,7 +129,7 @@ python scripts/verify_plot_measurements.py 成品实渲.png 实测记录.json --
 
 并排打开原稿和实渲，复述原稿已经能完成的读图任务。记录具体区域，例如能扫出落后月份的差额条、能按状态查市场的矩阵、可复算的品类分母。候选先保全这些功能，再说明新增的阅读收益。两版各有长处时，沿用原稿更强的模块。P31 实例中，两条同尺度轨以边界间距提示份额差，旁表补齐三款实绩、对应品类销售额及占比，下方保留原生日度图。
 
-跨市场同时比较规模、渗透和产品组合时，将同一市场的金额、有分母的占比和同尺销量结构同行排布。各市场共用类目顺序。把解释贴对应对象。单独讲一个市场时，可用一组图和正文组织该市场的证据。
+跨市场同时比较规模、渗透和产品组合时，可将同一市场的金额、清楚标明分母的占比、同尺销量结构和准确读数排在同一行。用各市场共用的类目顺序找结构差异。把解释紧贴对应市场，留一处正文连接图中需要联读的发现。四国抹茶新品复盘中，这样能直接对照马来西亚和越南的金额与占比。需要单独讲一个市场时，聚拢该市场信息的卡片也合适。
 
 手动指定原生瀑布图绘图区时，为坐标标签留实际空间。先在 PowerPoint 实渲逐柱读出类别和金额，再复核图表缓存。若图里金额齐全而类别消失，保持数据与对象，缩短内绘图区或扩大图框，再实际导出。财报对照用同一图框将内绘图区高度比例从 0.835 调至 0.70 后恢复了五个类别。这是该图的实测值。其他图以类别长度、字号及 Office 实渲确定余量。
 
@@ -182,7 +182,7 @@ python scripts/verify_plot_measurements.py 成品实渲.png 实测记录.json --
 
 让主图与局部对比回答不同问题。比如销量主图回答「各品类卖了多少、谁在变」，份额小图用基期和本期的四个原值回答「差距为什么缩小」。量与份额各用自己的标尺，标题、数字和单位在所属区给出。原稿有归因时贴到对应证据旁并注明来自原稿。用未单列占比计算余量时，在复核材料记录公式和舍入口径。
 
-借鉴 Reuters [《Journey into sleep》](https://jackielgu.github.io/projects/reuters-sleep/index.html) 的昼夜时钟。切换证据时，时间锚点留在原位。用同一时间标记组织销量、占比与对照组。实渲后从首月、转折月和最新月各反查一个数据点。
+借鉴 Reuters [《Journey into sleep》](https://jackielgu.github.io/projects/reuters-sleep/index.html)的昼夜时钟。各身体机能切换时，昼夜锚点留在原位置，文字和图形只强调当下有意义的信息。柬埔寨商品页用同一时间骨架组织六条销量趋势与六类五期的销量、占比，另用两期份额斜率图突出两类的差距。实渲后从首月、转折月和最新月分别由图点反查一个明细，再核对各期图点和列中心。
 
 ### 同周期 KPI 小图
 
@@ -203,9 +203,9 @@ python scripts/verify_plot_measurements.py 成品实渲.png 实测记录.json --
 
 HTML 主图和查数页共用源数据及对象标识。点选对象先显示关键读数，进入证据页时落到同一对象的原值和历史对比。投影可用方向键推进，纸面保留可独立阅读的完整明细。实测点位、选中对象、静态导出与两种画面的读序。
 
-需要同时查地区规模与效率变化时，让地区承接两种指标，在图题各写比较期间。整体变化用参照线。无法归入已知地区的数值单列，保留原值和缺项标记。
+马来西亚经营样页以10月营业额占比和8—10月日店均降幅定位地区，联合全国降幅与前五地分组判断。前五地营业额减少金额直接引用原报告合计。全国是参照线，未归属列在明细。打开证据页可查16行、187个原值和缺项。
 
-同一对象需要连续核对多个指标时，把图和原值按对象对齐，用一处选择同步强调各处。并置不同期间或口径时，把比较窗口写在各图标题，分别定标。切换对象后复核强调、数据范围与缺失项同步更新。参考 Lindsey Poulter 的[跨指标保持同一对象](https://www.informationisbeautifulawards.com/showcase/6559-how-do-we-compare)。
+同一对象需要连续核对多个指标时，把图和原值按对象对齐，用一处选择同步强调各处。先展示能改变判断的比较，再给原始数值。并置不同期间或口径时，把比较窗口写在各图标题，分别定标。马来西亚复查稿沿同一行对照8—10月整体日店均、9—10月新老店日店均及分月原值，保留布城新店缺失。读者可以在这一行比较，复核轮次中切换到另一地区检验联动。参考 Lindsey Poulter 的[跨指标保持同一对象](https://www.informationisbeautifulawards.com/showcase/6559-how-do-we-compare)。
 
 ### 用图形、字级和留白做出视觉主次
 
@@ -213,7 +213,7 @@ HTML 主图和查数页共用源数据及对象标识。点选对象先显示关
 
 当一组真实反差值得成为读者第一眼的发现时，让支持结论的图占主要画幅，给最重要的读数留一块连续净空。同一强调色贯穿对应对象的图形、直标和结论数字，背景和其他对象用低对比承托。精确值和次级结构集中在清楚的细读区域，通过位置和留白与主图交接。用同一墨色、字级和线条控制画面，局部只有在确实需要另一组色阶区分数据时才加颜色。
 
-两个市场金额接近、占比相差较大时，用独立的共同金额尺度和比例尺度。把最显著的百分点差标在它对应的比例证据上。其他市场和商品精确值继续按对象对齐。半宽先看反差，原尺寸追查所有必读数字。
+四国抹茶复盘原生样页以马来西亚与越南为主角。上部可以在两套各自统一的尺度上看到金额接近、占比拉开。7.9 个百分点是唯一的大强调读数。下部用安静的三阶绿色区分单品，保留四国和逐款精确数据。缩到半宽先看见比较，再回到原尺寸读全数字，适用于证据完整且一个反差明显的数据页。方法参考 Lieflat 图表成品的字号、净空与色彩层级，用经营材料独立实现。
 
 ### 把结论定位到对应图形
 

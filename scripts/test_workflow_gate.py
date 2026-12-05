@@ -1,4 +1,4 @@
-import tempfile,unittest,hashlib
+import tempfile,unittest,hashlib,json
 from pathlib import Path
 from workflow_gate import validate,SCHEMA
 class WorkflowGateTests(unittest.TestCase):
@@ -43,6 +43,48 @@ class WorkflowGateTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as td:
    Path(td,'x.png').write_bytes(b'not same');p['pages'][0].update({'render':{'path':'x.png','sha256':'c'*64},'review':{'status':'pass','reviewer':'Reviewer','render_sha256':'c'*64},'owner_approval':{'approved':True,'approved_by':'Owner','record_id':'a1','render_sha256':'c'*64}})
    self.assertIn('render_stale',[x['code'] for x in validate(p,'export',td)['errors']])
+
+ def frozen_project(self):
+  from proposal_workbench import SCHEMA as MANUSCRIPT, frozen, update
+  manuscript = {
+      'schema': MANUSCRIPT, 'project_id': 'proof', 'title': 'Proof', 'owner': 'Owner', 'task_mode': 'full_deck',
+      'chapters': [
+          {'id':'first', 'title':'Evidence', 'pages':[{'id':'s1','title':'Finding','body':'Evidence','notes':'Explain.'}]},
+          {'id':'last', 'title':'Decision', 'pages':[{'id':'s2','title':'Action','body':'Next step','notes':'Connect.'}]},
+      ],
+      'review': {'threads': [], 'pages': {}, 'chapters': {}, 'history': [], 'visual': {}},
+  }
+  for chapter in manuscript['chapters']:
+      update(manuscript, {'action':'confirm_chapter', 'id':chapter['id']})
+  project = {**self.base(), **json.loads(json.dumps(frozen(manuscript)))}
+  for page in project['pages']:
+      page.update(design_version='d1', visual_family_id='family-a')
+  return manuscript, project
+
+ def test_workbench_frozen_pages_bind_order_and_copy(self):
+  _, project = self.frozen_project()
+  self.assertEqual(validate(project,'production')['status'],'pass')
+  project['pages'].reverse()
+  project['pages'][0]['content_sha256'] = 'f' * 64
+  errors = validate(project,'production')['errors']
+  self.assertIn('frozen_page_order_changed',[entry['code'] for entry in errors])
+  self.assertIn(('frozen_page_content_changed','s2'),[(entry['code'], entry['scope']) for entry in errors])
+
+ def test_live_workbench_draft_displaces_old_approval(self):
+  from proposal_workbench import update
+  manuscript, project = self.frozen_project()
+  with tempfile.TemporaryDirectory() as folder:
+      filename = Path(folder)/'manuscript.json'
+      filename.write_text(json.dumps(manuscript),encoding='utf-8')
+      self.assertEqual(validate(project,'production',manuscript=filename)['status'],'pass')
+      manuscript['chapters'][1]['pages'][0]['body'] = 'Revised next step.'
+      filename.write_text(json.dumps(manuscript),encoding='utf-8')
+      errors = validate(project,'production',manuscript=filename)['errors']
+      self.assertIn('live_manuscript_unconfirmed',[entry['code'] for entry in errors])
+      update(manuscript, {'action':'confirm_chapter', 'id':'last'})
+      filename.write_text(json.dumps(manuscript),encoding='utf-8')
+      errors = validate(project,'production',manuscript=filename)['errors']
+      self.assertIn('live_manuscript_changed',[entry['code'] for entry in errors])
 if __name__=='__main__':unittest.main(verbosity=2)
 
 

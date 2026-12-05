@@ -6,13 +6,13 @@
 
 新稿或整体改版先做最难内页，成套设计再补开场。按已确认的受众、用途和内容推进。用户委托代定方向时直接选实稿。
 
-1. **定画风。** 有品牌要求，先看真品、原标和实际颜色。定底材、墨色、强调色、媒介、光向、字形和读者从哪里进入证据。调用原版 [画风](oil-slide-upstream/references/art-directions.md)及[定调与网格](oil-slide-upstream/references/brand-and-canvas.md)。
+1. **定画风。** 有品牌要求，先看真品、原标和实际颜色。用本页的[风格与构图步骤](#定一套可画可排可验的风格)定底材、字形、光向和证据读序。方向待定时，从同一内容做三种构图及媒介取舍。
 2. **做完整页。** 用 [整页编译](../visual-gen.md#写能画出来的提示词)提交实际请求，保留返回原图。数据页先写 [图表提示词](../scenes/chart-integration.md#图表提示词)。指定原件时直接用原件。素材受限或宿主无生图时，先做含真实证据的全幅本地实排，仍按以下步骤拆层和校验。
-3. **选中并量测。** 原尺寸确认标题字阶、主图边界、标注和留白。数据页[核对几何比例](../scenes/chart-integration.md#核对图形实际比例)。只测生图时保留原图和实测结果，原样交图片稿。继续做正式稿时把要保留的关系写进既有构图记录，按需用[量测](oil-slide-upstream/scripts/measure_slide_layout.py)提取框位。
-4. **沿选中的画面拆层。** 光影和材质用无字底板，生成物件用[透明素材板](oil-slide-upstream/scripts/asset_sheet.py)，真截图、真照片和地图按需[裁切](oil-slide-upstream/scripts/crop_asset.py)，文字及定量几何从原值重建。按需要查[上游还原](oil-slide-upstream/references/restore-and-pptx.md)。正式交付走[同源 HTML 和 PPTX](../general-design-pipeline.md#pptx-交付)。
+3. **选中并量测。** 原尺寸确认标题字阶、主图边界、标注和留白。数据页[核对几何比例](../scenes/chart-integration.md#核对图形实际比例)。只测生图时保留原图和实测结果，原样交图片稿。需要重建时，将要保住的主要关系和对应位置写进现有页级记录。
+4. **沿选中的画面拆层。** 用[选中设计的无字底板](../visual-gen.md#用选定构图提取无字底板)保留连续光影和材质。需移动的物件单独做透明层，真截图、真照片和地图从原材料取景。普通文字和需改数的关系用已确认原文与数据重建。沿[图文关系复核](../visual-to-editable.md#还原影响观感的图文关系)检查底层、主体和可编辑内容一起入画的效果。
 5. **等尺寸看三张。** 并看设计原图、浏览器和 PowerPoint 实渲。先比主次与读序，再核对文字、数量几何、位置和编辑范围。续页沿用同一母图的字形、材质和光色，按本页任务换镜头或主图。
 
-本地收录 Oil Slide 0.10.0 的[工作流原文](oil-slide-upstream/SKILL.md)、[提示词原文](oil-slide-upstream/references/prompt-compiler.md)和[许可](oil-slide-upstream/LICENSE)，以及量测、色卡、透明素材板、裁切、品牌参考卡、分片组装、导出与核验脚本。需要查上游使用方式时读 [Oil Slide README](oil-slide-upstream/README.md)。生图用当次已授权的宿主能力。
+生图用当次已授权的宿主能力。需要额外像素量测或准备透明素材时，可显式选用已注明来源的[工具](../engine-adapters.md)。上游原件与许可见[来源记录](../source-register.md)。
 
 ## 定一套可画、可排、可验的风格
 

@@ -126,7 +126,8 @@ def produce(source,out,*,render_office=False,timeout=600,composition_reference=N
                                for i in range(1,result['office']['page_count']+1)]}
             write_composition(out/'render-manifest.json',manifest)
             result['composition_audit']=audit_composition(composition_reference,final_pptx,out,out/'composition-audit')
-        result['final_layer_audit']=audit_layers(json.loads(source.read_text(encoding='utf-8-sig')),pptx=final_pptx,svg_dir=out)
+        built_deck = json.loads((out / 'source.json').read_text(encoding='utf-8'))
+        result['final_layer_audit'] = audit_layers(built_deck, pptx=final_pptx, svg_dir=out)
         (out/'final-layer-audit.json').write_text(json.dumps(result['final_layer_audit'],ensure_ascii=False,indent=2),encoding='utf8')
         if art_direction:
             review=audit_plan(plan,final_pptx,result['office'])

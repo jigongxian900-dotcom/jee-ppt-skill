@@ -1,8 +1,8 @@
-from text_runs import validated_runs
 """Native editable PPTX writer owned by Slide Master. Requires python-pptx; no Skill/backend imports."""
 from pathlib import Path
 from copy import deepcopy
 from text_baseline import is_single_line, effective_line_height
+from text_runs import validated_runs, validated_text_effects
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
@@ -97,8 +97,49 @@ def set_font(run,size,color,bold=False,name=FONT,italic=False):
     if ea is None:ea=OxmlElement('a:ea');pr.append(ea)
     ea.set('typeface',name)
     run.font.size=Pt(float(size)*72/DPI);run.font.bold=bool(bold);run.font.italic=bool(italic);run.font.color.rgb=rgb(color)
+
+
+def apply_text_effects(run, effects):
+    props = run._r.get_or_add_rPr()
+
+    def color_node(color):
+        node = OxmlElement('a:srgbClr')
+        node.set('val', color[1:].upper())
+        return node
+
+    tracking = effects.get('tracking', 0)
+    if tracking:
+        props.set('spc', str(round(tracking * 75)))
+    outline = effects.get('outline')
+    if outline:
+        stroke = OxmlElement('a:ln')
+        stroke.set('w', str(round(outline['width'] * 9525)))
+        stroke.set('cap', 'rnd')
+        fill = OxmlElement('a:solidFill')
+        fill.append(color_node(outline['color']))
+        stroke.append(fill)
+        stroke.append(OxmlElement('a:round'))
+        props.insert(0, stroke)
+    if 'gradient' in effects:
+        gradient = OxmlElement('a:gradFill')
+        gradient.set('rotWithShape', '1')
+        stops = OxmlElement('a:gsLst')
+        for position, color in zip(('0', '100000'), effects['gradient']):
+            stop = OxmlElement('a:gs')
+            stop.set('pos', position)
+            stop.append(color_node(color))
+            stops.append(stop)
+        gradient.append(stops)
+        line = OxmlElement('a:lin')
+        line.set('ang', '5400000')
+        line.set('scaled', '1')
+        gradient.append(line)
+        props.replace(props.find(qn('a:solidFill')), gradient)
+
+
 def add_text(slide,o):
     runs=validated_runs(o)
+    effects=validated_text_effects(o)
     single=is_single_line(o)
     sh=slide.shapes.add_textbox(I(o['x']),I(o['y']),I(o['w']),I(o['h']));sh.name=o['id'];tf=sh.text_frame;tf.clear();tf.word_wrap=not single
     if runs is not None:tf.auto_size=MSO_AUTO_SIZE.NONE
@@ -108,6 +149,8 @@ def add_text(slide,o):
         p.line_spacing=effective_line_height(o)
         for spec in runs if runs is not None else [dict(text=line,color=o.get('color','#292929'),bold=o.get('bold',False),italic=o.get('italic',False))]:
             r=p.add_run();r.text=spec['text'];set_font(r,o.get('size',18),spec['color'],spec['bold'],o.get('font',FONT),spec['italic'])
+            if effects:
+                apply_text_effects(r, effects)
     return sh
 def clear_effects(sh):
     # Explicit empty effects override the default Office theme shadow.

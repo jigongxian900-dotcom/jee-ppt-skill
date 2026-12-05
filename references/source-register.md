@@ -2,13 +2,24 @@
 
 制作时在项目页稿或备注中保存实际数据来源、参考页码、素材授权与转用范围。外部案例仅作校准与维护资料。技能研究快照随项目保存，原记录未改写。
 
+## 起飞、Ref-to-PPTX、Oil Slide 和 SlideMuse
+
+将参考项目的做法落实到本技能已有的内容、视觉或交付步骤。项目决定、页面 ID、视觉计划与验收结果沿用 Jee PPT 自己的格式。
+
+| 上游版本与许可 | 可迁移的方法 | 对应入口 |
+| --- | --- | --- |
+| [起飞 46efce6](https://github.com/chenxupeng1990-eng/qifei-proposal-skill/tree/46efce6c024ca6675da43d338a79dc2259073a9c) · [PolyForm Noncommercial 1.0.0](https://github.com/chenxupeng1990-eng/qifei-proposal-skill/blob/46efce6c024ca6675da43d338a79dc2259073a9c/LICENSE) | 从材料定读者决定、组织章节和证据。旧稿先拆对象与关系，逐页说明证据去向。 | [提案工作流](proposal-workflow.md)、[旧稿重构](pptx-revision.md#从旧稿到新版)。这里使用自有文案、程序和素材。 |
+| [Ref-to-PPTX e184bf9](https://github.com/forguse/ref-to-pptx-skill/tree/e184bf9957871fb722bf7bef210d92142077a99e) · [MIT](https://github.com/forguse/ref-to-pptx-skill/blob/e184bf9957871fb722bf7bef210d92142077a99e/LICENSE) | 从原件锁定决定观感的局部。对照实际字形、裁切及前后关系，把导出造成的变化定位到层。 | [三联验收](visual-to-editable.md#三联验收)，沿用本技能的原生制作与审阅记录。 |
+| [Oil Slide b06e186](https://github.com/oil-oil/oil-slide/tree/b06e186eaf6ff2bfa30242d7903c5b0ba64d29bf) · [MIT](https://github.com/oil-oil/oil-slide/blob/b06e186eaf6ff2bfa30242d7903c5b0ba64d29bf/LICENSE) | 先定整页，再拆图层。共同材质、字阶和品牌身份从母图继承，单页构图随主证据变化。 | [整页视觉设计](styles/oil-slide.md)和[提示词编译](visual-gen.md#写能画出来的提示词)。本地 [Oil Slide 原件与工具](styles/oil-slide-upstream/README.md)是早期版本的第三方收录，保留[版权与许可](styles/oil-slide-upstream/LICENSE)。 |
+| [SlideMuse 74703c9](https://github.com/helloo1568/slidemuse/tree/74703c9aa02ee621d89d4ea6b55514a8e4551194) · [MIT](https://github.com/helloo1568/slidemuse/blob/74703c9aa02ee621d89d4ea6b55514a8e4551194/LICENSE) | 同内容六宫格选型，逐页把参考图和当前文案放入同一真实请求。用可信数据重建图表，保留原图与返修记录。 | [三方向](autonomous-style-choice.md#多页稿用六宫格选风格)、[分层与可选后端](visual-to-editable.md#原版选图与还原)。后端适配器调用独立安装的 SlideMuse。 |
+
 ## 2026-12-04 花叔 Design 3.4.2
 
 | 本机原文 | 迁移做法与验收 |
 | --- | --- |
-| [三方向](https://github.com/alchaincyf/huashu-design/blob/master/references/directions.md)、[Deck](https://github.com/alchaincyf/huashu-design/blob/master/references/modules/deck.md) | 先用多条构思分别确定题材主角、参考机制和读序，再挑真实候选。多页用开场与证据内页一起验风格与容量。[Jee PPT 选稿](autonomous-style-choice.md#同题三方向首稿) |
-| [打磨](https://github.com/alchaincyf/huashu-design/blob/master/references/polish-loop.md)、[从 HTML 渲染到 PPTX](https://github.com/alchaincyf/huashu-design/blob/master/references/pptx-from-rendered-html.md) | 从实际画面找主要损失，改后同尺寸重看。在实际 PowerPoint 复核，直接核对可读文字和关键对象。 |
-| [动效](https://github.com/alchaincyf/huashu-design/blob/master/references/modules/motion.md)、[视频导出](https://github.com/alchaincyf/huashu-design/blob/master/references/video-export.md) | 起始、变化与终止按同一时间线验收。既有素材和录屏用[媒体嵌入](slide-media.md)，长镜头或复杂 HTML 动画按需渲染。 |
+| 三方向、Deck | 先用多条构思分别确定题材主角、参考机制和读序，再挑真实候选。多页用开场与证据内页一起验风格与容量。[Jee PPT 选稿](autonomous-style-choice.md#同题三方向首稿) |
+| 打磨、从 HTML 渲染到 PPTX | 从实际画面找主要损失，改后同尺寸重看。在实际 PowerPoint 复核，直接核对可读文字和关键对象。 |
+| 动效、视频导出 | 起始、变化与终止按同一时间线验收。既有素材和录屏用[媒体嵌入](slide-media.md)，长镜头或复杂 HTML 动画按需渲染。 |
 
 ## 2026-12-01 设计手册的一手资料
 
@@ -44,7 +55,7 @@
 | [画风方向](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/art-directions.md) | [艺术指导](styles/oil-slide.md)，写到可见工艺、主角动作、内页调整和检查。证据图也能成为整页主角。 |
 | [品牌与构图](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/brand-and-canvas.md) | [开放选型](style-routing.md)，从原件核品牌身份，用能定调的页和最难读的页一起试。 |
 | [提示词](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/prompt-compiler.md) | [整页、续页及素材提示词](visual-gen.md#写能画出来的提示词)。以六段组成整页请求，固定风格段，从同一母图按新证据重构图。 |
-| [设计基线](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/design-baseline.txt) | [Jee PPT 固定提示段](visual-gen.md#写能画出来的提示词)，保留工作室成品水准要求，按实际内容指定媒介、重心和字号角色。 |
+| [设计基线](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/design-baseline.txt) | [Jee PPT 通用设计基线](visual-gen.md#写能画出来的提示词)借鉴整页主次、对齐、底材和文字净区的要求。创意字形、媒介和装饰沿用用户与实际场景的决定。 |
 | [重建与 PPTX](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/restore-and-pptx.md) | [重建和保真](visual-to-editable.md#重建顺序与保真)，分素材、量结构，实看 PowerPoint 输出，编辑代表对象核验。 |
 
 ## 2026-11-30｜Oil Slide 流派与字体排印
@@ -195,9 +206,9 @@ Visual Explainer 的实际渲染会引用外部字体；Open Slide 的 HTML 导�
 
 来源：[ara-mkr/claude-artisan](https://github.com/ara-mkr/claude-artisan/tree/ae6d3add319e7be885f8b02fc0feec8085b0bfc1)，固定提交 ae6d3add319e7be885f8b02fc0feec8085b0bfc1。实际 Skill 名为 design-language，原始 catalog 含 224 项、9 类，实际 deep-spec 文件亦为 224；README 与主 Skill 的部分“199”计数滞后，按实际文件与数据登记。
 
-已读主 Skill、决策树、catalog 结构及包豪斯、粗野主义、新粗野主义、瑞士、杂志编辑、动态排印的代表规格，并检查动态排印 HTML 示例。整库采用同一提取规则保留原始 catalog 和每条的风格机制、辨识差异、参数候选、纠偏与来源；其余条目为结构化提取，未逐条独立制作演示。省略上游执行脚本、重复 Tailwind、十类控件清单和源工作流。当前入口见 [风格与品牌适配](style-library.md)，资料及哈希见 [索引](styles/artisan-style-library/index.md) 与 [manifest](styles/artisan-style-library/manifest.json)。
+已读主 Skill、决策树、catalog 结构及包豪斯、粗野主义、新粗野主义、瑞士、杂志编辑、动态排印的代表规格，并检查动态排印 HTML 示例。整库采用同一提取规则保留原始 catalog 和每条的风格机制、辨识差异、参数候选、纠偏与来源；其余条目为结构化提取，未逐条独立制作演示。省略上游执行脚本、重复 Tailwind、十类控件清单和源工作流。当前入口见 [风格与品牌适配](style-library.md)，资料及哈希见 [索引](styles/claude-artisan/index.md) 与 [manifest](styles/claude-artisan/manifest.json)。
 
-MIT 许可完整保留：[仓库许可](styles/artisan-style-library/LICENSE-source.txt)，Copyright (c) 2026 akhil；[design-language 许可与商标说明](styles/artisan-style-library/LICENSE-design-language.txt)，Copyright (c) 2026 design-language skill authors。第三方品牌资产、字体和外部参考作品未随资料卡复制。
+MIT 许可完整保留：[仓库许可](styles/claude-artisan/LICENSE-source.txt)，Copyright (c) 2026 akhil；[design-language 许可与商标说明](styles/claude-artisan/LICENSE-design-language.txt)，Copyright (c) 2026 design-language skill authors。第三方品牌资产、字体和外部参考作品未随资料卡复制。
 
 既有 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/8147538b4226ae41e2487a9179e3bcc1f68e8554) 保持原目录与原内容，实际本地 74 份 DESIGN.md。新增 [直达索引](styles/brand-index.md) 连接现有文档，不重复安装。抽读 Apple、Linear 与 Stripe 条目的角色参数；Stripe 目录里的文件自称 inspired interpretation。按第三方分析、实测、推定和迁移建议分清来源身份，不当作官方品牌授权或中文投演参数。
 
