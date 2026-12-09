@@ -10,16 +10,16 @@
 | --- | --- | --- |
 | [起飞 46efce6](https://github.com/chenxupeng1990-eng/qifei-proposal-skill/tree/46efce6c024ca6675da43d338a79dc2259073a9c) · [PolyForm Noncommercial 1.0.0](https://github.com/chenxupeng1990-eng/qifei-proposal-skill/blob/46efce6c024ca6675da43d338a79dc2259073a9c/LICENSE) | 从材料定读者决定、组织章节和证据。旧稿先拆对象与关系，逐页说明证据去向。 | [提案工作流](proposal-workflow.md)、[旧稿重构](pptx-revision.md#从旧稿到新版)。这里使用自有文案、程序和素材。 |
 | [Ref-to-PPTX e184bf9](https://github.com/forguse/ref-to-pptx-skill/tree/e184bf9957871fb722bf7bef210d92142077a99e) · [MIT](https://github.com/forguse/ref-to-pptx-skill/blob/e184bf9957871fb722bf7bef210d92142077a99e/LICENSE) | 从原件锁定决定观感的局部。对照实际字形、裁切及前后关系，把导出造成的变化定位到层。 | [三联验收](visual-to-editable.md#三联验收)，沿用本技能的原生制作与审阅记录。 |
-| [Oil Slide b06e186](https://github.com/oil-oil/oil-slide/tree/b06e186eaf6ff2bfa30242d7903c5b0ba64d29bf) · [MIT](https://github.com/oil-oil/oil-slide/blob/b06e186eaf6ff2bfa30242d7903c5b0ba64d29bf/LICENSE) | 先定整页，再拆图层。共同材质、字阶和品牌身份从母图继承，单页构图随主证据变化。 | [整页视觉设计](styles/oil-slide.md)和[提示词编译](visual-gen.md#写能画出来的提示词)。本地 [Oil Slide 原件与工具](styles/oil-slide-upstream/README.md)是早期版本的第三方收录，保留[版权与许可](styles/oil-slide-upstream/LICENSE)。 |
+| [Oil Slide b06e186](https://github.com/oil-oil/oil-slide/tree/b06e186eaf6ff2bfa30242d7903c5b0ba64d29bf) · [MIT](https://github.com/oil-oil/oil-slide/blob/b06e186eaf6ff2bfa30242d7903c5b0ba64d29bf/LICENSE) | 先定整页，再拆图层。共同材质、字阶和品牌身份从母图继承，单页构图随主证据变化。 | [整页视觉设计](styles/oil-slide.md)和[提示词编译](visual-gen.md#写能画出来的提示词)。本地 [Oil Slide 原件与工具](https://github.com/oil-oil/oil-slide)是早期版本的第三方收录，保留[版权与许可](https://github.com/oil-oil/oil-slide/blob/main/LICENSE)。 |
 | [SlideMuse 74703c9](https://github.com/helloo1568/slidemuse/tree/74703c9aa02ee621d89d4ea6b55514a8e4551194) · [MIT](https://github.com/helloo1568/slidemuse/blob/74703c9aa02ee621d89d4ea6b55514a8e4551194/LICENSE) | 同内容六宫格选型，逐页把参考图和当前文案放入同一真实请求。用可信数据重建图表，保留原图与返修记录。 | [三方向](autonomous-style-choice.md#多页稿用六宫格选风格)、[分层与可选后端](visual-to-editable.md#原版选图与还原)。后端适配器调用独立安装的 SlideMuse。 |
 
 ## 2026-12-04 花叔 Design 3.4.2
 
 | 本机原文 | 迁移做法与验收 |
 | --- | --- |
-| 三方向、Deck | 先用多条构思分别确定题材主角、参考机制和读序，再挑真实候选。多页用开场与证据内页一起验风格与容量。[Jee PPT 选稿](autonomous-style-choice.md#同题三方向首稿) |
-| 打磨、从 HTML 渲染到 PPTX | 从实际画面找主要损失，改后同尺寸重看。在实际 PowerPoint 复核，直接核对可读文字和关键对象。 |
-| 动效、视频导出 | 起始、变化与终止按同一时间线验收。既有素材和录屏用[媒体嵌入](slide-media.md)，长镜头或复杂 HTML 动画按需渲染。 |
+| [三方向](../../huashu-design/references/directions.md)、[Deck](../../huashu-design/references/modules/deck.md) | 先用多条构思分别确定题材主角、参考机制和读序，再挑真实候选。多页用开场与证据内页一起验风格与容量。[Jee PPT 选稿](autonomous-style-choice.md#同题三方向首稿) |
+| [打磨](../../huashu-design/references/polish-loop.md)、[从 HTML 渲染到 PPTX](../../huashu-design/references/pptx-from-rendered-html.md) | 从实际画面找主要损失，改后同尺寸重看。在实际 PowerPoint 复核，直接核对可读文字和关键对象。 |
+| [动效](../../huashu-design/references/modules/motion.md)、[视频导出](../../huashu-design/references/video-export.md) | 起始、变化与终止按同一时间线验收。既有素材和录屏用[媒体嵌入](slide-media.md)，长镜头或复杂 HTML 动画按需渲染。 |
 
 ## 2026-12-01 设计手册的一手资料
 
@@ -60,7 +60,7 @@
 
 ## 2026-11-30｜Oil Slide 流派与字体排印
 
-固定提交 d6ec982999da3a470b9e870ad0ca755c5039677b。14 个方向取自其流派表及说明，4 个高密度方向由 Jee PPT 补充。原 [流派说明](styles/oil-slide-upstream/art-directions.md) 与 [MIT 许可](styles/oil-slide-upstream/LICENSE) 随目录。候选条目的版式、字体角色和颜色是面向本技能的实施记录。Oil Slide 的组合字体与真实字重落在 HTML 和重建说明中，中文和数字按当前使用条件选装及复核。 [官方主文](https://github.com/oil-oil/oil-slide/blob/d6ec982999da3a470b9e870ad0ca755c5039677b/oil-slide/SKILL.md) · [字阶与还原](https://github.com/oil-oil/oil-slide/blob/d6ec982999da3a470b9e870ad0ca755c5039677b/oil-slide/references/restore-and-pptx.md)
+固定提交 d6ec982999da3a470b9e870ad0ca755c5039677b。14 个方向取自其流派表及说明，4 个高密度方向由 Jee PPT 补充。原 [流派说明](https://github.com/oil-oil/oil-slide/blob/main/oil-slide/references/art-directions.md) 与 [MIT 许可](https://github.com/oil-oil/oil-slide/blob/main/LICENSE) 见上游；当前候选不打包原文。候选条目的版式、字体角色和颜色是面向本技能的实施记录。Oil Slide 的组合字体与真实字重落在 HTML 和重建说明中，中文和数字按当前使用条件选装及复核。 [官方主文](https://github.com/oil-oil/oil-slide/blob/d6ec982999da3a470b9e870ad0ca755c5039677b/oil-slide/SKILL.md) · [字阶与还原](https://github.com/oil-oil/oil-slide/blob/d6ec982999da3a470b9e870ad0ca755c5039677b/oil-slide/references/restore-and-pptx.md)
 
 ## 2026-11-29｜三顿公开客户端与经营 KPI
 
@@ -78,6 +78,7 @@
 
 PPT Master 的路由先区分生成、模板和原生编辑，再按证据类型分流图、表和定性结构。其财务密页风格参考中包含数字对齐与行内微图。Jee PPT 将制作入口与金融证据选择分别接在现有样板和原生编辑链上。 [路由](https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/workflows/routing.md) · [图表](https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/references/executor-chart.md) · [高密度数据表达](https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/references/visual-styles/data-journalism.md)
 
+2026-11-21 以前的历史研究记载见工作区 `active/slide-mater/indonesia-report-template-20261121/skill-backup/references/source-register.md`。日常制作取法从 [框架职责](framework.md) 进入。
 
 ## 2026-11-29｜设计决策与原生生产融为一条流程
 

@@ -1,0 +1,14 @@
+Jee 六段整页工作流；来源历史见 source-register.md，运行基线见 styles/jee-design-baseline.txt。
+
+正式新稿先走原有简报、大纲和母稿冻结。借鉴起飞的逐页前提、结论、证据、下页问题，不把策划笔记上屏。新启动的正式项目锁定 visual_prompt_policy。每页 brief 设置 visual_prompt_profile 为 oil_method_v2 并带 production_handoff；选择申报场合 live/report/brand，并填 oil_brief：slide_id、audience、viewing_context、physical_subject、visible_action、proof_relation、quiet_zone。受众明确不重问，不默认按发布会排工作汇报。
+
+第一张在 oil_brief.style_dna 写 surface、temperature、ink、accent、medium、light、type。逐页六段固定，正文仍使用现有业务口径/几何/品牌约束，结尾沿用已保存的 OIL 原文基线；不把颜色值、字号和边距占比塞成模板。现场重视画面和动作；传阅页优先观点与证据，允许多图；品牌页按实物身份及品牌审计，先定结构再画。资料齐全不强行扩写无关氛围。风格未定且用户要比较，先做少量同题不同媒介校准样张，不换色冒充方向。母图由用户从实际图选定，品牌原件按现有审批。
+
+后续页使用已选第一张为排第一的实际参考，deck-style 带 master_image、anchor_slide_id、anchor_sha256、anchor_shot、style_dna 与既有 style；选了背景净板时作为第二张。后续页写独立的 shot_description 并切换镜头，沿用母图而不是上一张；若宿主不能传图，不把仅文字复述记作正式派生。用 compile_slide_prompt.py --request-record 留下实际提交的 prompt 与按序文件；实际调用之后把 generation.submitted_reference_sha256 按真实提交顺序登记（无参考填空数组），不能从计划回执复制声称已发。整体审阅同时看风格有无漂移、版式是否重复、照片/图标有无信息职责。只重生出问题的页，留存原始输出。程序核对记录及文件，不能独立证明图像服务理解了参考，也不能评判成图审美。
+
+原图关系审核：日期、顺序、归组、因果和阈值均不得由生成器自行补齐。已冻结数量但未指定分配时用同排并列、无编号物件，不使用连续编号、时间轴或箭头暗示顺序。独立审稿人在选中原图的 first_draft_review.visible_relation_review 写 anchor（实际区域）、observation（图上实际关系）、unsupported（未冻结关系的列表，核实没有才填空）。不仅查文字，也查物件的位置、编号、箭头和流程。缺记录或列表非空均不得放行。此门禁验证审稿记录，不替代看图。
+
+
+v2 正式汇报须写 report_plan：role（decision 或 explanation）、evidence（逐条 id、copy、job，copy 与已冻结 on_slide 完全相同）、visual_role（none/context/explains；explains 必带 scene_job）、encoding（direct_text 或 scaled）。决策页的 action、boundary 要在上屏原文；说明页不能凭空制造决定。direct_text 不画定量形状；scaled 必带现有 chart_precision；多图额外沿用 design_due_diligence 的逐图尺度。独立审稿人在 report_content_review 填 evidence（每条 id 的实际位置）、visual_role、encoding、reading_observation；决策页另填 action_anchor、boundary_anchor。漏证据、错编码或比例不明不放行。v1 已冻结项目沿原版检查，不冒充 v2。
+对正式汇报中多对象同口径的期间对比，若展示为表而全组共用同一门槛，写 report_plan.comparison_grid（columns 为对比列名，不包括对象名或共享门槛；rows 逐行 label + evidence_ids；shared_ref 指共享门槛的证据 id）。图表方案不套表格门槛，不为使用表而拆掉有价值的图。借鉴 OIL 的开放版面：总判断和共用说明脱离表头，时间列逐行对齐，注释退后；相邻图表与表同顶线，以留白分组而不套容器。不同页改变证据结构和视觉重心，不强制同款纸堆。
+**数据净区不等于整页无场景。** 题材有辨识度、用户希望融合背景时默认选 context，不把表格修复退化为全页无物。样稿从题材原生物件或空间拿出一个视觉线索，和内容共底材、分区边界或留白；别做右侧贴图框，也不耽误数值阅读。填写 scene_integration（role=illustrative、motif、layout_link、light、quiet_area）；无可用题材线索、明确极简或场景确实妨碍阅读才选 none，真实图证仍走已有来源门禁。实图评审记录 scene_location、layout_link、quiet_area、same_light=true 和 unverified_readout=false。实图审稿填写 comparison_grid_review 的 aligned_periods、benchmark_outside_columns、no_empty_or_merged_value_cells、benchmark_location、row_location。若表旁并列一张精确图，登记 scaled_panel 指向独立图题的证据 id；实图还需 scaled_panel_count=1、scaled_panel_location，余下比较用排字，不新增未登记比例图。真实 L5 多图页走逐图尺度方案，不把单图限制扩展到整套。这些是实图人工/模型观察回执，不代表代码自动识别图像。新汇报建议为首稿结论登记 claim_support：单期用 current_only；确有延续判断用 same_series，区分同口径两期证据、对象和范围，两条证据分别登记 period 和相同的 comparison_scope（对象、指标、分母范围），不能用全局两期值给单站的“仍占”背书。校验只核登记，不证明事实或趋势成立；旧项目缺这项保留原提示。

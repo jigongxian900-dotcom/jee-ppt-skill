@@ -1,4 +1,5 @@
 import json
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,6 +11,48 @@ from image_deck import PPTX_NAME, package
 
 
 class ImageDeckTests(unittest.TestCase):
+    def test_revision_locked_pages_reject_same_size_swapped_originals_and_later_revision(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, background in [("monthly", "blue"), ("target", "red"), ("target-v2", "green")]:
+                Image.new("RGB", (160, 90), background).save(root / f"{name}.png")
+            pages = [{"slide_id":"analysis","report_type":"Monthly Operations","period":"2026-09",
+                      "title":"Monthly analysis","image":"monthly.png"},
+                     {"slide_id":"target","report_type":"Target Model","period":"2027",
+                      "title":"Targets","image":"target.png"}]
+            lock = {"deck_revision":"first","pages":[
+                {**{k:p[k] for k in ("slide_id","report_type","period")},
+                 "asset_sha256":sha256((root/p["image"]).read_bytes()).hexdigest()} for p in pages
+            ]}
+            (root/"rev-first.json").write_text(json.dumps(lock),encoding="utf-8")
+            manifest = root/"manifest.json"
+            payload = {"deck_revision":"first","revision_lock":"rev-first.json","pages":pages}
+            def write():
+                manifest.write_text(json.dumps(payload),encoding="utf-8")
+            write()
+            records = package(manifest, root/"pass",require_revision_lock=True)
+            self.assertEqual([p["slide_id"] for p in records],["analysis","target"])
+            self.assertEqual(records[1]["sha256"],lock["pages"][1]["asset_sha256"])
+            pages[0]["image"],pages[1]["image"]="target.png","monthly.png"
+            write()
+            with self.assertRaisesRegex(ValueError,"Page 1:.*Monthly Operations / 2026-09"):
+                package(manifest, root/"swap",require_revision_lock=True)
+            self.assertFalse((root/"swap").exists())
+            pages[0]["image"],pages[1]["image"]="monthly.png","target-v2.png"
+            write()
+            with self.assertRaisesRegex(ValueError,"Page 2:.*Target Model / 2027 in first"):
+                package(manifest, root/"latest",require_revision_lock=True)
+            self.assertFalse((root/"latest").exists())
+            pages[1]["image"]="target.png"
+            pages[1]["period"]="2026-09"
+            write()
+            with self.assertRaisesRegex(ValueError,"Page 2: expected target / Target Model / 2027"):
+                package(manifest, root/"wrong-period",require_revision_lock=True)
+            del payload["revision_lock"]
+            write()
+            with self.assertRaisesRegex(ValueError,"independent revision_lock"):
+                package(manifest, root/"no-lock",require_revision_lock=True)
+
     def test_preserves_page_order_png_and_unclipped_geometry(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

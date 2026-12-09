@@ -25,7 +25,7 @@ Jee PPT 的主线从内容与图表构思开始，由自身的提示词编译、
 
 ## 构建与可选后端
 
-常规 HTML 和 PPTX 使用 `scripts/build.py` 独立构建。取色、裁窗或准备透明零件时，可按需使用随附的 [Oil Slide 工具](styles/oil-slide-upstream/README.md)。需要 SlideMuse 完整重建后端时，显式传入其安装目录及已完成的单页清单。两种工具的来源和许可见[来源登记](source-register.md)。
+常规 HTML 和 PPTX 使用 `scripts/build.py` 独立构建。取色、裁窗或准备透明零件时，可按需使用独立安装的 [Oil Slide 工具](https://github.com/oil-oil/oil-slide)。需要 SlideMuse 完整重建后端时，显式传入其安装目录及已完成的单页清单。两种工具的来源和许可见[来源登记](source-register.md)。
 
 通用数据绑定通过 openpyxl 读取嵌入工作簿。升级后分别测试常规构建和所涉及的可选还原路径。引用资料与许可见 [来源登记](source-register.md)。
 

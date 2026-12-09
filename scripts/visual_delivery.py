@@ -3,7 +3,14 @@ import argparse,hashlib,json
 from pathlib import Path
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def inspect(root,evidence=None):
+def inspect(root,evidence=None,*,current_source=None,current_workflow=None):
+ if (Path(root)/"production.json").is_file():
+  try:
+   production = json.loads((Path(root)/"production.json").read_text(encoding="utf-8-sig"))
+   if production.get("engineering_only") is True:
+    return {"status":"engineering_preview_only","errors":["Not a generated visual first draft or approved deliverable."],"aesthetic_acceptance":"not_inferred"}
+  except (ValueError, OSError, AttributeError):
+   pass
  if not evidence:return {'status':'draft_unreviewed','errors':['Actual-image review is missing.'],'aesthetic_acceptance':'not_inferred'}
  root=Path(root);errors=[]
  try:
@@ -13,6 +20,15 @@ def inspect(root,evidence=None):
   if not isinstance(e,dict) or not isinstance(prod,dict) or not isinstance(manifest,dict):raise ValueError('Records must be objects.')
   if prod.get('art_direction',{}).get('status')=='fail':errors.append('Declared art-direction decisions were not preserved.')
   if prod.get('final_layer_audit',{}).get('status')=='fail':errors.append('Declared layer decisions were not preserved in the final PPTX.')
+  if prod.get('stale_inputs') is True:
+   errors.append('Inputs changed during production; this output is historical.')
+  formal=prod.get('workflow_manifest_sha256')
+  if formal and (current_source is None or current_workflow is None):
+   errors.append('Formal delivery requires the current project source and workflow manifest.')
+  if current_source is not None and sha(current_source)!=prod.get('source_sha256'):
+   errors.append('The live source changed; output is not the current revision.')
+  if current_workflow is not None and sha(current_workflow)!=formal:
+   errors.append('The live workflow changed; output is not the current revision.')
   n=manifest.get('page_count')
   if not isinstance(n,int) or isinstance(n,bool) or n<1:raise ValueError('Actual render must contain positive page count.')
   if prod.get('office',{}).get('status')!='rendered_saved_reopened' or manifest.get('status')!='rendered_saved_reopened':errors.append('Current generation has not been rendered and reopened.')
@@ -39,15 +55,17 @@ def main(argv=None):
     parser.add_argument('--evidence', type=Path, help='Review observations bound to the actual renders.')
     parser.add_argument('--final', action='store_true',
                         help='Require reviewed renders for the current PPTX. Exit 3 if review has not run.')
+    parser.add_argument('--current-source',type=Path,help='Current authoritative project source, not a cached copy in the export.')
+    parser.add_argument('--current-workflow',type=Path,help='Current workflow manifest for formal delivery.')
     args = parser.parse_args(argv)
-    result = inspect(args.output, args.evidence)
+    result = inspect(args.output, args.evidence,current_source=args.current_source,current_workflow=args.current_workflow)
     (args.output / 'visual-delivery.json').write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding='utf8'
     )
     print(json.dumps(result, ensure_ascii=False))
     if result['status'] == 'blocked':
         return 2
-    if args.final and result['status'] == 'draft_unreviewed':
+    if args.final and result['status'] in ('draft_unreviewed', 'engineering_preview_only'):
         return 3
     return 0
 

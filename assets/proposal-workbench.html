@@ -90,8 +90,19 @@ input[type=search],select{font:inherit;color:var(--ink);background:var(--paper);
       <label for="comment-filter">批注状态</label><select id="comment-filter"><option value="all">全部</option><option value="open">待核对</option><option value="resolved">已核对</option></select>
       <ul id="threads"></ul>
     </section>
-    <div id="savebar" class="line"><button id="save" class="primary" type="button">保存编辑</button><button id="reload" type="button">载入磁盘版本</button></div>
+    <details id="lite" hidden><summary>01 · 需求确认（Grill Me Lite）</summary><div id="lite-progress"></div><p id="lite-scope" hidden></p><ol id="lite-decisions"></ol><div id="lite-next"><p id="lite-facts"></p><strong id="lite-question"></strong><p id="lite-rec"></p><p id="lite-impact"></p><label for="lite-answer">你的决定</label><input id="lite-answer" autocomplete="off"><div class="line"><button id="lite-use" type="button">采用建议</button><button id="lite-record" type="button">记录决定</button></div></div><button id="lite-confirm" type="button">确认简报，进入大纲</button></details><details id="outline" hidden><summary>02 · 大纲推演</summary>
+      <p id="ol-status"></p><p id="ol-strategy"></p><div id="ol-strategy-edit"></div><div id="ol-question" hidden>
+      <p id="ol-facts"></p><strong id="ol-prompt"></strong><p id="ol-recommend"></p><p id="ol-impact"></p>
+      <label for="ol-answer">这道题的决定</label><input id="ol-answer" autocomplete="off">
+      <div class="line"><button id="ol-use" type="button">填入建议</button><button id="ol-record" type="button">记录本题</button></div></div>
+      <ol id="ol-decisions"></ol><div id="ol-issues"></div><button id="ol-chain" type="button">只读标题链</button>
+      <div id="ol-chapters"></div><button id="ol-confirm" type="button">确认这一版大纲</button></details>
+    <div id="savebar" class="line"><button id="save" class="primary" type="button">保存编辑</button><button id="reload" type="button">载入磁盘版本</button><button id="show-versions" type="button">完整版本</button></div><details id="versions"><summary>完整版本副本</summary><ol id="version-list"></ol><p>可下载旧版副本，不覆盖正在编辑的稿。</p></details>
     <div class="threadbar"><button id="approve-page" type="button">确认本页文案</button><button id="approve-chapter" type="button">确认本章文案</button><button id="freeze" type="button">下载确认稿</button></div>
+    <details id="copy-batch" hidden><summary id="copy-batch-summary"></summary>
+      <p class="sub">这里只确认本版清单里的文案和讲稿，不确认任何画面。已确认且未变的页不重复确认。</p>
+      <div id="copy-batch-list"></div><button id="approve-copy-batch" type="button">确认清单里的文案</button>
+    </details>
     <output id="status" aria-live="polite"></output>
   </aside>
 </main>
@@ -101,7 +112,7 @@ const token='%%TOKEN%%';
 const fields=['title','body','notes','guide','notes_en'];
 const statusLabels={confirmed:'已确认',pending:'待确认',stale:'已换版 · 待确认',discussion:'有待核对批注',outdated:'上屏文案已改 · 等待重渲'};
 const $=id=>document.getElementById(id);
-let state, selected, dirty=false, busy=false, textAnchor=null, box=null, boxVersion=null, origin=null;
+let state, selected, dirty=false, busy=false, textAnchor=null, box=null, boxVersion=null, origin=null, reanchor=null;
 const tell=message=>{$('status').textContent=message};
 const pages=()=>state.document.chapters.flatMap(ch=>ch.pages);
 const page=()=>pages().find(p=>p.id===selected);
@@ -118,7 +129,7 @@ function tab(name){
   $('savebar').hidden=name==='comments';
 }
 function clearAnchor(){
-  textAnchor=null;box=null;boxVersion=null;origin=null;
+  textAnchor=null;box=null;boxVersion=null;origin=null;reanchor=null;
   $('frame').classList.remove('selecting');
   paintBox();
 }
@@ -126,9 +137,11 @@ function paintBox(){
   const region=$('region');
   region.hidden=!box;
   if(box)Object.assign(region.style,{left:box.x*100+'%',top:box.y*100+'%',width:box.w*100+'%',height:box.h*100+'%'});
-  $('anchor').textContent=box?'已选画面区域':(textAnchor?.quote||'');
-  $('anchor').hidden=!box&&!textAnchor;
-  $('add-cue').hidden=!box;
+  $('anchor').textContent=reanchor?(box?'已框出新版位置，保存后保留原批注':'在新版画面拖动，重新框出批注位置'):(box?'已选画面区域':(textAnchor?.quote||''));
+  $('anchor').hidden=!box&&!textAnchor&&!reanchor;
+  $('add').textContent=reanchor?'保存新版位置':'保存批注';
+  $('add-cue').hidden=!box||!!reanchor;
+  $('add').disabled=busy||dirty||(!!reanchor&&!box);
 }
 function pick(id){
   if(id===selected)return;
@@ -231,11 +244,24 @@ function paintThreads(){
     const row=document.createElement('li');row.className=thread.resolved_at?'resolved':'';
     const render=visual();
     if(thread.kind==='visual'){
-      const locate=button('查看框选位置',()=>{showSlide(selected);box=thread.region;boxVersion=render.sha256;paintBox()});
+      const locate=button('查看框选位置',()=>{showSlide(selected);clearAnchor();box=thread.region;boxVersion=render.sha256;paintBox()});
       locate.disabled=thread.render_sha256!==render?.sha256;
       if(locate.disabled)locate.textContent='上一版画面批注';
       row.append(locate);
       if(!locate.disabled)row.append(button('放大选区',()=>zoomRegion(thread)));
+      else if(render&&render.status!=='outdated'&&!thread.resolved_at){
+        row.append(button('在新版重新框选',()=>{
+          if(busy||dirty)return tell('先保存本页编辑，再重新框选。');
+          clearAnchor();
+          reanchor={id:thread.id,previous_sha256:thread.render_sha256};
+          $('frame').classList.add('selecting');paintBox();
+        }));
+      }
+      if(thread.anchor_history?.length){
+        const history=document.createElement('p');
+        history.className='sub';history.textContent='已重新定位 '+thread.anchor_history.length+' 次，保留原批注及旧位置记录';
+        row.append(history);
+      }
     }
     if(thread.quote){
       const q=document.createElement('p');q.className='anchor';
@@ -294,7 +320,110 @@ function paintReviewAction(){
   action.hidden=!run;action.textContent=label||'';action.onclick=run||null;
   box.hidden=false;
 }
+let liteKey = null;
+function paintLite(){
+  const l=state.lite,q=l?.next;
+  $('lite').hidden=!l;
+  if(!l)return;
+  if(liteKey!==l.next_sha256){$('lite-answer').value='';liteKey=l.next_sha256;}
+  $('lite-scope').hidden=!l.scope;
+  $('lite-scope').textContent=l.scope?'简报范围：'+l.scope:'';
+
+  $('lite-next').hidden=!q;
+  $('lite-confirm').hidden=!!q||l.brief_confirmed;
+  $('lite-progress').textContent=l.brief_confirmed?'简报已确认，可继续大纲':(l.total?l.decisions.length+' / '+l.total+' 项已确认':'资料齐全，无需补问');
+  const list=$('lite-decisions');list.replaceChildren();
+  for(const row of l.decisions){
+    const item=document.createElement('li');item.textContent=row.question+'：'+row.decision;list.append(item);
+  }
+  if(q){
+    $('lite-facts').textContent='已有资料：'+q.facts;
+    $('lite-question').textContent=q.question;
+    $('lite-rec').textContent='建议：'+q.recommendation+'。'+q.reason;
+    $('lite-impact').textContent='会影响：'+q.impact;
+  }
+}
+let olKey=null;
+function outlineEditor(summary,values,keys,action,id){
+  const form=document.createElement('details'), head=document.createElement('summary');
+  head.textContent=summary;form.append(head);
+  const entries=[];
+  for(const [key,label] of keys){
+    const wrap=document.createElement('label'), input=document.createElement('textarea');
+    wrap.textContent=label;input.setAttribute('aria-label',label);input.rows=2;input.value=values[key];
+    wrap.append(input);form.append(wrap);entries.push([key,input]);
+  }
+  form.append(button('保存'+summary,()=>{if(dirty||busy)return tell('先保存正在编辑的页面文案。');
+    send(action,id,{fields:Object.fromEntries(entries.map(([k,v])=>[k,v.value]))});}));
+  return form;
+}
+function paintOutline(){
+  const o=state.outline;
+  $('outline').hidden=!o;
+  if(!o)return;
+  const q=o.questions.next;
+  if(olKey!==o.questions.next_sha256){$('ol-answer').value='';olKey=o.questions.next_sha256;}
+  $('ol-status').textContent=!o.brief_ready?'先确认简报，再审大纲':o.approved?'本版大纲已确认':o.issues.length?'先处理下列论证断点':q?'先解决会改变大纲的问题':'没有未决问题，可以读标题链并确认';
+  const s=o.strategy;
+  $('ol-strategy').textContent='事实：'+s.fact+'｜矛盾：'+s.tension+'｜选择：'+s.choice+'｜要的决定：'+s.decision;
+  $('ol-strategy-edit').replaceChildren(outlineEditor('修改总策略',s,[['fact','关键事实'],['tension','核心矛盾'],['choice','推荐选择'],['decision','要听众决定什么']],'outline_edit_strategy',null));
+  $('ol-question').hidden=!q||!o.brief_ready;
+  if(q){
+    $('ol-facts').textContent=q.facts;
+    $('ol-prompt').textContent=q.question;
+    $('ol-recommend').textContent='建议：'+q.recommendation+'。'+q.reason;
+    $('ol-impact').textContent='会影响：'+q.impact;
+  }
+  $('ol-decisions').replaceChildren();
+  for(const r of o.questions.decisions){const li=document.createElement('li');li.textContent=r.question+'：'+r.decision;$('ol-decisions').append(li);}
+  const issues=$('ol-issues');issues.replaceChildren();
+  for(const issue of o.issues){const p=document.createElement('p');p.textContent=issue;issues.append(p);}
+  const list=$('ol-chapters');list.replaceChildren();
+  for(const c of o.chapters){
+    const details=document.createElement('details'),head=document.createElement('summary'),p=document.createElement('p'),pages=document.createElement('ol');
+    head.textContent=c.title+'：'+c.claim;
+    p.textContent='问：'+c.question+'｜承接：'+c.input+'｜得到：'+c.output+'｜接下来：'+c.why_next;
+    for(const slide of c.pages){
+      const row=document.createElement('li'),link=button(slide.title,()=>{pick(slide.id);tab('copy');});
+      const meta=document.createElement('p');
+      const status={verified:'已有',planned:'待取证',missing:'缺失',not_applicable:'无需'};
+      meta.textContent=slide.role+'｜证据（'+status[slide.evidence_status]+'）：'+slide.evidence+'｜转场：'+slide.handoff;
+      row.append(link,meta);pages.append(row);
+    }
+    details.append(head,p,pages,outlineEditor('修改章节承接',c,[['question','本章要答的问题'],['claim','章节命题'],['input','承接上一章'],['output','本章结论'],['why_next','下一章为什么需要']],'outline_edit_chapter',c.id));list.append(details);
+  }
+}
+$('ol-chain').onclick=()=>{ $('view-mode').value='chain'; paintView(); };
+$('ol-use').onclick=()=>{const q=state?.outline?.questions.next;if(q)$('ol-answer').value=q.recommendation;};
+$('ol-record').onclick=()=>{const q=state?.outline?.questions.next,answer=$('ol-answer').value.trim();
+  if(q&&answer)send('outline_decide',q.id,{answer});};
+$('ol-confirm').onclick=()=>{if(state?.outline)send('outline_confirm',null,{outline_sha256:state.outline.sha256});};
+
+let copyBatchKey=null, copyBatchSeen=false;
+function paintCopyBatch(){
+  const batch=state.copy_batch, panel=$('copy-batch');
+  panel.hidden=!batch||batch.pending.length<2;
+  if(!batch||batch.sha256===copyBatchKey)return;
+  copyBatchKey=batch.sha256;copyBatchSeen=false;panel.open=false;
+  $('copy-batch-summary').textContent='核对 '+batch.pending.length+' 页待确认文案';
+  const byId=new Map(pages().map(p=>[p.id,p]));
+  const list=$('copy-batch-list');list.replaceChildren();
+  for(const item of batch.pending){
+    const p=byId.get(item.id);
+    if(!p)continue;
+    const box=document.createElement('article'), label=document.createElement('strong');
+    label.textContent=item.chapter+' / '+p.title;box.append(label);
+    for(const [key,caption] of [['body','上屏文案'],['notes','讲稿'],['guide','讲解指引'],['notes_en','英文讲稿']]){
+      if(!p[key])continue;
+      const text=document.createElement('p');text.textContent=caption+'：'+p[key];text.style.whiteSpace='pre-wrap';box.append(text);
+    }
+    list.append(box);
+  }
+}
+$('copy-batch').ontoggle=()=>{if($('copy-batch').open)copyBatchSeen=true;availability();};
 function paint(loadFields){
+  paintOutline();
+  paintLite();
   if(!pages().some(p=>p.id===selected))selected=pages()[0].id;
   const current=page(), render=visual(), index=pages().findIndex(p=>p.id===selected);
   if(boxVersion && boxVersion!==render?.sha256)clearAnchor();
@@ -312,20 +441,24 @@ function paint(loadFields){
   if(loadFields)for(const field of fields)$(field).value=current[field]||'';
   $('select-box').hidden=!render;$('approve-visual').hidden=!render;
   $('previous').disabled=index===0;$('next').disabled=index===pages().length-1;
-  paintIndex();paintThreads();paintCues();paintView();paintReviewAction();availability();
+  paintIndex();paintThreads();paintCues();paintView();paintReviewAction();paintCopyBatch();availability();
 }
 function availability(){
   if(!state)return;
   const render=visual();
   $('save').disabled=busy||!dirty;
-  $('add').disabled=busy||dirty;
+  $('add').disabled=busy||dirty||(!!reanchor&&!box);
   $('add-cue').disabled=busy||dirty||!render||render.status==='outdated';
   $('select-box').disabled=busy||dirty;
   $('approve-visual').disabled=busy||dirty||!render||['discussion','confirmed','outdated'].includes(render.status);
   $('approve-page').disabled=busy||dirty||['discussion','confirmed'].includes(state.pages[selected].status);
+  $('approve-copy-batch').disabled=busy||dirty||!copyBatchSeen||!state.copy_batch?.ready;
   $('approve-chapter').disabled=busy||dirty||state.chapters[chapter().id].status==='confirmed'||
       chapter().pages.some(p=>state.pages[p.id].status==='discussion');
-  $('freeze').disabled=busy||dirty||Object.values(state.chapters).some(ch=>ch.status!=='confirmed');
+  const o=state.outline;
+  $('ol-confirm').disabled=busy||dirty||!o||!o.brief_ready||o.approved||!!o.questions.next||o.issues.length>0;
+  $('ol-record').disabled=busy||dirty||!o?.brief_ready;
+  $('freeze').disabled=busy||dirty||(state.lite&&!state.lite.brief_confirmed)||(o&&!o.approved)||Object.values(state.chapters).some(ch=>ch.status!=='confirmed');
   $('open-presenter').disabled=busy||dirty;
   $('review-action').disabled=busy||dirty;
 }
@@ -362,7 +495,7 @@ for(const field of fields){
   const input=$(field);
   input.addEventListener('input',()=>{dirty=true;availability()});
   input.addEventListener('select',()=>{
-    box=null;boxVersion=null;origin=null;
+    clearAnchor();
     const start=Array.from(input.value.slice(0,input.selectionStart)).length;
     const end=Array.from(input.value.slice(0,input.selectionEnd)).length;
     const quote=input.value.slice(input.selectionStart,input.selectionEnd);
@@ -389,7 +522,7 @@ $('frame').onpointerup=()=>{
   if(!origin)return;
   origin=null;$('frame').classList.remove('selecting');
   if(!box||box.w<.006||box.h<.006)clearAnchor();
-  else{tab('comments');$('comment').focus();}
+  else{tab('comments');(reanchor?$('add'):$('comment')).focus();}
 };
 $('frame').onpointercancel=clearAnchor;
 $('select-box').onclick=()=>{
@@ -398,7 +531,47 @@ $('select-box').onclick=()=>{
 $('clear-anchor').onclick=clearAnchor;
 $('save').onclick=()=>send('save',selected,{fields:Object.fromEntries(fields.map(k=>[k,$(k).value]))});
 $('reload').onclick=()=>refresh(true);
+$('lite-use').onclick=()=>{if(state?.lite?.next)$('lite-answer').value=state.lite.next.recommendation;};
+$('lite-record').onclick=()=>{
+  if(!state?.lite?.next||!$('lite-answer').value.trim())return;
+  const answer=$('lite-answer').value.trim();
+  const key=state.lite.next.id;
+  liteSubmit('lite_decide',key,{answer});
+};
+$('lite-confirm').onclick=()=>liteSubmit('lite_confirm_brief',null,{});
+async function liteSubmit(action,id,extra){
+  if(busy||dirty)return tell('先保存本页尚未提交的编辑。');
+  try{
+    busy=true;availability();
+    const response=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json','X-Workbench-Token':token},body:JSON.stringify({action,id,revision:state.revision,...extra})});
+    const value=await response.json();
+    if(!response.ok)throw Error(value.error||'没有保存决定');
+    state=value;paint(false);tell(action==='lite_decide'?'决定已记录':'简报已单独确认');
+  }catch(e){tell(e.message);}
+  finally{busy=false;availability();}
+}
+$('show-versions').onclick=async()=>{
+  try {
+    const response=await fetch('/versions',{cache:'no-store'}), data=await response.json();
+    if(!response.ok)throw Error(data.error||'版本读取失败');
+    const list=$('version-list');
+    list.replaceChildren();
+    for(const item of data.versions){
+      const row=document.createElement('li'),link=document.createElement('a');
+      link.href='/version?sha='+encodeURIComponent(item.sha256);
+      const date=new Date(item.saved*1000).toLocaleString('zh-CN');
+      link.textContent=date+' · '+item.sha256.slice(0,10)+' 下载副本'+(data.active===item.sha256?'（当前）':'');
+      row.append(link);list.append(row);
+    }
+    if(!data.versions.length)list.textContent='首次保存后会保留修改前后的完整版本。';
+    $('versions').open=true;
+  } catch(e){tell(e.message);}
+};
 $('add').onclick=async()=>{
+  if(reanchor){
+    if(box)await send('reanchor_visual',reanchor.id,{previous_sha256:reanchor.previous_sha256,render_sha256:boxVersion,region:box});
+    return;
+  }
   const text=$('comment').value;
   if(!text.trim())return;
   const saved=box
@@ -415,6 +588,7 @@ $('add-cue').onclick=async()=>{
 };
 $('approve-page').onclick=()=>send('confirm_page',selected);
 $('approve-chapter').onclick=()=>send('confirm_chapter',chapter().id);
+$('approve-copy-batch').onclick=()=>send('confirm_copy_batch',null,{copy_batch_sha256:state.copy_batch.sha256});
 $('approve-visual').onclick=()=>send('confirm_visual',selected,{render_sha256:visual().sha256});
 $('freeze').onclick=()=>{location.href='/freeze'};
 $('previous').onclick=()=>move(-1);$('next').onclick=()=>move(1);
@@ -428,7 +602,13 @@ $('view-mode').onchange=()=>{
 $('page-search').oninput=()=>{if(state)paintIndex();};
 $('comment-filter').onchange=()=>{if(state)paintThreads();};
 $('open-presenter').onclick=()=>window.open('/presenter?play=1&page='+encodeURIComponent(selected),'_blank','noopener');
-refresh();setInterval(refresh,1200);
+refresh();
+if(typeof EventSource==='function'){
+  const feed=new EventSource('/events');
+  feed.addEventListener('manuscript',()=>refresh());
+  window.addEventListener('pagehide',()=>feed.close(),{once:true});
+}
+setInterval(refresh,2000); // fallback for event transport and periodic rendering state
 </script>
 </body>
 </html>

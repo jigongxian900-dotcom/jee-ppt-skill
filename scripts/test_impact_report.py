@@ -27,7 +27,19 @@ class ImpactReportTests(unittest.TestCase):
         })
         result = resolve_impact(page_spec, ["title-1"], scenes)
         ids = {e["element_id"] for e in result["affected_pages"][0]["elements"]}
-        self.assertEqual(ids, {"caption-1"})
+        self.assertEqual(ids, {"title-1", "caption-1"})
+
+    def test_direct_claim_with_no_links_includes_its_page(self):
+        spec = {"pages":[{"page_id":"P2","claims":[{"claim_id":"c2","source_refs":[]}]}]}
+        result = resolve_impact(spec, ["c2"])
+        self.assertEqual(result["affected_pages"][0]["page_id"], "P2")
+        self.assertEqual(result["affected_pages"][0]["claims"], ["c2"])
+
+    def test_missing_source_dependencies_are_visible(self):
+        spec = {"sources":[{"source_id":"shared"}],"pages":[{"page_id":"P1"}]}
+        result = resolve_impact(spec, ["shared"])
+        self.assertEqual(result["affected_pages"], [])
+        self.assertEqual(result["untraced_changed_sources"], ["shared"])
 
     def test_unknown_change_reference_fails_closed(self):
         page_spec, scenes = valid_docs()

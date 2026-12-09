@@ -1,5 +1,9 @@
 # jee-ppt · Jee吉吉
 
+## v0.101.32-rc.50
+
+The final RC50 build adds first-draft visual preflight, exact chart evidence, and scene asset checks. See the [changelog](CHANGELOG.md).
+
 [Four sample decks and editable PowerPoint files](README.md#作品集).
 
 

@@ -227,7 +227,22 @@ def embed(build, manifest, output, *, powerpoint_media=False):
     config = json.loads(manifest.read_text(encoding="utf-8-sig"))
     seen, result = set(), []
     for entry in config["media"]:
-        page, name = entry["page"], entry["poster"]
+        name = entry["poster"]
+        page = entry.get("page")
+        stable_id = entry.get("slide_id")
+        if stable_id is not None:
+            if not isinstance(stable_id,str) or not stable_id.strip():
+                raise ValueError("Invalid stable media slide ID")
+            positions = [i for i,s in enumerate(deck.slides,1) if s.name==stable_id]
+            if len(positions)!=1:
+                raise ValueError(f"Expected one media slide named {stable_id}")
+            resolved = positions[0]
+            if page is not None and (type(page) is not int or page!=resolved):
+                raise ValueError("Media slide ID and page number disagree")
+            source = json.loads((build/"source.json").read_text(encoding="utf-8-sig"))
+            if [p.get("id") for p in source["pages"]]!=[s.name for s in deck.slides]:
+                raise ValueError("Media slide order differs between HTML source and PPTX")
+            page = resolved
         alt = entry["alt"]
         if type(page) is not int or not 1<=page<=len(deck.slides) or (page,name) in seen:
             raise ValueError(f"Missing or duplicate destination: {page} {name}")
@@ -252,6 +267,8 @@ def embed(build, manifest, output, *, powerpoint_media=False):
                        powerpoint="embedded" if embed_native else "poster",**details)
         if embed_native and background and kind=="mp4":
             receipt["powerpoint_playback"] = "autoplay-loop-muted"
+        if stable_id is not None:
+            receipt["slide_id"] = stable_id
         result.append(receipt)
     if not result:
         raise ValueError("Media manifest is empty")

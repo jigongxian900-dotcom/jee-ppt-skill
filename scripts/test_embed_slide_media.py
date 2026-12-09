@@ -92,6 +92,23 @@ class SlideMediaTest(unittest.TestCase):
         receipt = embed(self.build, self.manifest, output, powerpoint_media=native)
         return output, receipt
 
+    def test_stable_media_id_preserves_destination_after_inserting_page(self):
+        deck = Presentation(self.source_pptx)
+        deck.slides[0].name = "diagnosis"
+        deck.slides.add_slide(deck.slide_layouts[6]).name = "inserted"
+        deck.slides._sldIdLst.insert(0,deck.slides._sldIdLst[-1])
+        deck.save(self.source_pptx)
+        (self.build/"source.json").write_text(json.dumps({"pages":[{"id":"inserted"},{"id":"diagnosis"}]}),encoding="utf-8")
+        h=self.build/"index.html"
+        h.write_text(h.read_text().replace('id="page-01"','id="page-02"').replace('<section','<section id="page-01" class="slide"><svg></svg></section><section'),encoding="utf-8")
+        for item in self.entries:
+            item.pop("page")
+            item["slide_id"]="diagnosis"
+        out,receipt=self.export(native=True)
+        self.assertEqual({(x["page"],x["slide_id"]) for x in receipt},{(2,"diagnosis")})
+        self.assertNotIn("deck-motion-media",(out/"index.html").read_text().split('<section id="page-01"')[1].split("</section>")[0])
+        self.assertEqual(len(Presentation(out/"media.pptx").slides[0].shapes),0)
+
     def test_default_preserves_pptx_bytes_and_adds_html_motion(self):
         output, receipt = self.export(native=False)
         self.assertEqual((output / "media.pptx").read_bytes(), self.source_pptx.read_bytes())

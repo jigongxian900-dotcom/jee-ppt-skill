@@ -32,13 +32,18 @@ def verify(render, samples):
         if not math.isfinite(expected):
             raise ValueError("Expected dimension is outside the numeric range.")
         deviation = measured - expected
+        # Pixel tolerance is for magnitude, not for existence or direction.
+        # Measuring a bar tip at its own baseline means zero length.
+        direction_ok = ((value == 0 and measured == 0)
+                        or (value > 0 and measured > 0)
+                        or (value < 0 and measured < 0))
         results.append({
             "mark": mark["mark"],
             "expected": expected,
             "measured": measured,
             "deviation": deviation,
             "tolerance": tolerance,
-            "pass": abs(deviation) <= tolerance and expected * measured >= 0,
+            "pass": abs(deviation) <= tolerance and direction_ok,
         })
     return {
         "render_sha256": hashlib.sha256(render.read_bytes()).hexdigest(),

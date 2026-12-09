@@ -33,6 +33,25 @@ class Gate(unittest.TestCase):
  def test_old_manifest_png(self):
   f=self.p/'office-render.json';m=json.loads(f.read_text());m['render_hashes']['1']='old';f.write_text(json.dumps(m));self.assertEqual(self.check(),'blocked')
 
+ def test_internally_consistent_late_output_cannot_pass_new_live_workflow(self):
+  source=self.p/'current-source.json'; source.write_text('R70')
+  workflow=self.p/'current-workflow.json'; workflow.write_text('confirmed R70')
+  evidence=self.p/'e.json'
+  for name in ('office-render.json','production.json'):
+   path=self.p/name; rec=json.loads(path.read_text())
+   rec['source_sha256']=sha(source)
+   if name=='production.json': rec['workflow_manifest_sha256']=sha(workflow)
+   path.write_text(json.dumps(rec))
+  self.e['source_sha256']=sha(source); evidence.write_text(json.dumps(self.e))
+  self.assertEqual(inspect(self.p,evidence)['status'],'blocked')
+  check=lambda:inspect(self.p,evidence,current_source=source,current_workflow=workflow)['status']
+  self.assertEqual(check(),'review_evidence_bound')
+  workflow.write_text('confirmed R75')
+  self.assertEqual(check(),'blocked')
+  workflow.write_text('confirmed R70')
+  source.write_text('R75')
+  self.assertEqual(check(),'blocked')
+
  def test_final_pptx_with_failed_layer_audit_cannot_pass(self):
   production_file = self.p / 'production.json'
   production = json.loads(production_file.read_text())

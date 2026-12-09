@@ -131,6 +131,11 @@ def validate(project,phase,project_root='.',manuscript=None):
     seen.extend(wave if isinstance(wave,list) else [])
    if len(seen)!=len(set(seen)) or set(seen)!=set(ids):errors.append(issue('parallel_wave_coverage','Waves must assign each slide exactly once with no overlap'))
    if project.get('phase_gates_passed') is not True:errors.append(issue('parallel_before_gates','Parallel production cannot start before content/design gates pass'))
+ from visual_intake_gate import intake_errors
+ errors.extend(intake_errors(project,phase,project_root))
+ if project.get('visual_route')=='whole_slide_v1':
+  from whole_slide_gate import visual_errors
+  errors.extend(visual_errors(project,phase,project_root))
  return {'schema':'slide-master/workflow-gate-v1','status':'fail' if errors else 'pass','phase':phase,'task_mode':mode,'page_count':len(ids),'errors':errors,'warnings':warnings,'limits':['Checks declared approvals and file hashes only.','Does not judge narrative quality, visual taste, factual truth or user satisfaction.','Does not launch agents or perform browser/Office rendering.']}
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('project');ap.add_argument('--phase',choices=(*PHASES,'style-preview','style-choice'),required=True);ap.add_argument('--root');ap.add_argument('--out');ap.add_argument('--manuscript',type=Path,help='Check the current local workbench manuscript against the frozen snapshot.');a=ap.parse_args()

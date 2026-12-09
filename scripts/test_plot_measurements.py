@@ -35,3 +35,17 @@ class PlotMeasurementsTest(unittest.TestCase):
             verify(self.image, [])
         with self.assertRaisesRegex(ValueError, "positive"):
             verify(self.image, [dict(self.mark, reference_measured=0)])
+
+    def test_missing_near_zero_bar_fails_on_both_sides(self):
+        for value in (0.1, -0.1):
+            mark = dict(self.mark, value=value, reference_value=7,
+                        measured=0, reference_measured=112)
+            self.assertEqual(verify(self.image, [mark])["status"], "fail")
+            mark["measured"] = 2 if value > 0 else -2
+            self.assertEqual(verify(self.image, [mark])["status"], "pass")
+
+    def test_zero_never_accepts_a_nonzero_bar(self):
+        for measured in (-1, 1):
+            mark = dict(self.mark, value=0, measured=measured)
+            self.assertEqual(verify(self.image, [mark])["status"], "fail")
+        self.assertEqual(verify(self.image, [dict(self.mark, value=0, measured=0)])["status"], "pass")

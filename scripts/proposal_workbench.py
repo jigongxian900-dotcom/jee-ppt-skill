@@ -10,9 +10,13 @@ import os
 from pathlib import Path
 from secrets import compare_digest, token_urlsafe
 from tempfile import NamedTemporaryFile
-from threading import Lock
+from threading import Lock, BoundedSemaphore
+from time import monotonic, sleep
 from urllib.parse import parse_qs, urlsplit
 from webbrowser import open_new_tab
+from workbench_versions import keep, version, versions
+from grill_me_lite import action as lite_action, view as lite_view, gate as lite_gate
+from outline_review import action as outline_action, state as outline_state
 from workbench_media import (
     MIME, RenderedDeck, notes_markdown, offline_presenter, pptx_with_notes,
     screen_version, validate_region,
@@ -109,6 +113,34 @@ def chapter_receipt(doc, chapter):
     return None
 
 
+def copy_batch(doc):
+    """The exact visible pending manuscript revisions, never a visual approval."""
+    lite, outline = lite_view(doc), outline_state(doc)
+    pending, blocked = [], []
+    for ch in doc["chapters"]:
+        for p in ch["pages"]:
+            pid = p["id"]
+            current = page_version(p)
+            receipt = doc["review"]["pages"].get(pid, {})
+            if page_pending(doc, pid):
+                blocked.append(pid)
+            elif receipt.get("sha256") != current:
+                pending.append({"id": pid, "chapter": ch["title"], "sha256": current})
+    mark = digest([doc["project_id"], doc["owner"], [chapter_version(ch) for ch in doc["chapters"]],
+                   lite.get("brief_sha256") if lite else None,
+                   outline.get("sha256") if outline else None, pending])
+    return {"pending": pending, "blocked": blocked, "sha256": mark,
+            "ready": bool(pending and not blocked and (lite is None or lite["brief_confirmed"])
+                          and (outline is None or outline["approved"]))}
+
+
+def keep_page_confirmation(review, page, timestamp):
+    pid, mark = page["id"], page_version(page)
+    prior = review["pages"].get(pid)
+    if not prior or prior["sha256"] != mark:
+        review["pages"][pid] = {"sha256":mark,"record_id":token_urlsafe(10),"at":timestamp}
+
+
 def inspect(doc, revision, previews=None, pptx=False):
     reviews = doc["review"]
     statuses = {}
@@ -138,7 +170,7 @@ def inspect(doc, revision, previews=None, pptx=False):
         matched = chapter_receipt(doc,chapter)
         chapters[chapter["id"]] = {"sha256": current, "status": "confirmed" if matched else ("stale" if old else "pending")}
     return {"document": doc, "revision": revision, "pages": statuses, "chapters": chapters,
-            "visual": visual, "render_revision": digest(visual), "has_pptx": pptx}
+            "visual": visual, "render_revision": digest(visual), "has_pptx": pptx, "lite": lite_view(doc), "outline": outline_state(doc), "copy_batch": copy_batch(doc)}
 
 
 def update(doc, action, previews=None):
@@ -148,6 +180,12 @@ def update(doc, action, previews=None):
     chapter_map = {chapter["id"]:chapter for chapter in doc["chapters"]}
     page_map = {page["id"]:page for chapter in doc["chapters"] for page in chapter["pages"]}
     timestamp = now()
+    if name in {"lite_decide","lite_confirm_brief"}:
+        lite_action(doc, action, timestamp)
+        return
+    if name in {"outline_decide","outline_confirm","outline_edit_strategy","outline_edit_chapter"}:
+        outline_action(doc, action, timestamp)
+        return
     if name == "save":
         page = page_map[target]
         fields = action.get("fields", {})
@@ -213,6 +251,24 @@ def update(doc, action, previews=None):
             if page in chapter["pages"]:
                 review["chapters"].pop(chapter["id"], None)
                 break
+    elif name == "reanchor_visual":
+        thread = next((record for record in review["threads"] if record["id"] == target), None)
+        if not thread or thread.get("kind") != "visual" or thread.get("resolved_at"):
+            raise ValueError("没有待核对的画面批注可重新定位")
+        page_id = thread["page_id"]
+        page = page_map[page_id]
+        render = (previews or {}).get(page_id)
+        old_sha = thread["render_sha256"]
+        if (not render or screen_version(page) != render["screen_sha256"]
+                or action.get("render_sha256") != render["sha256"]
+                or action.get("previous_sha256") != old_sha or old_sha == render["sha256"]):
+            raise ValueError("画面或批注版本已变，请重新框选")
+        region = validate_region(action.get("region"))
+        thread.setdefault("anchor_history", []).append(
+            {"render_sha256": old_sha, "region": thread["region"], "replaced_at": timestamp}
+        )
+        thread.update(render_sha256=render["sha256"], region=region)
+        review["visual"].pop(page_id, None)
     elif name in ("reply", "resolve"):
         thread = next((record for record in review["threads"] if record["id"]==target), None)
         if thread is None or thread.get("resolved_at"):
@@ -225,23 +281,39 @@ def update(doc, action, previews=None):
             if not message or not author:
                 raise ValueError("回复需要署名及内容")
             thread["messages"].append({"author":author,"text":message,"at":timestamp})
+    elif name == "confirm_copy_batch":
+        batch = copy_batch(doc)
+        if not batch["ready"] or action.get("copy_batch_sha256") != batch["sha256"]:
+            raise ValueError("待确认文案或前置状态已变，请重新查看清单")
+        for item in batch["pending"]:
+            keep_page_confirmation(review, page_map[item["id"]], timestamp)
     elif name in ("confirm_page", "confirm_chapter"):
         approved = (chapter_map[target]["pages"] if name=="confirm_chapter" else [page_map[target]])
         if any(page_pending(doc,page["id"]) for page in approved):
             raise ValueError("请先核对待处理批注")
         for page in approved:
-            review["pages"][page["id"]] = {"sha256":page_version(page),"record_id":token_urlsafe(10),"at":timestamp}
+            keep_page_confirmation(review, page, timestamp)
         if name == "confirm_chapter":
-            review["chapters"][target] = {"sha256":chapter_version(chapter_map[target]),"record_id":token_urlsafe(10),"at":timestamp}
+            chapter = chapter_map[target]
+            prior = review["chapters"].get(target)
+            current = chapter_version(chapter)
+            if not prior or prior["sha256"] != current:
+                review["chapters"][target] = {"sha256":current,"record_id":token_urlsafe(10),"at":timestamp}
     else:
         raise ValueError("不支持的操作")
 
 
 def frozen(doc):
+    lite = lite_gate(doc)
+    outline = outline_state(doc)
+    if outline is not None and not outline["approved"]:
+        raise ValueError("先确认当前大纲，再冻结母稿")
     state = inspect(doc,"")
     if any(ch["status"]!="confirmed" for ch in state["chapters"].values()):
         raise ValueError("全部章节确认后才能下载冻结母稿")
-    snapshot = {"project_id":doc["project_id"], "title":doc["title"], "chapters":doc["chapters"]}
+    snapshot = {"project_id":doc["project_id"], "title":doc["title"], "chapters":doc["chapters"], **({"grill_me_lite":lite} if lite else {})}
+    if outline is not None:
+        snapshot["outline_review"] = outline
     receipts = {chapter["id"]:chapter_receipt(doc,chapter) for chapter in doc["chapters"]}
     mark = digest(snapshot)
     pages = [{"slide_id":page["id"],"content_sha256":page_version(page)}
@@ -257,8 +329,13 @@ def save(path, doc, expected_revision):
         temp = Path(stream.name)
         stream.write(encode(doc))
     try:
-        if sha256(path.read_bytes()).hexdigest()!=expected_revision:
+        previous = path.read_bytes()
+        if sha256(previous).hexdigest()!=expected_revision:
             raise ValueError("磁盘版本已更新，当前输入保留")
+        keep(path, previous)
+        keep(path, temp.read_bytes())
+        if sha256(path.read_bytes()).hexdigest()!=expected_revision:
+            raise ValueError("记录版本时磁盘已更新，保留原文件和当前输入")
         os.replace(temp,path)
     finally:
         temp.unlink(missing_ok=True)
@@ -278,6 +355,7 @@ def serve(path, port, open_browser=False, deck_dir=None, owner="审阅者", auth
     read(path)
     token = token_urlsafe(32)
     lock = Lock()
+    feeds = BoundedSemaphore(8)
     template = ASSET.read_text(encoding="utf-8").replace("%%TOKEN%%",token).encode("utf-8")
 
     class Handler(BaseHTTPRequestHandler):
@@ -303,18 +381,61 @@ def serve(path, port, open_browser=False, deck_dir=None, owner="审阅者", auth
             origin=self.headers.get("Origin")
             return self.headers.get("Host")==host and (not origin or origin=="http://"+host)
 
+        def feed(self):
+            if self.headers.get("Sec-Fetch-Site") not in (None,"same-origin","none"):
+                return self.send_body(403,encode({"error":"仅本机工作台可用"}))
+            if not feeds.acquire(blocking=False):
+                return self.send_body(503,encode({"error":"请使用自动轮询"}))
+            try:
+                self.connection.settimeout(4)
+                self.send_response(200)
+                self.send_header("Content-Type","text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control","no-store")
+                self.send_header("Connection","close")
+                self.end_headers()
+                last = None
+                deadline = monotonic()+35
+                heartbeat = monotonic()
+                while monotonic()<deadline:
+                    try:
+                        doc, version_id = read(path)
+                        status = {"revision":version_id}
+                    except (OSError, ValueError, UnicodeError):
+                        status = None
+                    if status and status!=last:
+                        self.wfile.write(b"event: manuscript\ndata: "+encode(status)+b"\n\n")
+                        self.wfile.flush()
+                        last=status
+                        heartbeat=monotonic()
+                    elif monotonic()-heartbeat>=5:
+                        self.wfile.write(b": alive\n\n")
+                        self.wfile.flush()
+                        heartbeat=monotonic()
+                    sleep(.45)
+            except OSError:
+                pass
+            finally:
+                feeds.release()
+
         def do_GET(self):
             if not self.local():
                 return self.send_body(403,encode({"error":"仅本机工作台可用"}))
             request = urlsplit(self.path)
             route = request.path
+            if route=="/events":
+                return self.feed()
             if route=="/":
                 return self.send_body(200,template,"text/html; charset=utf-8")
-            if route not in ("/state", "/freeze", "/preview", "/notes", "/presenter", "/notes-pptx"):
+            if route not in ("/state", "/freeze", "/preview", "/notes", "/presenter", "/notes-pptx", "/versions", "/version"):
                 return self.send_body(404,encode({"error":"入口不存在"}))
             try:
                 with lock:
                     doc, revision = read(path)
+                    if route=="/versions":
+                        return self.send_body(200,encode({"versions":versions(path),"active":revision}))
+                    if route=="/version":
+                        key=parse_qs(request.query).get("sha",[""])[0]
+                        return self.send_body(200,version(path,key),filename="manuscript-"+key[:12]+".json")
                     if route=="/freeze":
                         return self.send_body(200,encode(frozen(doc)),filename="frozen-manuscript.json")
                     if route=="/notes":

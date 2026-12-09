@@ -4,13 +4,33 @@ import argparse
 from hashlib import file_digest, sha256
 import json
 from pathlib import Path
+from evidence_direction import build_direction
+from deck_editorial import compile_deck_editorial
+from signed_geometry_direction import signed_geometry
+from visual_context_direction import compile_visual_context
+from render_direction import compile_render_direction
+from analytical_evidence import compile_data_authority
+from l5_evidence import compile_l5
+from editorial_layout import layout_direction
+from report_visual_register import report_direction, visual_mode
+from chart_precision import precision_direction,support_lattice_directions
+from visual_evidence_fit import compact_layout_direction
+from page_integration import compile_integration
+from draft_direction import analyze, visual, validate_sequence
+from decision_scene import prompt as decision_scene_prompt, validate_pairs
+from waterfall_geometry import waterfall_direction
+from production_handoff import contract as production_direction, verify_anchor, chapter
+from evidence_display import direction as display_direction
+from jee_composition_policy import clause as jee_composition
+from jee_visual_preflight import clause as jee_preflight
+from visual_evidence_contract import direction as visual_evidence_direction
 
 
-COMPOSITION_BASELINE = (
-    "让主要对象和文字沿清楚的阅读顺序组织成整页。用对齐、组内间距和组间留白分清层次。"
-    "让背景、前景和排印沿用选定的底材、光线及配色，给重要正文和读数留出清楚的净区。"
-    "并列对象用共同的视觉关系支持比较。构图、字形、图标和装饰先服从已经明确的场景与风格。"
-    "风格未指定细节时，用克制的颜色和安静的背景完成这些细节。"
+COMPOSITION_FIELDS = (
+    ("focal_point", "第一眼与主视觉"),
+    ("alignment", "构图锚点与读序"),
+    ("layers", "全幅空间与前后层"),
+    ("lettering", "字形、字号对比与用色"),
 )
 
 
@@ -19,6 +39,21 @@ def required_text(record, field):
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"Add {field} as non-empty text.")
     return value.strip()
+
+
+def visual_composition(brief):
+    details = brief.get("visual_composition", {})
+    if not isinstance(details, dict):
+        raise ValueError("visual_composition must be an object.")
+    allowed = {field for field, _ in COMPOSITION_FIELDS}
+    unknown = details.keys() - allowed
+    if unknown:
+        raise ValueError(f"Unknown visual_composition fields: {', '.join(sorted(unknown))}.")
+    return "\n".join(
+        f"{label}：{required_text(details, field)}"
+        for field, label in COMPOSITION_FIELDS
+        if field in details
+    )
 
 
 def editable_layout(brief):
@@ -43,6 +78,7 @@ def compile_backdrop(brief):
         raise ValueError("The brief must be a JSON object.")
     backdrop, quiet_area, editable_content = editable_layout(brief)
     brand = brand_identity(brief)
+    authority = compile_data_authority(brief, plate=True)
     if brand:
         editable_content += f"。清除所有标志像素，并保持这个净区：{brand['placement']}。"
     return (
@@ -53,14 +89,19 @@ def compile_backdrop(brief):
         f"完全移除并补净这些前景：{editable_content}\n"
         "只输出一张无字底板。画面中没有文字、数字、图表、图例、轴线、说明框、辅助占位或新增物件。"
         "保留背景内已经存在、用于贯通整页的摄影和材质。\n"
+        + (authority + "\n" if authority else "")
     )
 
 
-def compile_prompt(brief, *, deck_style=None, style_only=False):
+def compile_prompt(brief, *, deck_style=None, style_only=False, audited_brand=None):
     if not isinstance(brief, dict):
         raise ValueError("The brief must be a JSON object.")
     takeaway = required_text(brief, "takeaway")
     scene = required_text(brief, "scene")
+    fit = compact_layout_direction(brief)
+    report_style = report_direction(brief)
+    if report_style and visual_mode(brief) in {"diagram","none"}:
+        scene = "让版心、证据图和读序承担整体构图。业务识别线索仅用于解释关系。"
     reading = required_text(brief, "reading")
     copy = brief.get("on_slide")
     if not isinstance(copy, list) or not copy or any(not isinstance(line, str) or not line.strip() for line in copy):
@@ -103,31 +144,81 @@ def compile_prompt(brief, *, deck_style=None, style_only=False):
         raise ValueError("Use reading_mode presentation or report.")
     if mode == "report":
         finish = (
-            "以精编商业年鉴内页为标准。先用主证据组织版心，把参考、标签和判断排到各自可以直接读到的位置。"
-            "同一对象的月份或类别从图延续到明细。组内收紧，组间用对齐、间距或整块语义色面分清。"
-            "数量关系用实际比例；原值缺失保留缺口。"
+            "同一对象的月份或类别从图延续到明细。数量关系用实际比例；原值缺失保留缺口。"
         )
     else:
         finish = (
-            "按独立设计工作室可直接投屏的内页标准完成。全页只有一个最大、最清楚的主标题；"
-            "题眉退到次级，让主视觉证据站在读序的中心。用尺度、对齐和留白分清层级。"
-            "正文和标注落在它所解释的区域，重要文字与读数放在安静的光色里。"
-            "底材、字形和图像读成同一幅画面。强调色留给真正需要定位的内容。"
-            "去掉与内容无关的占位图标、描边框和装饰短线。"
+            "题眉退到次级。正文和标注贴近被解释的物件、动作或关系。"
         )
     sections = [
-        f"制作一张 {aspect} 的完整幻灯片设计稿。把图像、关系标记和实际文字一起排入整页。",
-        "【风格优先级】\n先执行用户明确指定的风格与获选参照中锁定的特征。"
-        "按附图分工使用参考。再按本页的阅读任务安排构图。通用设计基线补齐尚未指定的细节。"
-        "数据图形按原值、单位和比较口径制作，正文和读数保持可读。",
+        f"输出一张 {aspect} 的完整幻灯片设计稿，画面铺满画幅。"
+        "把图像、图解、标题和正文作为同一幅完成的演示页来设计。只显示幻灯片画布。",
+        "【风格优先级】\n先执行指定的风格与获选参照中锁定的特征，按附图分工使用参考。",
     ]
+    if fit:
+        sections.append(fit)
+    elif report_style:
+        sections.append(report_style)
+    if visual_evidence := visual_evidence_direction(brief):
+        sections.append(visual_evidence)
+    if preflight := jee_preflight(brief):
+        sections.append(preflight)
+    if original_design := jee_composition(brief):
+        sections.append(original_design)
+    if decision_visual := decision_scene_prompt(brief):
+        sections.append(decision_visual)
+    if display := display_direction(brief):
+        sections.append(display)
+    if handoff := production_direction(brief, deck_style if not style_only else None):
+        sections.append(handoff)
+    if reasoning := analyze(brief):
+        sections.append(reasoning)
+    if visual_grammar := visual(brief):
+        sections.append(visual_grammar)
+    if integration := compile_integration(brief):
+        sections.append(integration)
     if roles:
         refs = "\n".join(f"图 {i}。{role}" for i, role in enumerate(roles, 1))
         sections.append(f"【参考图分工】\n{refs}")
     sections.extend([
         f"【整套画风】\n{style}",
-        f"【本页要说的一件事】\n{takeaway}\n\n主画面与动作：{scene}",
+        f"【本页要说的一件事】\n{takeaway}" + ("" if fit else f"\n\n主画面与动作：{scene}"),
     ])
+    context_direction = compile_visual_context(brief)
+    if context_direction:
+        sections.append(context_direction)
+    data_authority = compile_data_authority(brief)
+    if data_authority:
+        sections.append(data_authority)
+    layout = layout_direction(brief)
+    if l5 := compile_l5(brief):
+        sections.append("每张证据图要支持本页结论，图例与图点一一对应；不在画面加内部编号、图型名称、制图问题或说明栏。" if layout else l5)
+    if precision := precision_direction(brief):
+        sections.append(precision)
+    sections.extend(support_lattice_directions(brief))
+    if wf := waterfall_direction(brief):
+        sections.append(wf)
+    for panel, spec in (brief.get("design_due_diligence") or {}).get("scale_groups",{}).items():
+        if isinstance(spec,dict) and spec.get("policy")=="waterfall_steps_v1" and spec!=brief.get("waterfall_geometry"):
+            sections.append(f"{panel}（仅用于定位，不排该内部编号）："+waterfall_direction({**brief,"waterfall_geometry":spec}))
+    render_direction = compile_render_direction(brief)
+    if render_direction:
+        sections.append(render_direction)
+    if brief.get("visual_route") == "whole_slide_v1":
+        details = brief.get("visual_composition")
+        if not isinstance(details, dict) or set(details) != {f for f, _ in COMPOSITION_FIELDS}:
+            raise ValueError("visual_composition must specify focal point, alignment, layers and lettering.")
+        if mode == "report" and not isinstance(brief.get("chart"), dict):
+            raise ValueError("The formal analytical brief requires the chart contract.")
+    evidence_direction, _ = build_direction(brief)
+    if evidence_direction:
+        sections.append(evidence_direction)
+    editorial_system = compile_deck_editorial(brief, deck_style)
+    if editorial_system:
+        sections.append(editorial_system)
+    art = visual_composition(brief)
+    if art and not layout:
+        sections.append(f"【本页视觉构成】\n{art}")
     brand = brand_identity(brief)
     if brand:
         sections.append(
@@ -174,12 +265,36 @@ def compile_prompt(brief, *, deck_style=None, style_only=False):
             "用图形直接呈现比较结果。原值用于定位置和比例，关键读数贴在对应图形旁。\n"
             + report_composition
             + requirements
+            + ("\n" + geometry if (geometry := signed_geometry(chart, brief.get("editorial_direction"))) else "")
         )
+    if brief.get("visual_route") == "whole_slide_v1" and not fit:
+        sections.append(
+            "【编辑式排版与整页审查】\n"
+            "先定读者要完成的判断，再用与判断相符的比较、趋势、流程或论证关系决定画面。"
+            "用对此有用的一张主图或真实成果作为焦点；案例场景图用于帮助识别场景，不当作实际成果证据。"
+            "用留白、对齐、字号和字重组织信息：关掉底色与边框后，读序和归属仍应成立。"
+            "正文不铺重复装饰卡片，不加发光、浮影、玻璃质感、胶囊或无语义图标。"
+            "用统一页边距、栏网格与稳定字阶做非对称构图；最多两种字体，固定主色和一个强调色的含义。"
+            "统一视觉规则而不是复制页面，主张、解释和证据控制疏密；不为排版改变信息或限定。"
+        )
+
+    from brand_strategy import direction as brand_direction
+    if brand_plan := brand_direction(brief):
+        sections.append(brand_plan)
+    if (brief.get("brand_audit") is not None) != (audited_brand is not None):
+        raise ValueError("Compile the brand brief with its verified source record.")
+    if audited_brand is not None:
+        from brand_source_gate import directions
+        sections.append(directions(audited_brand))
     sections.extend([
-        f"【构图与读序】\n{reading}\n{finish}",
-        "【逐字上屏文字】\n每条只排一次。\n" + "\n".join(line.strip() for line in copy),
-        "【通用设计基线】\n" + COMPOSITION_BASELINE,
+        f"【构图与读序】\n{layout or reading}\n{finish}",
+        "【画面完成要求】\n让标题、主体与解释沿一条读序相接。"
+        "按本页媒介处理背景与前景的过渡，净区承接文字；让强调只指向画面的主角或关键差值。",
+        "【逐字上屏文字】\n只排以下文案，每条只排一次。\n" + "\n".join(line.strip() for line in copy),
     ])
+    if brief.get("visual_prompt_profile") is not None:
+        from oil_brief_profile import pack
+        return pack(brief, sections, deck_style, style_only)
     return "\n\n".join(sections) + "\n"
 
 
@@ -190,13 +305,50 @@ def main():
     parser.add_argument("--deck-style", type=Path, help="JSON with shared style, master_image and optional background_image")
     parser.add_argument("--style-only", action="store_true", help="Use the deck's swatch_image in place of the master and background")
     parser.add_argument("--backdrop-from", type=Path, help="Extract a clean plate from this selected full-slide image")
+    parser.add_argument("--brand-root", type=Path, help="Project root containing audited brand evidence")
     parser.add_argument("--request-record", type=Path, help="Save the prompt fingerprint and ordered reference files for this request")
+    parser.add_argument("--sequence", nargs="+", type=Path, default=[], help="Ordered analytical pages to validate before writing a prompt")
     args = parser.parse_args()
     try:
         brief = json.loads(args.brief.read_text(encoding="utf-8-sig"))
         if not isinstance(brief, dict):
             raise ValueError("The brief must be a JSON object.")
+        if args.sequence:
+            ordered = [f.resolve() for f in args.sequence]
+            if len(ordered) < 2 or len(set(ordered)) != len(ordered) or args.brief.resolve() not in ordered or args.backdrop_from:
+                raise ValueError("Sequence needs at least two distinct first-draft briefs including this page.")
+            documents = [json.loads(f.read_text(encoding="utf-8-sig")) for f in ordered]
+            if not all(isinstance(d,dict) for d in documents):
+                raise ValueError("Invalid sequence brief")
+            formal_series=all(d.get("visual_prompt_profile") in ("oil_method_v1","oil_method_v2") for d in documents)
+            needs_analysis=any("analytical_direction" in d or d.get("decision_scene") or d.get("decision_scene_required") for d in documents)
+            if needs_analysis or not formal_series:
+                if not all("analytical_direction" in d for d in documents):
+                    raise ValueError("Every analytical sequence page needs an analytical direction.")
+                for d in documents:
+                    analyze(d)
+                    if not visual(d):
+                        raise ValueError("Every analytical sequence page needs an explicit visual grammar.")
+                validate_sequence(documents)
+                validate_pairs(documents)
+            if formal_series:
+                if [d.get("production_handoff",{}).get("phase") for d in documents]!=["anchor"]+["derived"]*(len(documents)-1):
+                    raise ValueError("Formal series starts with one mother and all later pages derive from it.")
+                ids=[d.get("oil_brief",{}).get("slide_id") for d in documents]
+                if any(not isinstance(z,str) or not z for z in ids) or len(set(ids))!=len(ids):
+                    raise ValueError("Formal series needs unique slide IDs.")
+            chapter(documents)
+        elif brief.get("decision_scene") is not None or brief.get("decision_scene_required") is True:
+            raise ValueError("A decision scene requires the ordered diagnosis and test briefs.")
         brand = brand_identity(brief)
+        brand_rec = brief.get("brand_audit")
+        audit_root = (args.brand_root or args.brief.parent).resolve()
+        audited_brand = None
+        if brand_rec is not None:
+            from brand_source_gate import load_manifest
+            if not args.brief.resolve().is_relative_to(audit_root):
+                raise ValueError("Brand root must contain the actual brief.")
+            audited_brand = load_manifest(audit_root, brand_rec, required_market=brief.get("brand_market"))
         deck_style = None
         if args.deck_style is not None:
             deck_style = json.loads(args.deck_style.read_text(encoding="utf-8-sig"))
@@ -204,16 +356,26 @@ def main():
                 raise ValueError("The deck style must be a JSON object.")
         shared_references = []
         if args.backdrop_from is not None:
+            if brief.get("visual_prompt_profile") and brief.get("production_handoff",{}).get("phase") not in {"anchor","derived"}:
+                raise ValueError("Plate must come from a valid selected visual.")
             if args.deck_style or args.style_only:
                 raise ValueError("A plate request uses its selected slide as the sole reference.")
             prompt = compile_backdrop(brief).encode("utf-8")
             images = [args.backdrop_from.resolve()]
         else:
-            prompt = compile_prompt(brief, deck_style=deck_style, style_only=args.style_only).encode("utf-8")
+            prompt = compile_prompt(brief, deck_style=deck_style, style_only=args.style_only, audited_brand=audited_brand).encode("utf-8")
             if deck_style is not None:
                 fields = ("swatch_image",) if args.style_only else ("master_image", "background_image")
                 shared_references = [(args.deck_style.parent / deck_style[field].strip()).resolve()
                                      for field in fields if field in deck_style]
+            if deck_style is not None and not args.style_only:
+                verify_anchor(deck_style, shared_references)
+                if args.sequence and brief.get("visual_prompt_profile") in ("oil_method_v1","oil_method_v2"):
+                    anchor=documents[0]
+                    if (deck_style.get("style_dna")!=anchor["oil_brief"].get("style_dna") or
+                        deck_style.get("anchor_slide_id")!=anchor["oil_brief"].get("slide_id") or
+                        deck_style.get("anchor_shot")!=anchor["production_handoff"].get("shot_kind")):
+                        raise ValueError("Derived page changed the chosen mother ID, style or camera record.")
             page_files = brief.get("reference_files", [])
             if "reference_files" in brief or args.request_record:
                 roles = brief.get("reference_roles", [])
@@ -224,7 +386,11 @@ def main():
         for image in images:
             if not image.is_file():
                 raise ValueError(f"Reference image is missing: {image}")
-        inputs = {args.brief.resolve(), *images}
+        inputs = {args.brief.resolve(), *images, *(f.resolve() for f in args.sequence)}
+        if audited_brand is not None:
+            inputs.add((audit_root / brand_rec["path"]).resolve())
+            for row in audited_brand["sources"] + audited_brand.get("original_assets", []):
+                inputs.add((audit_root / row["artifact"]["path"]).resolve())
         logo = None
         if brand:
             logo = (args.brief.parent / brand["asset"]).resolve()
@@ -259,9 +425,26 @@ def main():
                     attachments.append({"position": position, "file": str(path),
                                         "sha256": file_digest(stream, "sha256").hexdigest()})
             record = {"prompt_file": str(outputs[0]), "prompt_sha256": sha256(prompt).hexdigest(),
-                      "attachments": attachments}
+                      "attachments": attachments,
+                      "brief_file": str(args.brief.resolve()),
+                      "brief_sha256": sha256(args.brief.read_bytes()).hexdigest(),
+                      "first_draft_standard": brief.get("first_draft_standard")}
+            if not args.backdrop_from and brief.get("visual_prompt_profile") is not None:
+                from oil_brief_profile import metadata
+                record["visual_prompt"] = metadata(brief, deck_style)
+                if args.deck_style:
+                    record["deck_style_file"]=str(args.deck_style.resolve())
+                    record["deck_style_sha256"]=sha256(args.deck_style.read_bytes()).hexdigest()
+            if audited_brand is not None:
+                record["brand_audit"] = brand_rec
+                record["brand_audit_root"] = str(audit_root)
             if logo is not None:
                 record["overlay_assets"] = result["overlay_assets"]
+            if not args.backdrop_from:
+                _, originals = build_direction(brief)
+                if originals:
+                    page_start = len(shared_references)
+                    record["exact_source_assets"] = [dict(x, **attachments[page_start + page_files.index(x["reference"])]) for x in originals]
             result["request_record"] = str(outputs[1])
         args.out.write_bytes(prompt)
         if record is not None:
@@ -274,4 +457,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

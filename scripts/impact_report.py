@@ -53,7 +53,8 @@ def resolve_impact(page_spec: dict[str, Any], changed_refs: list[str], scenes: l
     if unknown:
         raise ValueError("Unknown changed reference(s): " + ", ".join(unknown))
 
-    affected: set[str] = set()
+    # Include the edited node itself even if nothing depends on it.
+    affected: set[str] = set(changed_refs).intersection(node_info)
     queue = deque(changed_refs)
     visited = set(changed_refs)
     while queue:
@@ -98,6 +99,7 @@ def resolve_impact(page_spec: dict[str, Any], changed_refs: list[str], scenes: l
     return {
         "schema": "slide-master/impact-report-v1",
         "changed_refs": changed_refs,
+        "untraced_changed_sources": sorted(ref for ref in set(changed_refs) & sources if not reverse.get(ref)),
         "affected_pages": [
             {
                 "page_id": page_id,

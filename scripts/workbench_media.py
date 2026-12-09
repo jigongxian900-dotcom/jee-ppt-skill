@@ -222,6 +222,12 @@ def offline_presenter(rendered, doc, authored_stage=None):
         order.feed(raw)
         if order.ids != [item["id"] for item in items]:
             raise ValueError("动效 HTML 的页 ID 或顺序与母稿不一致")
+        sidecar = authored_stage.with_suffix(".motion.json")
+        if sidecar.exists():
+            lock = json.loads(sidecar.read_text(encoding="utf-8-sig"))
+            pages_lock = {p["id"]:{k:previews[p["id"]][k] for k in ("screen_sha256","sha256")} for p in pages}
+            if not isinstance(lock,dict) or lock.get("stage_sha256")!=sha256(authored_stage.read_bytes()).hexdigest() or lock.get("pages")!=pages_lock:
+                raise ValueError("动效或上屏证据已换版，请重新生成并审核真实动效")
         config["bundle_id"] = sha256((raw+payload(config)).encode("utf-8")).hexdigest()[:16]
         return attach_console(raw, config).encode("utf-8")
     config["bundle_id"] = sha256(payload(config).encode("utf-8")).hexdigest()[:16]

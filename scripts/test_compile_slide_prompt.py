@@ -95,7 +95,7 @@ class CompileSlidePromptTest(unittest.TestCase):
         self.assertNotIn("主图先占一块连续画幅", talk_prompt)
         self.assertNotIn("将最强对比给证明结论的图形或差值", talk_prompt)
         self.assertNotIn("[9, 2]", prompt.split("【逐字上屏文字】")[1])
-        self.assertIn("让主要对象和文字沿清楚的阅读顺序组织成整页", prompt)
+        self.assertIn("让标题、主体与解释沿一条读序相接", prompt)
         with self.assertRaisesRegex(ValueError, "encoding"):
             compile_prompt(dict(self.brief, chart={**chart, "encoding": ""}))
 
@@ -104,9 +104,26 @@ class CompileSlidePromptTest(unittest.TestCase):
         prompt = compile_prompt(brief)
         self.assertIn(brief["style"], prompt)
         self.assertLess(prompt.index("【风格优先级】"), prompt.index("【整套画风】"))
-        self.assertIn("通用设计基线补齐尚未指定的细节", prompt)
+        self.assertIn("按附图分工使用参考", prompt)
         self.assertNotIn("不要书法体", prompt)
         self.assertNotIn("图标库图标", prompt)
+
+    def test_page_composition_steers_the_actual_request_without_becoming_visible_copy(self):
+        details = {
+            "focal_point": "闸门在画面中央，占据大部分视觉重量",
+            "alignment": "上游和下游共用水位基准",
+            "layers": "河面从暗部延续到留字区",
+            "lettering": "正文用黑体，强调色仅给水位差",
+        }
+        prompt = compile_prompt(dict(self.brief, visual_composition=details))
+        direction, visible = prompt.split("【逐字上屏文字】")
+        for detail in details.values():
+            self.assertIn(detail, direction)
+            self.assertNotIn(detail, visible)
+        self.assertIn("只排以下文案", visible)
+        self.assertNotIn("【本页视觉构成】", compile_prompt(self.brief))
+        with self.assertRaisesRegex(ValueError, "Unknown visual_composition fields"):
+            compile_prompt(dict(self.brief, visual_composition={"layer": "拼错的字段"}))
 
     def test_deck_style_stays_fixed_as_the_shot_changes(self):
         del self.brief["style"]

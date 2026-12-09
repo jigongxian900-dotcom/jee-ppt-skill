@@ -395,6 +395,8 @@ def add_chart(slide,comp,px,py,pw,ph):
                 if idx>=len(values) or values[idx] is None:raise ValueError('Cannot label a missing value')
     _chart_options(spec)
     if kind not in ('bar','column') and any(k in spec for k in ('gap_width','overlap')):raise ValueError('gap_width and overlap require a bar or column chart')
+    if "category_order" in spec and (kind != "bar" or spec["category_order"] != "top_down"):
+        raise ValueError("category_order is only supported as top_down for horizontal bars")
     if kind in ('pie','doughnut') and any(k in spec for k in ('value_min','value_max','value_major_unit','number_format')):raise ValueError('Value-axis options require a chart with axes')
     if kind not in ('line','scatter','area') and any(k in spec for k in ('line_width','marker_size')):raise ValueError('line_width and marker_size require line, scatter or area')
     gridlines=spec.get('gridlines','none')
@@ -454,6 +456,18 @@ def add_chart(slide,comp,px,py,pw,ph):
             skip=OxmlElement('c:tickLblSkip')
             skip.set('val',str(label_interval))
             chart.category_axis._element.insert_element_before(skip,'c:tickMarkSkip','c:noMultiLvlLbl','c:extLst')
+        if kind=='bar' and spec.get("category_order") == "top_down":
+            scaling=chart.category_axis._element.find(qn("c:scaling"))
+            orientation=scaling.find(qn("c:orientation"))
+            if orientation is None:
+                orientation=OxmlElement("c:orientation")
+                scaling.insert_element_before(orientation,"c:max","c:min","c:extLst")
+            orientation.set("val","maxMin")
+            # c:catAx crosses controls the bar baseline on the value axis.
+            # Move the value-axis line to the last category without moving zero.
+            crossings=chart.value_axis._element.find(qn("c:crosses"))
+            if crossings is not None:
+                crossings.set("val","max")
         if kind=='bar':
             chart.value_axis.minimum_scale=min(0,min((v for s in series for v in s.get('values',[]) if v is not None),default=0))
         elif kind=='column':

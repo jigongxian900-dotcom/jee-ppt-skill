@@ -121,13 +121,37 @@ def make_scene_manifest(deck,scenes):
                     objects.append({'object_id':object_id(page['id'],comp['id'],op['id']),'kind':kind,'data_refs':list(page.get('source_ids',[])),'depends_on':list(page.get('source_ids',[])) if kind=='text' else [],'editability':{'text':kind=='text','geometry':True,'data':False,'source_regenerable':True},'on_change':'review' if kind=='text' else 'rebuild_object'})
         pages.append({'page_id':page['id'],'role':'decision' if page.get('logic') else 'evidence','primary_task':page.get('primary_task',page['title']),'claim':page['title'],'source_refs':list(page.get('source_ids',[])),'objects':objects})
     return {'schema':'slide-master/scene-v1','deck_id':deck.get('deck_id',deck['title']),'revision':int(deck.get('revision',1)),'sources':sources,'pages':pages}
-def build(source,output,export=False):
+def build(source,output,export=False,*,workflow_manifest=None,engineering_only=False):
     from audit_coverage import CoverageRun
-    source=Path(source);output=Path(output);output.mkdir(parents=True,exist_ok=True)
+    source=Path(source);output=Path(output)
+    from image_first_gate import requires_formal_route
+    input_stage='source_read'
+    raw=None
+    try:
+        raw=source.read_bytes()
+        input_stage='source_parse'
+        source_input=json.loads(raw.decode('utf-8-sig'))
+    except (OSError, UnicodeError, ValueError) as exc:
+        try:
+            output.mkdir(parents=True,exist_ok=True)
+            run=CoverageRun(output,source)
+            run.stage(input_stage)
+            if raw is not None:
+                run.update({'source_sha256':hashlib.sha256(raw).hexdigest()})
+            run.finish('failed',exc)
+        except Exception as report_exc:
+            if hasattr(exc,'add_note'):
+                exc.add_note('Coverage failure report could not be saved: '+str(report_exc))
+        raise
+    if requires_formal_route(source_input) and not engineering_only:
+        if not workflow_manifest:
+            raise ValueError("Formal export needs an approved image-first manifest.")
+        from whole_slide_gate import validate_production_source
+        validate_production_source(source,workflow_manifest)
+    output.mkdir(parents=True,exist_ok=True)
     run=CoverageRun(output,source)
     try:
         run.stage('source_read')
-        raw=source.read_bytes()
         run.update({'source_sha256':hashlib.sha256(raw).hexdigest()})
         result=_build_impl(source,output,export,run,raw)
         run.finish('completed')

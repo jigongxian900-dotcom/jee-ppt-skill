@@ -86,20 +86,35 @@ def previous_office_hash(out):
         )
     return actual
 
-def produce(source,out,*,render_office=False,timeout=600,composition_reference=None,art_direction=None):
+def produce(source,out,*,render_office=False,timeout=600,composition_reference=None,art_direction=None,workflow_manifest=None,engineering_only=False):
     if composition_reference and not render_office:
         raise ValueError('Composition reference requires actual Office rendering')
     if art_direction and not render_office:
         raise ValueError('Art-direction verification requires actual Office rendering')
-    source=Path(source).resolve();out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
+    source=Path(source).resolve()
+    out=Path(out).resolve()
     previous_hash = previous_office_hash(out) if render_office else None
+    source_bytes=source.read_bytes()
+    source_record=json.loads(source_bytes.decode('utf-8-sig'))
+    input_source_sha=hashlib.sha256(source_bytes).hexdigest()
+    workflow_before=None
+    from image_first_gate import requires_formal_route
+    if engineering_only and workflow_manifest:
+        raise ValueError("The engineering preview is not a formal project export.")
+    if requires_formal_route(source_record) and not workflow_manifest and not engineering_only:
+        raise ValueError("Whole-slide production requires a registered manifest.")
+    if workflow_manifest:
+        from whole_slide_gate import validate_production_source
+        workflow_before=hashlib.sha256(Path(workflow_manifest).read_bytes()).hexdigest()
+        validate_production_source(source,workflow_manifest)
+    out.mkdir(parents=True,exist_ok=True)
     if art_direction:
         from art_direction import read_plan, audit_plan
         page_ids=[page['id'] for page in json.loads(source.read_text(encoding='utf-8-sig'))['pages']]
         plan=read_plan(art_direction,page_ids)
     (out/'visual-delivery.json').write_text(json.dumps({'status':'draft_building','aesthetic_acceptance':'not_inferred'}),encoding='utf8')
     (out/'production.json').write_text(json.dumps({'status':'building','office':{'status':'not_run'}}),encoding='utf8')
-    result={'generation_id':uuid.uuid4().hex,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'build':build(source,out,True),'office':{'status':'not_requested'},'review':{'status':'not_run'},'human_visual_acceptance':'not_inferred'}
+    result={'generation_id':uuid.uuid4().hex,'source_sha256':input_source_sha,'build':build(source,out,True,workflow_manifest=workflow_manifest,engineering_only=engineering_only),'engineering_only':engineering_only,'office':{'status':'not_requested'},'review':{'status':'not_run'},'human_visual_acceptance':'not_inferred'}
     if render_office:
         shell=shutil.which('powershell.exe') or shutil.which('pwsh')
         if not shell:raise RuntimeError('PowerPoint rendering requires an available Windows PowerShell')
@@ -136,6 +151,13 @@ def produce(source,out,*,render_office=False,timeout=600,composition_reference=N
             (out/'art-direction-review.json').write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding='utf8')
             result['art_direction']=review
         result['review']=build_review(source,out,out/'review.html',final_pptx=final_pptx)
+    if workflow_before is not None:
+        result['workflow_manifest_sha256']=workflow_before
+    if (hashlib.sha256(source.read_bytes()).hexdigest()!=input_source_sha or
+            (workflow_before is not None and hashlib.sha256(Path(workflow_manifest).read_bytes()).hexdigest()!=workflow_before)):
+        result['stale_inputs']=True
+        (out/'production.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
+        raise RuntimeError('制作期间原始输入或流程清单已更新，输出只能留档，不可交付。')
     from visual_delivery import inspect as inspect_visual_delivery
     result['visual_delivery']=inspect_visual_delivery(out)
     (out/'visual-delivery.json').write_text(json.dumps(result['visual_delivery'],ensure_ascii=False,indent=2),encoding='utf8')
@@ -143,9 +165,9 @@ def produce(source,out,*,render_office=False,timeout=600,composition_reference=N
     return result
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('--out',required=True);p.add_argument('--render-office',action='store_true');p.add_argument('--composition-reference');p.add_argument('--art-direction');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('--out',required=True);p.add_argument('--render-office',action='store_true');p.add_argument('--composition-reference');p.add_argument('--art-direction');p.add_argument('--workflow-manifest');a=p.parse_args()
     try:
-        r=produce(a.source,a.out,render_office=a.render_office,composition_reference=a.composition_reference,art_direction=a.art_direction)
+        r=produce(a.source,a.out,render_office=a.render_office,composition_reference=a.composition_reference,art_direction=a.art_direction,workflow_manifest=a.workflow_manifest)
     except FileExistsError as exc:
         p.exit(2, str(exc)+'\n')
     print(json.dumps({'pages':r['build']['pages'],'office':r['office'].get('status'),'composition_audit':r.get('composition_audit',{}).get('status','not_requested'),'art_direction':r.get('art_direction',{}).get('status','not_requested'),'human_visual_acceptance':r['human_visual_acceptance'],'visual_delivery':r['visual_delivery']['status']},ensure_ascii=False))
