@@ -1,10 +1,12 @@
 # Jee PPT
 
-[**Open the slide reader ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [Download the PowerPoint ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx) · [Installation](INSTALL.md) · [简体中文](README.md)
+[**Open the slide reader ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [Download FOLD ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx) · [Download N8 ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/night.pptx) · [Installation](INSTALL.md) · [简体中文](README.md)
 
 [![The Sound of a Sheet of Paper. Red accordion folds rise like a sound wave.](docs/fold/page-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)
 
 **A presentation design skill for AI agents.** Start with a decision, find a visual idea, and carry it across the deck. Keep the parts people will need to change editable in PowerPoint.
+
+[01 · A sound exhibition, six slides](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [02 · A night bus, five slides](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/)
 
 ## 01 · The Sound of a Sheet of Paper
 
@@ -27,6 +29,18 @@ The data is synthetic. Previews are Windows PowerPoint exports. The file contain
 3. On slide 5, right-click the chart, select **Edit Data**, and swap the first two values from 9 and 6 to 6 and 9. The chart changes; external labels and conclusions do not. Save a copy and reopen it to check.
 
 For image-led work, photos and textures can stay replaceable images. See the [reference reconstruction study](showcase/field-notes/README.md).
+
+## 02 · How long should the last bus wait?
+
+[![A fluorescent green N8 bus on a night route, with the proposed 23:04 departure on its display.](docs/night/page-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/)
+
+Forty passengers walk from a train to the bus stop. Waiting four minutes lets nineteen more people board. Another six minutes helps five. What about the people already on the bus?
+
+[<img alt="Cumulative arrivals at two-minute intervals" src="docs/night/page-2.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/2) [<img alt="Seat occupancy at two departure times" src="docs/night/page-3.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/3)
+
+[All five slides, in Chinese](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/) · [Compare native labels](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof) · [PPTX](docs/night/night.pptx) · [Source](docs/night/)
+
+This route is fictional and its data is synthetic. On slide 2, change 35 to 31 in the embedded workbook. The native chart label moves with its marker. External text needs a separate update. The waiting times on slide 4 are lower bounds, counting only passengers present at the start of each interval.
 
 ## Install
 

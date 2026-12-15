@@ -93,3 +93,21 @@ h1{font-size:37px}
 .manual p:last-child{margin-bottom:0}
 footer.bar{min-height:80px}
 }
+.next-case{color:var(--hot)}
+.also{padding:44px 0 55px;border-top:1px solid var(--rule);display:grid;grid-template-columns:40% 1fr;gap:6%;align-items:center}
+.also h2{margin:14px 0 12px;font-size:clamp(26px,3.65vw,50px)}
+.also small,.also span{color:var(--hot)}
+.also span{display:block;margin-top:19px}
+.also:hover h2{text-decoration:underline;text-underline-offset:8px}
+body.night{--ink:#0a1632;--hot:#3247c3;--paper:#f1f5f9;--rule:#c4cfdf;--muted:#384461}
+.night h1,.night h2{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+.night .type span:after{color:var(--hot)}
+.night h1{font-size:clamp(34px,3.2vw,46px)}
+.night .rail{grid-template-columns:repeat(5,1fr)}
+.night .demo{gap:2px}
+.night figure div{aspect-ratio:4/3;background:#f4f7f5}
+.night figure img{width:250%;left:-75%;top:-64.58%}
+@media(max-width:780px){nav{gap:13px}.bar small{display:none}.also{grid-template-columns:1fr;padding:28px 0 44px;gap:18px}.also h2{margin:7px 0}.also span{margin-top:6px}}
+@media(max-width:480px){header nav a[href="#proof"]{display:none}.bar{gap:8px}}
+@media(max-width:360px){.night h1{font-size:29px}header nav{font-size:12px;gap:8px}}
+@media(min-width:1021px){.night h1 span{display:block}}

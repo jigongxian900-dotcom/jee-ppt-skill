@@ -1,12 +1,14 @@
 # Jee PPT
 
-[**在线翻页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载可编辑样稿 ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx)　[安装](INSTALL.md)　[English](README.en.md)
+[**在线翻页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载展览提案 ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx)　[下载末班车方案 ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/night.pptx)　[安装](INSTALL.md)　[English](README.en.md)
 
 [![一张纸的音量｜一条橘红色的风琴折纸像声波一样升起。打开六页作品。](docs/fold/page-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)
 
 **给 AI Agent 用的演示设计技能。** 从提案主线、关键一页到整套 PowerPoint，交付之后，你还能改字、改图、改数据。
 
 ## 作品集
+
+[01　一张纸的音量 ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　互动展览 · 六页　　[02　末班车该等几分钟？ ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/)　运营决策 · 五页
 
 ### 01　 一张纸的音量  /  互动展览提案
 
@@ -22,7 +24,19 @@
 
 虚构展览，数据为模拟试展记录。六页均由 Windows PowerPoint 实渲。文件含 **79 个文本框、382 个原生形状、1 张带嵌入工作簿的原生图表**及逐页演讲备注，不含整页图片。
 
-## 拿到文件，先试这三处
+### 02　 末班车该等几分钟？  /  运营决策
+
+[![N8 夜间接驳巴士，原定 23:00，提议 23:04 发车。](docs/night/page-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/)
+
+40 人从地铁口走到公交站。前四分钟，多接上 19 人；后六分钟，只多接上 5 人。有人刚刚赶上车，也有人已经等了很久。要不要让末班车再等一会儿？
+
+[<img alt="23:04 累计到站 35 人，前四分钟新到 19 人。" src="docs/night/page-2.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/2) [<img alt="每格是一座，45 座车在候选发车时间还剩 5 个座位。" src="docs/night/page-3.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/3)
+
+[完整五页](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/) · [原生标签改数实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof) · [PowerPoint 原稿](docs/night/night.pptx) · [可复现源码](docs/night/)
+
+虚构线路，数据为模拟记录。第 2 页折线保留原生标签，把 23:04 的累计人数由 35 改为 31，**点和数字一起移动**。图外文案与其他页需要另算。第 4 页只算每一段开始时已经在场的乘客，等候时间是下限，不是总成本。
+
+## 拿到《一张纸的音量》，先试这三处
 
 | 在哪里 | 试一试 | 哪些要自己改 |
 | :-- | :-- | :-- |
