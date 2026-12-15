@@ -1,115 +1,51 @@
-# jee-ppt · Jee吉吉
+# Jee PPT
 
-[**Jee 作品选集 ↗**](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/#ppt)　品牌视觉 · 演示文稿 · 交互图表
+[**在线翻页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载可编辑样稿 ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx)　[安装](INSTALL.md)　[English](README.en.md)
 
-**把内容做成一整套有主见的演示。拿到 PowerPoint，仍然能编辑。**
+[![一张纸的音量｜一条橘红色的风琴折纸像声波一样升起。打开六页作品。](docs/fold/page-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)
 
-![jee-ppt 精选作品](showcase/portfolio/selected-works.jpg)
-
-[看完整作品](#作品集) · [安装](#安装) · [第一次使用](#第一次使用) · [English](README.en.md)
-
-## 0.119.2-public.1 · 精选公开版
-
-基于 0.119.2。先锁定原稿，再在副本上试改标题与数据。折线图和圆环图保留 PowerPoint 原生编辑能力，交付前对照试改前后的渲染结果。[查看公开范围与核验方式](PUBLIC-RELEASE.md)
-
-### 历史版本
-
-v0.101.32-rc.50 加入首稿视觉预检、精确图表和场景素材核验。详见[版本记录](CHANGELOG.md)。
-
-#### v0.101.15
-
-从逐页构思、整页生图与三版选稿，到可编辑 HTML 和原生 PowerPoint。新增浏览器看稿、画面批注、讲稿和双窗口彩排，支持旧稿重构、模板翻新及原生图表和表格核对。
-
-品牌内页先核对真实标志、包装和门头，再做参考生图。经营内页支持述职数据汇报、发布会大屏和常规数据分析，交付前核对真实数据与实渲效果。
-
-[品牌参考生图](references/brand-art-direction.md) · [审阅与放映](references/proposal-workflow.md#母稿工作台) · [版本记录](CHANGELOG.md)
+**给 AI Agent 用的演示设计技能。** 从提案主线、关键一页到整套 PowerPoint，交付之后，你还能改字、改图、改数据。
 
 ## 作品集
 
-### 01 折麦 · 品牌提案（8 页）
+### 01　 一张纸的音量  /  互动展览提案
 
-从燕麦脆片的双层断口，长出主视觉、包装家族、货架与电商。所有排印和包装结构原生可改，照片可换。
+一支笔划过平纸，只有摩擦声。把纸折起来，就有了节奏。策展团队要回答一个问题：第一次到场的人，能不能自己做完一张节奏谱？
 
-| 封面 | 代表内页 |
-| --- | --- |
-| [![折麦封面](showcase/portfolio/fold-oat/frame-1.jpg)](showcase/portfolio/fold-oat/fold-oat.pptx) | [![折麦代表内页](showcase/portfolio/fold-oat/frame-2.jpg)](showcase/portfolio/fold-oat/fold-oat.pptx) |
+[![六米展桌的听、试、留三个体验段。](docs/fold/page-3.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#fold/3)
 
-[下载可编辑 PPTX](showcase/portfolio/fold-oat/fold-oat.pptx) · [前四页](showcase/portfolio/fold-oat/spread-1.jpg) · [后四页](showcase/portfolio/fold-oat/spread-2.jpg) · [源稿与说明](showcase/portfolio/fold-oat/README.md)
+同一组折面贯穿整份提案：先是纸的结构，再是长桌上的操作示意。到了试展记录，**每一折代表一个人**。三组人数相同，先看哪一组做完得多，再追问没做完的人停在哪一步。
 
-### 02 岸线鲜食 · 高密度经营汇报（9 页）
+[<img alt="第 4 页，三行折纸计数图" src="docs/fold/page-4.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#fold/4) [<img alt="第 5 页，19 位没有完成的观众停在何处" src="docs/fold/page-5.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#fold/5)
 
-从区域缺口追到店效、品类毛利、晚档损耗和续租决策。六张原生图表，116 项图表缓存与内嵌工作簿数据相符。模拟经营案例。
+[完整六页](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [改数前后实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#proof) · [PowerPoint 原稿](docs/fold/fold.pptx) · [可复现源码](docs/fold/)
 
-| 封面 | 代表内页 |
-| --- | --- |
-| [![岸线鲜食封面](showcase/portfolio/shoreline-ops/frame-1.jpg)](showcase/portfolio/shoreline-ops/shoreline-ops.pptx) | [![岸线鲜食代表内页](showcase/portfolio/shoreline-ops/frame-2.jpg)](showcase/portfolio/shoreline-ops/shoreline-ops.pptx) |
+虚构展览，数据为模拟试展记录。六页均由 Windows PowerPoint 实渲。文件含 **79 个文本框、382 个原生形状、1 张带嵌入工作簿的原生图表**及逐页演讲备注，不含整页图片。
 
-[下载可编辑 PPTX](showcase/portfolio/shoreline-ops/shoreline-ops.pptx) · [整套预览](showcase/portfolio/shoreline-ops/spread.jpg) · [源稿与说明](showcase/portfolio/shoreline-ops/README.md)
+## 拿到文件，先试这三处
 
-### 03 稀疏观测 · 科研论文汇报（8 页）
+| 在哪里 | 试一试 | 哪些要自己改 |
+| :-- | :-- | :-- |
+| 封面 | 选中一道折面，更改渐变色 | 每道折面独立，其他折面不变 |
+| 第 4 页 | 给一个浅色符号上色 | 这是手工计数图，人数和比例要一起更新 |
+| 第 5 页 | 右击圆环 → 编辑数据，将前两项从 9、6 改为 6、9 | 圆环跟随数据变化。图外数字、标题和结论须另改 |
 
-同一缺失比例下比较两种缺失形态与三种重建法。包含三张原生图表、八页讲者备注和 960 条可复算的合成记录。
-
-| 封面 | 代表内页 |
-| --- | --- |
-| [![稀疏观测封面](showcase/portfolio/signal-research/frame-1.jpg)](showcase/portfolio/signal-research/signal-research.pptx) | [![稀疏观测代表内页](showcase/portfolio/signal-research/frame-2.jpg)](showcase/portfolio/signal-research/signal-research.pptx) |
-
-[下载可编辑 PPTX](showcase/portfolio/signal-research/signal-research.pptx) · [整套预览](showcase/portfolio/signal-research/spread.jpg) · [源稿与说明](showcase/portfolio/signal-research/README.md)
-
-### 04 雨停以后 · 城市编辑提案（9 页）
-
-用地图、地上地下剖面、晴雨切换和六周试点，把雨洪空间提案画成可审议的计划。全篇原生矢量。
-
-| 封面 | 代表内页 |
-| --- | --- |
-| [![雨停以后封面](showcase/portfolio/rain-street/frame-1.jpg)](showcase/portfolio/rain-street/rain-street.pptx) | [![雨停以后代表内页](showcase/portfolio/rain-street/frame-2.jpg)](showcase/portfolio/rain-street/rain-street.pptx) |
-
-[下载可编辑 PPTX](showcase/portfolio/rain-street/rain-street.pptx) · [整套预览](showcase/portfolio/rain-street/spread.jpg) · [源稿与说明](showcase/portfolio/rain-street/README.md)
-
-
-以上是演示作品。所有预览均来自 PowerPoint 实渲，可下载原稿。模拟数据和虚构品牌在各案例注明。
-
-## 你给什么，我会产出什么
-
-| 工作 | 要看见的效果 | 本来就能改的东西 |
-| --- | --- | --- |
-| 品牌提案 | 主视觉、识别规则、物料与推广计划由同一创意贯穿 | 标题、文字、形状、图文关系；摄影独立可换 |
-| 高密度经营分析 | 先做业务判断、再排图表；完整写到要拍板什么 | 原生表格、形状、带嵌入数据的图表 |
-| 科研与论文汇报 | 研究问题、方法、实验证据、限制与下一步 | 图例、实验结构、图表与可替换论文图 |
-| 参照图或旧稿改版 | 按主体比例、字形、裁切、读序对齐实渲 | 原生对象优先。保留独立图像来源 |
+照片和纹理可作为独立图片保留。图形能否拆开、图表能否编辑数据，取决于实际交付形式。[查看参考图重建记录](showcase/field-notes/README.md)
 
 ## 安装
 
-适用于支持 SKILL.md 的 Agent。PPTX 构建需要 Python 3.10+；要做实际 Office 验收，还需要能打开 PowerPoint 的环境。
+适用于支持 SKILL.md 的 Agent。下面以 `.agents/skills` 为例；构建 PPTX 需要 Python 3.10+。
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/jee-ppt-skill.git .agents/skills/jee-ppt
+git clone --depth 1 https://github.com/jigongxian900-dotcom/jee-ppt-skill.git .agents/skills/jee-ppt
 ```
 
-Claude Code 安装到 `.claude/skills/jee-ppt`。打开新会话，使用 `$jee-ppt` 或 `/jee-ppt`。环境准备、旧快照和字体说明见 [INSTALL.md](INSTALL.md)。
+按[安装说明](INSTALL.md)在隔离环境配置依赖。打开新会话，给出材料、受众和希望听众做的决定：
 
-## 第一次使用
+> 用 $jee-ppt 把试展记录做成六页提案，给要决定是否增设展桌的馆长看。先给我看封面和数据最多的一页，再做完整 PPTX。保留可编辑图表和讲稿，说明哪些数字需要手工同步。
 
-1. 发主题、材料、读者和页数。若是经营分析，再给数据口径；若有参考，说清是照着做还是只学视觉语言。
-2. 让 jee-ppt 先给代表页。看最密一页和最疏一页是不是同一套，同时能一眼找到重点。
-3. 拿到 PPTX 后清楚知道哪里能改。改一个标题；右击原生图选「编辑数据」，保存重开核对。
+## 版本与资料
 
-> 用 $jee-ppt 做一份给区域负责人的月度复盘。先用我给的数据写判断，再从缺口、趋势和经营动作组织整套。交 PowerPoint 原生可编辑稿，先给最密的一页实渲核对。
+[0.119.2-public.1 公开范围](PUBLIC-RELEASE.md) · [技能说明](SKILL.md) · [版本记录](CHANGELOG.md) · [早期示例](showcase/jee-ppt/README.md)
 
-有参考图时，背景与资料图作为可换资产，正文、数据图表和形状可在 PPT 中构建。[看同页原生复刻的证据](showcase/field-notes/README.md)。
-
-## 早期短例
-
-想先看四页研究、图文与经营短例，可从 [基础示例](showcase/jee-ppt/README.md) 下载。
-
-## 配置
-
-本地构建示例可直接用已有素材。整页设计或补图可以使用当前 Agent 提供的生图工具。选择第三方生图服务时，图片提示词由该服务接收。
-
-## 依赖与兼容性
-
-Python 3.10+ 用于构建。Windows PowerPoint 可用于导出实渲和检查保存重开后的效果。图表以外的说明文字需单独检查，工作簿变更不会自动改写正文。
-
-## 适用边界
-
-主分支提供 [0.119.2-public.1 精选公开版](PUBLIC-RELEASE.md)。交付前用实际读者的 PowerPoint 核对字体、裁切和可编辑对象。旧快照可按 [安装指南](INSTALL.md) 取得。封面、示例及上游资料的署名和许可见各自的说明。
+页面为实际导出效果，字体与渲染依赖打开文件的设备。若使用第三方生图服务，提示词及上传的参考素材会交由该服务处理。历史素材和上游资料的署名、许可见各自说明。
