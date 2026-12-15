@@ -22,7 +22,7 @@ from waterfall_geometry import waterfall_direction
 from production_handoff import contract as production_direction, verify_anchor, chapter
 from evidence_display import direction as display_direction
 from jee_composition_policy import clause as jee_composition
-from jee_visual_preflight import clause as jee_preflight
+from jee_visual_preflight import clause as jee_preflight, compare_directions, sequence_clause
 from visual_evidence_contract import direction as visual_evidence_direction
 
 
@@ -41,7 +41,7 @@ def required_text(record, field):
     return value.strip()
 
 
-def visual_composition(brief):
+def visual_composition(brief, *, stated=()):
     details = brief.get("visual_composition", {})
     if not isinstance(details, dict):
         raise ValueError("visual_composition must be an object.")
@@ -52,7 +52,7 @@ def visual_composition(brief):
     return "\n".join(
         f"{label}：{required_text(details, field)}"
         for field, label in COMPOSITION_FIELDS
-        if field in details
+        if field in details and required_text(details, field) not in stated
     )
 
 
@@ -93,9 +93,12 @@ def compile_backdrop(brief):
     )
 
 
-def compile_prompt(brief, *, deck_style=None, style_only=False, audited_brand=None):
+def compile_prompt(brief, *, deck_style=None, style_only=False, audited_brand=None,
+                   sequence=None, alternative_to=None):
     if not isinstance(brief, dict):
         raise ValueError("The brief must be a JSON object.")
+    if alternative_to is not None:
+        compare_directions(alternative_to, brief)
     takeaway = required_text(brief, "takeaway")
     scene = required_text(brief, "scene")
     fit = compact_layout_direction(brief)
@@ -163,6 +166,8 @@ def compile_prompt(brief, *, deck_style=None, style_only=False, audited_brand=No
         sections.append(visual_evidence)
     if preflight := jee_preflight(brief):
         sections.append(preflight)
+    if sequence is not None:
+        sections.append(sequence_clause(sequence, brief))
     if original_design := jee_composition(brief):
         sections.append(original_design)
     if decision_visual := decision_scene_prompt(brief):
@@ -216,7 +221,9 @@ def compile_prompt(brief, *, deck_style=None, style_only=False, audited_brand=No
     editorial_system = compile_deck_editorial(brief, deck_style)
     if editorial_system:
         sections.append(editorial_system)
-    art = visual_composition(brief)
+    # Keep one copy of the actual art direction, even when the author supplied
+    # the same wording at both deck and page level.
+    art = visual_composition(brief, stated=(style,) if fit else (style, scene))
     if art and not layout:
         sections.append(f"【本页视觉构成】\n{art}")
     brand = brand_identity(brief)
@@ -229,14 +236,13 @@ def compile_prompt(brief, *, deck_style=None, style_only=False, audited_brand=No
         )
     if "editable_layout" in brief:
         backdrop, quiet_area, editable_content = editable_layout(brief)
-        sections.append(
-            "【全幅场景与可编辑前景】\n"
-            f"全幅场景：{backdrop}\n"
-            f"为实际文字与图表留净区：{quiet_area}\n"
-            f"本张完整设计稿按真实内容排版，以下区域最终使用原生对象接回：{editable_content}\n"
-            "构图时让主题摄影、留白和文字区共用同一光线与材质。亮部承接读序，"
-            "最长标签、负号、小数和单位按实际宽度排；保持对应图形和读数互相可见。"
-        )
+        # Plate cleanup is exclusively for compile_backdrop(), never the first design.
+        import re
+        # Preserve a positive spatial cue for legacy plain briefs, never a removal list.
+        area = ""
+        if not re.search(r"清|去|删|抹|除|消|盖|擦|移|留白|无字|remove|erase|delete|clear|strip|blank|mask|without",quiet_area,re.I):
+            area = f"为实际文字与图表留净区：{quiet_area}\n"
+        sections.append("【全幅场景与可编辑前景】\n"+area+"完整呈现文字与图形，负号、小数和单位按实际宽度排。")
     if "chart" in brief:
         chart = brief["chart"]
         if not isinstance(chart, dict):
@@ -270,12 +276,9 @@ def compile_prompt(brief, *, deck_style=None, style_only=False, audited_brand=No
     if brief.get("visual_route") == "whole_slide_v1" and not fit:
         sections.append(
             "【编辑式排版与整页审查】\n"
-            "先定读者要完成的判断，再用与判断相符的比较、趋势、流程或论证关系决定画面。"
-            "用对此有用的一张主图或真实成果作为焦点；案例场景图用于帮助识别场景，不当作实际成果证据。"
-            "用留白、对齐、字号和字重组织信息：关掉底色与边框后，读序和归属仍应成立。"
-            "正文不铺重复装饰卡片，不加发光、浮影、玻璃质感、胶囊或无语义图标。"
-            "用统一页边距、栏网格与稳定字阶做非对称构图；最多两种字体，固定主色和一个强调色的含义。"
-            "统一视觉规则而不是复制页面，主张、解释和证据控制疏密；不为排版改变信息或限定。"
+            "由最能解释判断的那处差异决定画面重心。让标题的字面、主体轮廓和图形端点彼此呼应。"
+            "用字阶和疏密分组，留出一片完整的空白。缩小仍能读出对象、差异与必要条件。"
+            "实景只作情境，事实以逐字稿和数据为准。制作说明和推演过程留在画面之外。"
         )
 
     from brand_strategy import direction as brand_direction
@@ -295,6 +298,9 @@ def compile_prompt(brief, *, deck_style=None, style_only=False, audited_brand=No
     if brief.get("visual_prompt_profile") is not None:
         from oil_brief_profile import pack
         return pack(brief, sections, deck_style, style_only)
+    if brief.get("visual_route")=="whole_slide_v1" and brief.get("jee_visual_preflight") and mode=="presentation":
+        from oil_brief_profile import _live_page
+        return _live_page(brief, sections)
     return "\n\n".join(sections) + "\n"
 
 
@@ -307,12 +313,21 @@ def main():
     parser.add_argument("--backdrop-from", type=Path, help="Extract a clean plate from this selected full-slide image")
     parser.add_argument("--brand-root", type=Path, help="Project root containing audited brand evidence")
     parser.add_argument("--request-record", type=Path, help="Save the prompt fingerprint and ordered reference files for this request")
-    parser.add_argument("--sequence", nargs="+", type=Path, default=[], help="Ordered analytical pages to validate before writing a prompt")
+    parser.add_argument("--sequence", nargs="+", type=Path, default=[], help="Full set of briefs in reading order")
+    parser.add_argument("--alternative-to", type=Path, help="Prior brief for a second composition of the same page")
     args = parser.parse_args()
     try:
         brief = json.loads(args.brief.read_text(encoding="utf-8-sig"))
         if not isinstance(brief, dict):
             raise ValueError("The brief must be a JSON object.")
+        sequence = None
+        alternative = None
+        if args.alternative_to:
+            if args.backdrop_from:
+                raise ValueError("Compare complete slide compositions before extracting a clean plate.")
+            alternative = json.loads(args.alternative_to.read_text(encoding="utf-8-sig"))
+            if not isinstance(alternative, dict):
+                raise ValueError("Expected the prior slide brief")
         if args.sequence:
             ordered = [f.resolve() for f in args.sequence]
             if len(ordered) < 2 or len(set(ordered)) != len(ordered) or args.brief.resolve() not in ordered or args.backdrop_from:
@@ -322,7 +337,11 @@ def main():
                 raise ValueError("Invalid sequence brief")
             formal_series=all(d.get("visual_prompt_profile") in ("oil_method_v1","oil_method_v2") for d in documents)
             needs_analysis=any("analytical_direction" in d or d.get("decision_scene") or d.get("decision_scene_required") for d in documents)
-            if needs_analysis or not formal_series:
+            simple_series = all(d.get("visual_route") == "whole_slide_v1" and d.get("jee_visual_preflight")
+                                and not d.get("visual_prompt_profile") for d in documents)
+            if simple_series and not needs_analysis:
+                sequence = documents
+            elif needs_analysis or not formal_series:
                 if not all("analytical_direction" in d for d in documents):
                     raise ValueError("Every analytical sequence page needs an analytical direction.")
                 for d in documents:
@@ -332,8 +351,10 @@ def main():
                 validate_sequence(documents)
                 validate_pairs(documents)
             if formal_series:
-                if [d.get("production_handoff",{}).get("phase") for d in documents]!=["anchor"]+["derived"]*(len(documents)-1):
-                    raise ValueError("Formal series starts with one mother and all later pages derive from it.")
+                phases = [d.get("production_handoff",{}).get("phase") for d in documents]
+                if phases.count("anchor") != 1 or phases.count("derived") != len(documents) - 1:
+                    raise ValueError("Name one anchor page in the ordered series, then derive all other shots.")
+                anchor = documents[phases.index("anchor")]
                 ids=[d.get("oil_brief",{}).get("slide_id") for d in documents]
                 if any(not isinstance(z,str) or not z for z in ids) or len(set(ids))!=len(ids):
                     raise ValueError("Formal series needs unique slide IDs.")
@@ -363,15 +384,16 @@ def main():
             prompt = compile_backdrop(brief).encode("utf-8")
             images = [args.backdrop_from.resolve()]
         else:
-            prompt = compile_prompt(brief, deck_style=deck_style, style_only=args.style_only, audited_brand=audited_brand).encode("utf-8")
+            prompt = compile_prompt(brief, deck_style=deck_style, style_only=args.style_only,
+                                    audited_brand=audited_brand, sequence=sequence,
+                                    alternative_to=alternative).encode("utf-8")
             if deck_style is not None:
                 fields = ("swatch_image",) if args.style_only else ("master_image", "background_image")
                 shared_references = [(args.deck_style.parent / deck_style[field].strip()).resolve()
                                      for field in fields if field in deck_style]
             if deck_style is not None and not args.style_only:
                 verify_anchor(deck_style, shared_references)
-                if args.sequence and brief.get("visual_prompt_profile") in ("oil_method_v1","oil_method_v2"):
-                    anchor=documents[0]
+                if args.sequence and formal_series:
                     if (deck_style.get("style_dna")!=anchor["oil_brief"].get("style_dna") or
                         deck_style.get("anchor_slide_id")!=anchor["oil_brief"].get("slide_id") or
                         deck_style.get("anchor_shot")!=anchor["production_handoff"].get("shot_kind")):
@@ -387,6 +409,8 @@ def main():
             if not image.is_file():
                 raise ValueError(f"Reference image is missing: {image}")
         inputs = {args.brief.resolve(), *images, *(f.resolve() for f in args.sequence)}
+        if args.alternative_to:
+            inputs.add(args.alternative_to.resolve())
         if audited_brand is not None:
             inputs.add((audit_root / brand_rec["path"]).resolve())
             for row in audited_brand["sources"] + audited_brand.get("original_assets", []):
@@ -429,6 +453,16 @@ def main():
                       "brief_file": str(args.brief.resolve()),
                       "brief_sha256": sha256(args.brief.read_bytes()).hexdigest(),
                       "first_draft_standard": brief.get("first_draft_standard")}
+            if args.sequence:
+                record["sequence_sha256"] = [sha256(p.read_bytes()).hexdigest() for p in ordered]
+            if not args.backdrop_from:
+                # Keep editorial advice out of the image request and frozen copy.
+                from review_screen_copy import review
+                notes = review(documents if args.sequence else [brief])
+                if notes["status"] == "review":
+                    record["screen_copy_review"] = notes
+            if args.alternative_to:
+                record["alternative_to_sha256"] = sha256(args.alternative_to.read_bytes()).hexdigest()
             if not args.backdrop_from and brief.get("visual_prompt_profile") is not None:
                 from oil_brief_profile import metadata
                 record["visual_prompt"] = metadata(brief, deck_style)
@@ -457,5 +491,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-

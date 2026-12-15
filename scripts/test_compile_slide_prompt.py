@@ -43,7 +43,9 @@ class CompileSlidePromptTest(unittest.TestCase):
         }
         prompt = compile_prompt(self.brief)
         self.assertIn("为实际文字与图表留净区：左侧为蓝灰暗部", prompt)
-        self.assertIn("−14.62", prompt)
+        self.assertNotIn("−14.62", prompt)  # value from the removal list only
+        self.assertNotIn("清除原图的刻度", compile_prompt(dict(self.brief,
+            editable_layout=dict(self.brief["editable_layout"],quiet_area="清除原图的刻度"))))
         with TemporaryDirectory() as directory:
             root = Path(directory)
             brief_path = root / "brief.json"
@@ -257,4 +259,3 @@ class CompileSlidePromptTest(unittest.TestCase):
                 {"position": index, "file": str(path), "sha256": sha256(path.read_bytes()).hexdigest()}
                 for index, path in enumerate(images, 1)])
             self.assertIn("图 3。采用真实设备截图", prompt.read_text(encoding="utf-8"))
-

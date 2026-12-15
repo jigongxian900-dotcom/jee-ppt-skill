@@ -543,9 +543,15 @@ def refresh_pptx(pptx, bindings=None, out=None, expected_source_sha256=None, pre
         Presentation(tmp)  # Verify complete package is readable before committing.
         if before!=hashlib.sha256(source.read_bytes()).hexdigest():raise BindingError('Input file unexpectedly changed')
         if target.exists():raise BindingError('Output already exists; choose a new copy path')
-        # Same-directory hardlink publish is atomic and refuses an existing name.
-        # No copy/replace fallback: unsupported filesystems must fail safely.
-        try:os.link(tmp,target)
+        # Keep no-clobber semantics even when Windows denies hard links.
+        # Windows rename fails if the target appeared meanwhile. POSIX rename can replace it.
+        try:
+            try:
+                os.link(tmp, target)
+            except PermissionError as error:
+                if os.name != "nt" or getattr(error, "winerror", None) != 5:
+                    raise
+                os.rename(tmp, target)
         except OSError as exc:raise BindingError('Cannot publish without overwriting: '+str(exc)) from exc
     finally:
         try:

@@ -111,9 +111,11 @@ def validate_production_source(source, manifest, root=None):
         raise ValueError('Production page order differs from approved manuscript.')
     if data.get("first_draft_standard") == "render_review_v1" and not project.get("visual_intake"):
         raise ValueError("A new formal render_review_v1 source requires its visual intake manifest.")
-    from image_first_gate import STANDARDS,validate_native_handoff
-    if project.get("image_first_policy") or data.get("first_draft_standard") in STANDARDS or any(p.get("first_draft_standard") in STANDARDS for p in data.get("pages",[])):
+    from image_first_gate import requires_formal_route,validate_native_handoff
+    if project.get("image_first_policy") or requires_formal_route(data):
         validate_native_handoff(project, root or manifest.parent)
+        from reconstruction_evidence import verify_project_lock
+        verify_project_lock(project, root or manifest.parent, data)
         # The initial production review only covers calibration pages; an
         # editable conversion is allowed only after every selected image was reviewed.
         all_visual_errors = visual_errors(project,"review",root or manifest.parent)
@@ -123,4 +125,3 @@ def validate_production_source(source, manifest, root=None):
     from source_plot_proof import verify_proofs
     verify_proofs(data,project,Path(root or manifest.parent).resolve())
     return project
-

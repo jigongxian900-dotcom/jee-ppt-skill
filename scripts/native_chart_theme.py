@@ -2,7 +2,8 @@
 
 Validation uses explicit exceptions (also under python -O). Publication is an
 atomic, no-clobber hard link from a validated temporary file in the target folder.
-Unsupported filesystems fail closed; there is no unsafe rename/copy fallback.
+Windows can also publish by a same-directory, non-replacing rename when
+hard links are denied. Never apply that fallback on POSIX.
 """
 import io,zipfile,hashlib,json,re,os,tempfile
 from pathlib import Path
@@ -76,14 +77,19 @@ def style_native_charts(source,out,font='Microsoft YaHei',axis_color='CCD1D5'):
   output_hash=hashlib.sha256(temp.read_bytes()).hexdigest()
   with temp.open('r+b') as f:os.fsync(f.fileno())
   # link is atomic and fails when destination appears concurrently.
-  os.link(temp,out);published=True
+  try:os.link(temp,out)
+  except PermissionError as exc:
+   # Windows rename (without replace) rejects a destination created by a rival.
+   if os.name!='nt' or getattr(exc,'winerror',None)!=5:raise
+   os.rename(temp,out)
+  published=True
  except Exception as exc:
   if temp is not None:
    try:temp.unlink(missing_ok=True)
    except OSError as cleanup:raise ThemeError(f'{exc}; temporary cleanup failed: {temp}: {cleanup}') from exc
   raise
  else:
-  try:temp.unlink()
+  try:temp.unlink(missing_ok=True)
   except OSError as exc:warnings.append(f'Output published; temporary cleanup failed: {temp}: {exc}')
  return {'charts':len(allowed),'changed_parts':changed,'nonchart_parts_byte_identical':True,'chart_data_and_workbook_refs_unchanged':True,'source_sha256':source_hash,'output_sha256':output_hash,'published':published,'warnings':warnings}
 
@@ -91,5 +97,3 @@ if __name__=='__main__':
  import argparse
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('source');ap.add_argument('out');ap.add_argument('--font',default='Microsoft YaHei');ap.add_argument('--axis-color',default='CCD1D5');a=ap.parse_args()
  print(json.dumps(style_native_charts(a.source,a.out,a.font,a.axis_color),ensure_ascii=False,indent=2))
-
-

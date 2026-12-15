@@ -1,35 +1,27 @@
 ---
 name: jee-ppt
-description: "制作、改版和复刻演示文稿、课件及图文，或在浏览器逐页看稿、改讲稿、彩排放映。主动补证、组织内容、设计图表与画面，可交可编辑 PPTX、HTML、PDF 或图片。仅查数、论文审读或品牌全案用对应业务技能。"
+description: "当用户制作、修改、复刻、审阅或演练演示文稿、课件、图文，或要求用 Jee 制作可传阅的 HTML 报告时使用。核实证据、组织叙事、设计画面和图表，交付可编辑 PPTX、HTML、PDF 或图片。不要用于单独取数、单张图表、持续监控看板、论文审读或品牌全案。"
 metadata:
   keywords:
     - jee ppt
     - 演示文稿
     - PowerPoint
-  version: "0.101.32-rc.50"
+  version: "0.119.2-public.1"
 ---
 
 # jee-ppt
 
-画面让人愿意看，图表让人看懂关系，内容经得起追问。
+**自主选稿。** 新稿和大改先从本题独立构思，再[打开同类原作](references/visual-study.md)校准最难页。让模型决定构图与取舍，保留最有辨识度且读得准的一版。个人票数不决定风格，用户明确设置的选稿点照办。
 
-新做正式稿在出图前填写 jee_visual_preflight_required 与 jee_visual_preflight：声明读者任务、主证据、连续场景和保护区。形体边界避开真实文图范围，不能靠事后盖白板。定稿以渲染坐标逐区验证；有强边缘穿过、文字对比不足、数据标注未附着或跨页构图重复就拦截。共行图优先 label_mode: bound，把实际值贴端点，分母留本行。文件需要重建时必须验证净板无旧墨及真实编辑保存重开。场景到交付的逐项标准见 [Jee 视觉生产检查](references/styles/jee-visual-preflight.md)。
+**新稿先看整页。** 默认用图片生成工具[逐页设计完整画面](references/image-first-release.md#连续视觉稿)。把主张、必须读到的字、视觉关系和字形放进同一次生成。第一张原图定方向，后页带图续作，用最难页检验。用户明确指定的路线、原件和确认点优先。
 
-正式整页与经营图表使用 [Jee 场景与图表规则](references/styles/jee-scene-chart-standard.md)。新数据页设置 jee_readability_required，并检查实渲中文字与轴标的包围盒，不允许碰撞。历史第三方规则不是本候选的运行依赖。
+用户只看设计稿时交校过的整页原图，可按需[原图放映](references/visual-gen.md#整页生图直出)。需 HTML 或可编辑 PPTX 时，等整页稿成立后按[原图与原数还原](references/image-first-release.md#双端还原与对照)。背景图和程序预演各标明用途，均不能充当整页生成稿。
 
-新增经营汇报、密集数据页：按原图设 `visual_evidence_required: true` 与 `visual_evidence_contract`。主体和动作来自结论或原始证据，而非地点联想；明确同一画布的衔接实体、读数净区及不得误用的主体。没有可核场景时取 evidence_only。多组证据共同回答一项决策、且共享分类时，先把它们按对象共行，不同单位各自共尺，观测与情景放在不同区域。用 `scripts/visual_evidence_contract.py` 按源数生成精确共行图，保留整页生图方向，不使用生图近似比例作为正式数据。首稿审查见 `visual_evidence_review`，逐项检查主体、衔接和可核归属。
-
-**能用图就用图。** 用图承担比较、趋势、结构和查数，必要原值、单位与基准直接标在对应位置。仅在图无法清楚承载必读字段或任务需要逐格核查时用表。要讲结构、交接或前后变化时，[按读者的问题取景](references/04-叙事与幽灵稿.md#按读者的问题取景)。正文紧贴证据，解释结果意味着什么。
-
-**PPT 单页最多 8 张图表。** 先保住主图和必要字号，再按[图表数量与密度](references/data-expression.md#密度与统计语义)决定合并、取舍或分页。
-
-**禁止交付整页堆文字、缺少视觉重心的正式 PPT。** 内容页先定一个承载信息的主视觉，用图表讲差距，用结构图讲关系，用实物或图像讲特征。分析正文贴着它解释的证据。大段文字占据主体时，[重画关系和构图](references/04-叙事与幽灵稿.md#长文字页先重画关系)。
-
-**禁止装饰性的小竖条、小横条。** 标题旁、页眉下、KPI 卡和说明框边缘用字重、间距、对齐或整块语义底色建立层级。按[形状职责](references/type-and-shape.md#形状先有职责)保留承担读数、分组或关系的图形。
+只做自读、试算、查数或纯网页演示时可[直接制作 HTML](references/direct-report.md)。用户选定网页作母稿或明确要求先排网页时，按[信息图母稿与可编辑重建](references/infographic-handoff.md)核对原件和读序。只交图、改旧稿、套指定模板和工程试验沿各自入口。
 
 ## 按用途选做法
 
-按表选第一条命中的入口。用户指定的格式、风格、原件和确认点优先。混合稿按页面的主要任务选后两类技法。
+按表选第一条命中的入口。用户指定的格式、风格、原件和确认点优先。同一套稿可以有不同页面职责。下表决定各页怎么讲，双端交付仍沿用上面定好的母稿。
 
 | 当前任务 | 开工的第一步 |
 | --- | --- |
@@ -41,56 +33,38 @@ metadata:
 | 述职数据汇报风、品牌经营成果页 | 按[述职数据汇报风](references/scenes/performance-review.md)，有视觉标杆且要求接近原稿时先量参考，全套用总览与一张密页校准品牌氛围和证据。 |
 | 发布会数据大屏、主舞台报数 | 按[发布会数据大屏先定图形语言](references/scenes/data-analysis.md#发布会数据大屏先定图形语言)，用真实数据把主判断画成远处能读的舞台图形，再沿同一风格做后续证据。 |
 | 现代数据大屏、看板式经营演示 | 按[同一画面组织数据大屏](references/scenes/data-analysis.md#同一画面组织数据大屏)，先把主判断、图表尺度和整页气氛做进同一张难页。 |
-| 经营分析或数据密页 | [让主证据参与整页起稿](references/scenes/data-analysis.md#主证据参与整页起稿)。核对期间、口径、原值和结论，用总览和最难内页一起验证背景色面、主图、字号、业务图形和读序。 |
+| 经营分析或数据密页 | [让主证据参与整页起稿](references/scenes/data-analysis.md#主证据参与整页起稿)。核对期间、口径、原值和结论，有多个指标、排序或目标时，先[确定第一眼该看到的差别](references/image-first-release.md#把读数顺序变成构图)。发生增减相抵、汇总或方案取舍时，先[检查读数与推断](references/image-first-release.md#读数与推断)，把汇总和下一步放在读者能核对的位置。 |
 | 展陈、品牌、产品等视觉主导新稿 | 用[整页视觉设计](references/styles/oil-slide.md#整页流程)定风格与构图。已定的字形、材质、光向和正式上屏文字进入实际生图请求。 |
 | 其他新稿 | 按[场景和页面职责](references/scenario-playbooks.md)选一张代表页，再用共同构图语言组织整套。 |
 
-## 正式新稿先定整页视觉
-
-新做成套正式稿，默认走[整页起稿与生产交接](references/whole-slide-production.md)。先执行[证据定构图](references/whole-slide-production.md#证据定构图rc5)，把真实素材、数值和读者判断写进实际生图请求；把试做和正式交付分开。先把真实结论、图表和构图做到同一张样稿，开场和最难内页都过关再扩套。交 PowerPoint 时沿选中设计稿还原，文字与真实数据用可编辑对象；只改原件指定位置不重做全套。
-
-新做正式稿先按[题材场景与读数区](references/whole-slide-production.md#新稿首视先定题材场景与读数区)把来源可核的现场特征编译进生图请求；适合图表独立承担画面时明确写明理由。
-
-正式新稿按[首稿出图与放行](references/first-draft-visual-review.md)将构图选择、实际请求与看图结果绑定；未通过不批量推广。
-
-正式新稿从[逐项制作动作与入口](references/reference-practice-playbook.md#一条默认路线)接入真正已确认的冻结稿，登记参考与评审策略后再开始出图。已有稿件沿原入口，不追补不存在的审批。
-
-正式视觉起稿先选[整体版式与读序](references/editorial-layout-system.md)：不同阅读任务用不同版式，开场与最密内页一起校准整体性。
-
-经营分析与内部汇报默认按[真实经营汇报正文](references/operating-report-realism.md)整页生图，边缘保留题材辨识与氛围，中央仍是读图净区；画面真实性与数据同时验。用户明确指定风格优先。
-
-有边缘主题的正式 L5 页按[首稿选图、证据与放行](references/visual-evidence-fit.md)记录候选画面、选用理由、主次及每张图的比例验收。正式页用[视觉职责与读序](references/visual-evidence-fit.md#场景主图与器物要共同组成页面)明确第一眼、可见材质、场景与证据的连接，并从实际成图核查执行范围。
-
-Jee Charts 的同尺与直标原则接入 PPT：实际对目标及缺口优先子弹图，轴是否露出由读图需求决定；隐藏刻度不隐藏数据证据。精确同尺长度先登记独立参照与等格落点，实测不合格时重生整页或暂不放行。
-
-经营分析 L5 正文页先过[多图证据审稿](references/l5-evidence-review.md)：逐图做遮图检验，标题只用当页证据，固定图例和决策范围。
-
-有精确数量比较的新稿先核口径再出图；按[首稿全链复核](references/first-draft-full-chain.md)把模型构图和真实数据制图分开，合成后再看整页。
-
-正式首稿先交每页完整生图。按[整页生图放行](references/image-first-release.md)存真实请求和原图，工程校图不当首稿；只在用户确认本套要可编辑后进入还原。
-
-连续 L5 数据汇报先过[内容主线与整页视觉](references/analysis-and-visual-first.md)：在生图前核对逐页论证与贡献口径，给场景、光影和图标分配具体职责，编译进正式首稿请求。不改变整页生图与可编辑还原的审批边界。
-
-新编制的正式经营页先用[证据呈现与场景验收](references/evidence-display-and-scene.md)，登记证据要直标、量测还是表现关系。光线、实物和画面结构要参与同一个阅读任务；只核对数字文字不能放行。
-
-新提案存在会改变范围、策略或交付的未决事项时，在大纲前走 [Grill Me Lite](references/grill-me-lite.md)。依据已读资料逐题只问一项，给推荐与理由。工作台项目用可选 grill_me_lite 队列和决定记录接入；只在用户明确确认简报后再冻结母稿。已明确的简短任务不必启动。正式提案如资料齐全，允许空队列，只确认一次简报。需要追踪交付边界时，把已知对象与排除范围记入 Lite 的 scope；外部改变范围或改写原问题时，旧确认不得沿用。正常润色大纲、讲稿不触发简报重认。
-
-正式汇报、策略提案及多页经营分析在确认简报后，走[大纲推演与提问](references/outline-review.md)：先列事实到决策的主线、逐章承接和逐页证据，再就会改变论证的分歧逐题问，不重问简报。用工作台第二阶段审标题链和证据，单独确认当前大纲后才冻结母稿或开始正式生图。工作台允许用户一次查看并确认多页待确认文案；原通过且未变的页保留记录。批量确认绑定当前清单，尚有文案批注或未确认的简报/大纲时不放行，不能代替画面确认。
-
-正式新稿打开[六段生图 Brief](references/oil-method-integration.md)。以起飞式逐页结论、证据与下页问题作为输入，按场景定一套视觉语言，每页只编一条实际生图请求，先确立真实母图再换镜头。不可跳过既有数据、品牌、审稿和可编辑审批。正式汇报先冻结结论、关键证据、动作与边界，再选画面；可不加场景。任何有定量图元的普通汇报也核原图比例，允许隐藏刻度，不允许省掉共同尺度。
-
 ## 共用制作顺序
 
-1. **定读者任务。** 从[一句话或资料](references/from-brief.md)找出读者需要理解或决定的事。先核关键证据。依据不足时缩小结论，或只追问会改变结果的缺口。新做多页先给[逐页内容稿](references/04-叙事与幽灵稿.md#在对话展示逐页内容稿)。需要分轮审稿时，从母稿阶段就交[同一个工作台](references/proposal-workflow.md#每一轮交用户看什么)，按已有确认或委托推进。
-2. **定整页构思。** 没有指定参照的新稿，先[从题材长出画面](references/design-handbook/aesthetic-direction.md#04-从题材长出有辨识度的画面)，写出一个换题就失去理由的视觉决定，再选风格和媒介。有品牌时先按[品牌调研与提示词约束](references/brand-art-direction.md#接真实品牌先做官网实看和提示词约束)核对身份。方向待定时，用同一份内容出[三种实稿](references/autonomous-style-choice.md#同题三方向首稿)。正式新稿把决定写进[本页视觉构成](references/visual-gen.md#写能画出来的提示词)，生成含字的整页。先按[整页稿校准](references/layout-core.md#先用一张整页稿做构图决定)用封面和最难内页一起定稿。两页锁定同一主体或媒介、光线与色彩职责、标题与正文的字阶；内页换镜头或图形关系，版式随内容变。先把真实最长标题、正文和主图排进同一稿：遮掉标题，主图仍应读出本页关系；缩到半宽，标题、主图、旁证应能依次辨认。再以这张内页作同类页面的母版，不用封面裁一块当素材。数据页由真实图表决定比较关系与空间，保留所需密度和可编辑性。产品发布内页用近景换掉封面全景，保留同一空间与产品身份。把关键动作、结果和状态做到对应实物或界面上；引线核实终点，结果能在屏面直读。若去掉产品图仍能读完同样的信息，重画图文关系，不用色块把图和流程分开。
-3. **做目标格式。** 图片任务交选定成图。需要编辑时建立 [HTML 主稿](references/general-design-pipeline.md#html-主稿与浏览器演示)，按需导出原生 PPTX。用整页影像时，从选定设计提取[同一画面的无字底板](references/visual-gen.md#用选定构图提取无字底板)，接回可编辑正文和图形。已有截图或复杂纹理、密表走[按图还原](references/visual-to-editable.md#原版选图与还原)，按对象说明能否改字、改形状或改数。
-4. **实看再交。** 半宽读出主张和主证据，原尺寸核对字形、读数与口径。已选择的正式标志在实际交付中核对原比例、净空与独立对象。需要逐页审阅时同步交[浏览器工作台](references/proposal-workflow.md#母稿工作台)。可编辑稿在副本实改、保存并重开，正式 PPTX 通过[同版本实渲](references/07-验收与修改.md#正式可编辑-pptx-的实渲验收)后交付。
+**先找到能讲、能看、能核对的主张。** 听众离场后该记住哪一件事？找一个能让人亲眼看见它的场景或数字关系。让构图围绕它展开，工程参数留到还原时。改旧稿从对应步骤接手。
 
-专项按需进入[风格与制作索引](references/framework.md)，涉及编排多种媒体时看[媒体与播放](references/slide-media.md)。按原作对照、比较生图首稿或升级能力时，保留首稿并用[同题与换题](references/benchmark.md#把标杆做法写成可验证的规则)复验。
+1. **用汇报人的话写决定。** 从[原始资料](references/from-brief.md)找出听众要判断什么。核对期间、对象、原值、来源和分母，把观察、推算和行动分开。先写听众一眼能懂的讲法。按需展示[逐页内容稿](references/04-叙事与幽灵稿.md#在对话展示逐页内容稿)，再[核对原题](references/image-first-release.md#从原题逐项核对上屏稿)。需要行动时，沿[执行顺序](references/decision-handoff.md)从第一笔投入倒推。先定对象和前提，再写实际动作和改判依据。图中选中的对象和行动条件用同一视觉记号呼应。
 
-数据密页先渲染真实图表，再围绕图组织整页。可编辑瀑布图用同一数据生成校验预览和原生对象，操作见 references/whole-slide-production.md 的「数据密页」段。
+   多页决策稿按[从主张排到决策](references/scenes/data-analysis.md#从主张排到决策)连读标题，再看[翻页后新增了什么](references/scenes/data-analysis.md#翻页后新增了什么)。前页有问题，翻页就给判断或试法。按[汇报人口吻校对](references/image-first-release.md#汇报人口吻校对)读一遍上屏稿，保留改变选择的限定。读者能说出发生了什么、为什么值得做、何时停止，才进入构图。
 
+   正式提案若有未决的范围或策略问题，按 [Grill Me Lite](references/grill-me-lite.md) 逐项解决。正式汇报、策略提案和多页经营分析按[大纲确认](references/outline-review.md)核实推演与逐章承接。沿用用户已给的授权和确认点。需要分轮审稿时，使用[同一个工作台](references/proposal-workflow.md#每一轮交用户看什么)，分别记录简报、大纲、文案、画面和还原状态。
 
-正负差额的工程校图可用 scripts/report_first_draft.py --engineering-preview，但只在后台验证源值。正式视觉首稿仍逐页整图生图；原生图表只在获准还原或明确技术验证时出件。
+2. **选一个值得看的视角。** 若现场动作能说明矛盾，找能同时看见动作和后果的位置。若差异藏在数字里，用实数想象一整幅信息图，先看形状能否单独解释转折。两者都有时，场景中最自然的方向、边界或空白可以接住数据。把最值得停留的地方留给证据。有取舍时，把[决定和依据](references/image-first-release.md#选择与代价)放在同一眼能看清的位置。用[投屏试读](references/scenes/projected-read.md)检验最容易答错的一问，有抵消或门槛再核[主图与决定](references/scenes/projected-read.md#把会改变决定的关系画出来)。
 
-新做正式图使用编辑式排版：图表和真实素材承载证据，邻近、网格和字阶组织层级；不靠套卡片补画面。细节见 references/whole-slide-production.md。
+   决定视角后才按需要补方法。题材平淡时看[艺术指导](references/design-handbook/aesthetic-direction.md#04-从题材长出有辨识度的画面)，涉及真实品牌先核[原件](references/brand-art-direction.md#接真实品牌先做官网实看和提示词约束)。画面割裂查[整页起稿](references/whole-slide-production.md)与[场景和读数区](references/whole-slide-production.md#新稿首视先定题材场景与读数区)，读序含混查[整体布局](references/editorial-layout-system.md)与[字形间距](references/type-and-shape.md#形状先有职责)，文字密集查[关系和构图](references/04-叙事与幽灵稿.md#长文字页先重画关系)。
+
+3. **用真实内容试最难的一页。** 先核[生产入口](references/reference-practice-playbook.md#一条默认路线)，按[最难页试稿与连续构图](references/image-first-release.md#最难页试稿与连续构图)选择同文案、不同读法的方案。用户已选方向时直接沿用。明确比较多种风格时做[同题多方向](references/autonomous-style-choice.md#同题三方向首稿)。开场和最难页都能在目标距离读出主张、依据与例外，再扩到整套。
+
+   新稿填 `jee_visual_preflight_required` 与 `jee_visual_preflight`，按[预检与实测](references/styles/jee-visual-preflight.md)标出读数区、视觉主体和接合位置。把[取景](references/04-叙事与幽灵稿.md#按读者的问题取景)、[字形和构图](references/visual-gen.md#写能画出来的提示词)写进[实际请求](references/oil-method-integration.md)。现场稿让物件、动作和尺度共同组织画面。整页方案保留完整读序。有精确数字时先确定证据的真实尺度。只有用户点名无字底图或已选整页进入还原，才提取净板。精确比例、数值和官方标识用原数或原件复核。逐张[查看原图](references/first-draft-visual-review.md)，保留实际请求与选稿依据。相邻页可延续材质和字阶，观察距离与证据位置应随任务变化。需要同尺对照时保留相同构图。
+
+4. **还原选中的整图。** 交图片时保留独立原图。需要可编辑稿时从原图提取[无字底板](references/visual-gen.md#用选定构图提取无字底板)，核对无残字后锁定文件。按逐字稿和源数据重建原生文字、表格和图形。原始截图、密表和复杂纹理按[原图还原](references/visual-to-editable.md#原版选图与还原)。标志用原件，核实位置、比例和净空。交浏览器演示时做 [HTML 主稿](references/general-design-pipeline.md#html-主稿与浏览器演示)。
+
+5. **看实际交付。** 在[半宽与原尺寸](references/layout-core.md#先用一张整页稿做构图决定)分别读判断与细节。核实字号、对比、引线终点和标签，强边缘避开读数。可编辑稿先在副本改字改数，保存后重开。正式 PPTX 按[同版本实渲](references/07-验收与修改.md#正式可编辑-pptx-的实渲验收)核验。逐页审阅时同步[工作台](references/proposal-workflow.md#母稿工作台)。逐项说明哪些对象可编辑、哪些依赖重绘、哪些尚未验证。
+
+## 图表页的制作与复验
+
+- **选图。** 用[主图与局部直标](references/scenes/chart-integration.md)回答比较、趋势、结构或去留问题。表格用于逐格查账。实际对目标可用子弹图，隐藏刻度时保留直接读数与基准。按[图表密度](references/data-expression.md#密度与统计语义)保住主图和必要字号，把要一起比较的对象留在同一视野。先按最终读距试排最小标签，再收放场景和标题。
+- **构图。** 按[证据定构图](references/whole-slide-production.md#证据定构图rc5)，在 `jee_visual_preflight.quantitative` 填关系、主图形、强调对象与尺度。让核心差异带着视线走。主图能独立支撑判断时用 `evidence_only`。有场景时让[现场与证据](references/operating-report-realism.md)共用连续画幅，图中动作随数据问题而变。
+- **核数。** 经营与密集数据页按[证据呈现](references/evidence-display-and-scene.md)设 `visual_evidence_required: true` 与 `visual_evidence_contract`。共享分类的证据按对象共行，逐期查数选 `period_columns`，比较位置选 `bound`，不同量纲各自共尺，分母留本行。按[分项变化和原值](references/scenes/chart-integration.md#用同一指标解释总量变化)核对差额。运行 `scripts/visual_evidence_contract.py` 生成源值参照并查看 `visual_evidence_review`。新数据页设置 `jee_readability_required`，按[场景与图表规则](references/styles/jee-scene-chart-standard.md)复查标签和轴标。
+- **实测。** 先看[整图与原值](references/first-draft-full-chain.md)，再量测正式图形的位置与尺度。工程校样按[共行图与实渲验证](references/scenes/chart-integration.md#共行图与实渲验证)复算，正负差额可用 `scripts/report_first_draft.py --engineering-preview`。校样不能代替整页首稿。按[原生条形与柱形](references/image-first-release.md#原生条形图和柱形图的试改)验工作簿、缓存和实际长度。比较连续变化或构成、要还原为可改图表时，按[折线和圆环的原生还原](references/native-story-charts.md)绑定源值、直标和编辑复验。
+- **高密度阅读稿。** 先定[连续页主线](references/analysis-and-visual-first.md)。L5 先问标题在跟谁比。让主图直接画出这项差别。对象相同就[共行比较](references/l5-evidence-review.md)，遮住某列后仍能回答同一个问题，便把它降级或移走。有边缘主题时登记[选图与占比](references/visual-evidence-fit.md)，检查[场景与主图的关系](references/visual-evidence-fit.md#场景主图与器物要共同组成页面)。瀑布图用同一数据生成校验预览和原生对象，见[整页生产](references/whole-slide-production.md)。
+
+根据审美反馈回改时保留原稿，做[同尺对照](references/scenes/projected-read.md#用一个变量验证审美意见)。专项查[风格与制作](references/framework.md)及[媒体与播放](references/slide-media.md)。比较首稿或升级能力时保留首稿，用[同题与换题](references/benchmark.md#把标杆做法写成可验证的规则)复验。[审美单独打分](references/benchmark.md#满分-10-怎么评)，独立报告技术结果、审美判断和用户确认状态。

@@ -13,6 +13,30 @@ def make():
     return b
 
 class VisualEvidenceFitTests(unittest.TestCase):
+    def test_one_integrated_figure(self):
+        from l5_evidence import compile_l5
+        data={"policy":"l5_evidence_v1","panels":[dict(id="capacity",role="baseline",form="bar",
+             question="Which routes miss plan?",loss="size of the shortfall",metric="available hours",
+             source="routes.csv",basis="same week",unit="h",read_task="actual_vs_target_gap",direct_gap=True)],
+             "claims":[dict(clause="低于计划",kind="gap",panels=["capacity"])]}
+        def col(a,b):return {"unit":"h","values":{"E":a,"W":b}}
+        data["shared_rows"]={"subjects":["W","E"],"lead":"capacity","focus":"差额","difference":["实际","计划"],
+            "fields":{"实际":col(12,8),"计划":col(10,11),"差额":col(2,-3)}}
+        b={"on_slide":["西线低于计划"],"l5_evidence":data}
+        result=compile_l5(b)
+        self.assertIn("以「差额」组织主图",result)
+        self.assertIn("W、E",result)
+        for change in ({"subjects":["E","E"]},{"subjects":["E","Z"]},{"focus":"增长"},
+                       {"lead":"invented"},{"difference":["计划","实际"]},{"difference":None},
+                       {"fields":{"实际":col(12,8),"计划":col(10,11)}}):
+            edited=copy.deepcopy(b)
+            edited["l5_evidence"]["shared_rows"].update(change)
+            with self.assertRaises(ValueError):compile_l5(edited)
+        for change in ({"unit":"km"},{"values":{"E":2}},{"values":{"E":-3,"W":2}},{"values":{"E":float("nan"),"W":2}}):
+            edited=copy.deepcopy(b)
+            edited["l5_evidence"]["shared_rows"]["fields"]["差额"].update(change)
+            with self.assertRaises(ValueError):compile_l5(edited)
+        with self.assertRaises(ValueError):compile_l5({**b,"on_slide":[]})
     def test_selection_keeps_only_winner(self):
         s=compact_layout_direction(make())
         self.assertIn("returns shelf",s)

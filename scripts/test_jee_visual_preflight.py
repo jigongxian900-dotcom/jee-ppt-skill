@@ -9,6 +9,19 @@ def fake():
  o={"scene_edges":[],"seam_observed":"地面延展","source_scale_verified":True,"label_to_mark_verified":True,"observed":{"measure":{"box":[.12,.53,.25,.24],"foreground_rgb":[24,32,29],"background_rgb":[[240,241,242],[245,245,245],[246,245,247]]}}}
  return b,{"jee_visual_regions":o}
 class VisualPreflightTests(unittest.TestCase):
+ def test_grouping_in_actual_prompt_for_training_and_participation(self):
+  from compile_slide_prompt import compile_prompt
+  b,_=fake()
+  b["jee_visual_preflight"].pop("quantitative")
+  b.update(style="编辑排版",scene="培训签到簿",takeaway="满足两项条件可结业",reading="条件再到结果",
+           on_slide=["实习 20 小时","出勤率达到 90% 且实习达标，方可结业"])
+  prompt=compile_prompt(b)
+  self.assertIn("按字形边缘留小空隙",prompt)
+  self.assertIn("多个门槛同级近排",prompt)
+  self.assertIn("条件与背景说明分层",prompt)
+  self.assertTrue(prompt.rstrip().endswith("\n".join(b["on_slide"])))
+  b["on_slide"]=["提交作品或参加展示"]
+  self.assertNotIn("紧随的单位",compile_prompt(b))
  def test_valid(self):
   b,r=fake();self.assertIn("检查门口",clause(b));inspect(b,r)
  def test_protect_photo_boundary(self):
@@ -29,4 +42,3 @@ class VisualPreflightTests(unittest.TestCase):
   self.assertIn('text-anchor="end"',x);self.assertIn('>85%<',x)
   self.assertIn('35',x)
 if __name__=="__main__":unittest.main()
-

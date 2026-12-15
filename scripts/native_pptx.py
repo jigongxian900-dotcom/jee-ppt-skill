@@ -573,6 +573,8 @@ def build(deck,output):
     from design_composition import expand_design
     deck=expand_design(deck)
     prs=Presentation();w,h=deck['size'];prs.slide_width=I(w);prs.slide_height=I(h)
+    if deck.get("reconstruction_lock_sha256"):
+        prs.core_properties.identifier = deck["reconstruction_lock_sha256"]
     if 'office_theme' in deck:
         from office_theme import apply_office_theme
         apply_office_theme(prs, deck['office_theme'])
@@ -647,14 +649,3 @@ def main():
     if layers['status']=='fail':raise ValueError('Saved layer contract failed: '+json.dumps(layers['findings'],ensure_ascii=False))
     print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()
-
-
-
-
-
-
-
-
-
-
-

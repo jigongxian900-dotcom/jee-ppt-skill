@@ -58,11 +58,38 @@ class PreserveCacheTests(unittest.TestCase):
             def deny_temporary(path,*args,**kwargs):
                 if Path(path).name.startswith('.out-'):raise PermissionError('injected cleanup denial')
                 return original(path,*args,**kwargs)
-            with patch('chart_bindings.os.unlink',side_effect=deny_temporary):
+            # Isolate cleanup from platform-specific publishing. Simulate an accepted
+            # link that leaves the temporary name present, even on restricted Windows.
+            def leave_temp(path, target):
+                with Path(target).open("xb") as output:
+                    output.write(Path(path).read_bytes())
+            with patch('chart_bindings.os.link',side_effect=leave_temp), patch('chart_bindings.os.unlink',side_effect=deny_temporary):
                 result=refresh_pptx(src,out=out,preserve_chart_style=True)
             self.assertEqual(result['status'],'pass');self.assertTrue(out.exists())
             self.assertEqual(result['warnings'][0]['code'],'temporary_cleanup_failed')
             Presentation(out)
+
+    @unittest.skipUnless(os.name == "nt", "Windows-only no-clobber rename")
+    def test_windows_link_denial_keeps_existing_output_created_during_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = self.make(tmp)
+            original = src.read_bytes()
+            out = Path(tmp) / "new.pptx"
+            denied = PermissionError("Hard link denied")
+            denied.winerror = 5
+            def conflict(path, target):
+                target.write_bytes(b"concurrent output")
+                raise denied
+            with patch("chart_bindings.os.link", side_effect=conflict):
+                with self.assertRaisesRegex(BindingError, "without overwriting"):
+                    refresh_pptx(src, out=out)
+            self.assertEqual(out.read_bytes(), b"concurrent output")
+            self.assertEqual(src.read_bytes(), original)
+            self.assertFalse(list(Path(tmp).glob(".new-*.pptx")))
+            with patch("chart_bindings.os.link", side_effect=denied):
+                result = refresh_pptx(src, preserve_chart_style=True)
+            self.assertEqual(result["warnings"], [])
+            Presentation(result["output"])
 
     def test_point_metadata_and_sparse_values(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -95,5 +122,3 @@ class PreserveCacheTests(unittest.TestCase):
             self.assertEqual(list(Path(tmp).glob('.out-*.pptx')),[])
 
 if __name__=='__main__':unittest.main()
-
-

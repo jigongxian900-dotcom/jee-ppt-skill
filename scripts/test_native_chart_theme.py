@@ -52,6 +52,20 @@ class ThemeTests(unittest.TestCase):
   with patch.object(m.os,'link',side_effect=OSError('no hardlinks')):
    with self.assertRaises(OSError):m.style_native_charts(self.src,self.out)
   self.no_artifact()
+ @unittest.skipUnless(m.os.name=='nt','Windows no-clobber rename')
+ def test_windows_denied_link_publishes_verified_file(self):
+  err=PermissionError('no hardlinks');err.winerror=5
+  with patch.object(m.os,'link',side_effect=err):r=m.style_native_charts(self.src,self.out)
+  self.assertEqual(m.hashlib.sha256(self.out.read_bytes()).hexdigest(),r['output_sha256'])
+  self.assertFalse(r['warnings']);self.assertFalse(list(self.dir.glob('.native-chart-theme-*')))
+ @unittest.skipUnless(m.os.name=='nt','Windows no-clobber rename')
+ def test_windows_rename_preserves_competing_output(self):
+  def race(src,dst):
+   Path(dst).write_bytes(b'RIVAL');err=PermissionError('denied');err.winerror=5;raise err
+  with patch.object(m.os,'link',side_effect=race):
+   with self.assertRaises(FileExistsError):m.style_native_charts(self.src,self.out)
+  self.assertEqual(self.out.read_bytes(),b'RIVAL')
+  self.assertFalse(list(self.dir.glob('.native-chart-theme-*')))
  def test_competing_publisher_not_overwritten(self):
   def race(src,dst):Path(dst).write_bytes(b'OTHER');raise FileExistsError('race')
   with patch.object(m.os,'link',side_effect=race):
@@ -80,5 +94,3 @@ class ThemeTests(unittest.TestCase):
   code="import sys;import native_chart_theme as m;from unittest.mock import patch;orig=m._style_chart\ndef bad(raw,*args):\n r=m._parse(orig(raw,*args));r.xpath('//c:numRef//c:v',namespaces=m.N)[0].text='999';return m.E.tostring(r)\nwith patch.object(m,'_style_chart',side_effect=bad):\n try:m.style_native_charts(sys.argv[2],sys.argv[3])\n except m.ThemeError:sys.exit(0)\n sys.exit(7)"
   r=subprocess.run([sys.executable,'-O','-c',code,str(P),str(self.src),str(self.out)],capture_output=True,text=True,cwd=P);self.assertEqual(r.returncode,0,r.stderr);self.no_artifact()
 if __name__=='__main__':unittest.main()
-
-

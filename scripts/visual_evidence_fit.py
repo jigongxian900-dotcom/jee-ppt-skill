@@ -30,6 +30,8 @@ def design_contract(brief):
     supports=spec.get("support_panels")
     if ids:
         need(label(lead) and lead in ids and isinstance(supports,list) and all(label(x) for x in supports),"select the primary evidence on this page")
+        if "shared_rows" in l5:
+            need(isinstance(l5["shared_rows"],dict) and lead==l5["shared_rows"].get("lead"),"shared rows disagree with the selected lead")
         need(lead not in supports and set(supports)==ids-{lead} and len(supports)==len(ids)-1,"all remaining evidence must have a unique supporting role")
     required=spec.get("required_copy",[])
     need(isinstance(required,list) and all(label(x) and x in brief.get("on_slide",[]) for x in required),"keep crucial scope and actions in exact visible copy")
@@ -54,7 +56,7 @@ def compact_layout_direction(brief):
     # Never reproduce rejected alternatives, process metadata, or the score on screen.
     return (
         "这是一张真实可开会的经营正文。画到成稿，不是海报或样机。"
-        "先排结论与证据，看一主两辅；主证据给连续版心，旁证用较轻字阶，动作贴着相关证据。"
+        "先给主图留一块连续的读数区。让题字或实物的一处边缘引向关键差别，动作贴近触发它的读数。"
         "仅画冻结的上屏文案，现场气氛不冒充业务事实。边缘素材不盖坐标、数值、轴或小字。"
         f"选择的题材线索：{chosen['subject']}。具体取景：{chosen['crop']}。"
         f"画面作用：{chosen['benefit']}。"

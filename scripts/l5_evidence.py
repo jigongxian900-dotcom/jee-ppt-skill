@@ -7,7 +7,7 @@ ROLE = {"trend", "baseline", "share", "attribution", "cohort", "risk", "scenario
 CHART_TASKS = {"actual_vs_target_gap": {"bullet","bar"}, "period_amount": {"bar"}, "time_path": {"line","dot"}, "two_peer_values": {"dumbbell","bar","dot"}}
 FORMS = {"line", "bar", "dot", "scatter", "waterfall", "dumbbell", "heatmap", "matrix", "diagram", "stacked_bar", "bullet"}
 # Claim semantics deliberately separate current composition from contribution to change.
-SUPPORT = {"growth":{"trend","baseline","attribution"}, "driver":{"attribution","relationship"},
+SUPPORT = {"gap":{"baseline","capacity","risk"},"growth":{"trend","baseline","attribution"}, "driver":{"attribution","relationship"},
            "share":{"share"}, "risk":{"risk","capacity","scenario"}, "choice":{"scenario","risk","capacity"}}
 OPS = {"<":lambda a,b:a<b, "<=":lambda a,b:a<=b, ">":lambda a,b:a>b, ">=":lambda a,b:a>=b}
 
@@ -24,11 +24,44 @@ def number(v):
 def compact(v):
     return "".join(v.split()).casefold()
 
+def shared_rows(spec, panels):
+    """One physical figure can encode several readings for every subject."""
+    group=spec.get("shared_rows")
+    if "shared_rows" not in spec:
+        return None
+    need(isinstance(group,dict),"shared_rows must be a mapping")
+    by_id={p["id"]:p for p in panels}
+    lead=group.get("lead")
+    need(label(lead) and lead in by_id and by_id[lead]["form"]!="diagram","name the quantitative lead")
+    subjects=group.get("subjects")
+    need(isinstance(subjects,list) and len(subjects)>=2 and all(map(label,subjects)) and
+         len(set(map(compact,subjects)))==len(subjects),"need distinct subjects in reading order")
+    fields=group.get("fields")
+    need(isinstance(fields,dict) and len(fields)>=3 and all(map(label,fields)) and
+         len(set(map(compact,fields)))==len(fields),"need distinct comparison fields")
+    for name,col in fields.items():
+        need(isinstance(col,dict) and label(col.get("unit")),"field needs a unit: "+name)
+        values=col.get("values")
+        need(isinstance(values,dict) and set(values)==set(subjects) and all(number(v) for v in values.values()),
+             "readings must match subjects by name: "+name)
+    focus=group.get("focus")
+    need(label(focus) and focus in fields,"focus needs a visible field")
+    pair=group.get("difference")
+    if "difference" in group or by_id[lead].get("read_task")=="actual_vs_target_gap":
+        need(isinstance(pair,list) and len(pair)==2 and all(label(k) and k in fields for k in pair)
+             and len({*pair,focus})==3,"declare actual and reference fields for the difference")
+        a,b=pair
+        need(len({fields[k]["unit"] for k in (a,b,focus)})==1,"difference needs common units")
+        x,y,d=(fields[k]["values"] for k in (a,b,focus))
+        for s in subjects:
+            need(math.isclose(x[s]-y[s],d[s],abs_tol=1e-9,rel_tol=1e-12),"wrong focal difference for "+s)
+    return group
+
 def check_plan(spec, screen):
     need(isinstance(spec,dict) and spec.get("policy")==POLICY,"unknown or malformed plan")
-    need(isinstance(screen,list) and all(label(x) for x in screen),"missing frozen on-screen copy")
+    need(isinstance(screen,list) and screen and all(label(x) for x in screen),"missing frozen on-screen copy")
     panels=spec.get("panels")
-    need(isinstance(panels,list) and 3<=len(panels)<=8,"3–8 actual evidence graphics needed")
+    need(isinstance(panels,list) and panels and (len(panels)>=3 or "shared_rows" in spec),"declare shared rows or distinct actual evidence")
     ids={}; fingerprints=set(); questions=set(); losses=set()
     contract=spec.get("encoding",{})
     need(isinstance(contract,dict),"encoding map must be an object")
@@ -55,6 +88,7 @@ def check_plan(spec, screen):
         for d,m in local_encoding.items():
             need(d in contract and isinstance(m,dict) and m and all(k in contract[d] and contract[d][k]==v for k,v in m.items()),"panel legend drifts from deck encoding")
         ids[pid]=p; fingerprints.add(fp); questions.add(compact(p["question"])); losses.add(compact(p["loss"]))
+    shared_rows(spec,panels)
     claims=spec.get("claims")
     need(isinstance(claims,list) and claims,"declare evidence for every substantive title clause")
     for claim in claims:
@@ -85,6 +119,16 @@ def compile_l5(brief):
         return ""
     panels=check_plan(spec,brief.get("on_slide"))
     rows=["【L5证据与读图合同】只画本页真正回答不同问题的图；素材、图标、数值卡不计证据。"]
+    if group:=spec.get("shared_rows"):
+        lead=group["lead"]
+        fields=group["fields"]
+        focus=group["focus"]
+        rows.append(f"以「{focus}」组织主图 {lead}。对象只排一次，同一行读完相关数值与例外。"
+                    "让题字、主图与结论顺着这组差异展开。场景退到读数之外，空白留给比较。")
+        if pair:=group.get("difference"):
+            rows.append(f"主图的差额按「{pair[0]}」减「{pair[1]}」计算，正负共用零线。")
+        rows.append("共行顺序（仅排版）："+"、".join(group["subjects"])+"。"
+                    "字段与单位："+"，".join(f"{k}（{col['unit']}）" for k,col in fields.items())+"。")
     for p in panels:
         rows.append(f"{p['id']}｜{p['form']}｜{p['question']}｜单位：{p['unit']}；口径：{p['basis']}。遮住即失去：{p['loss']}。")
     rows.extend(f"标题「{c['clause']}」只由本页 {'、'.join(c['panels'])} 证明。" for c in spec["claims"])

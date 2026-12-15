@@ -79,8 +79,11 @@ def report_plan(brief):
     action=p.get("action")
     require(p.get("role") in ("decision","explanation"),"declare whether this page asks for a decision")
     if p["role"]=="decision":
-        require(words(action) and action in copy and words(p.get("boundary")) and p["boundary"] in copy,
-                "decision page must state what to do and what it does not authorize in frozen copy")
+        require(words(action) and action in copy, "decision page must state its action")
+        # A restriction comes from the commission, never from a stock disclaimer.
+        if p.get("boundary_required") or p.get("boundary") is not None:
+            require(words(p.get("boundary")) and p["boundary"] in copy,
+                    "state the supplied limit and what the action does not authorize in frozen copy")
     else:
         require(action is None and p.get("boundary") is None,"explanation page must not invent a decision or mandate")
     mode=p.get("visual_role")
@@ -126,7 +129,8 @@ def report_direction(brief):
     p=report_plan(brief)
     if p is None:return ""
     body="；".join(f"「{r['copy']}」回答：{r['job']}" for r in p["evidence"])
-    decision=(f"同页写清动作「{p['action']}」以及边界「{p['boundary']}」。" if p["role"]=="decision"
+    limit = f"实际条件随动作排出「{p['boundary']}」。" if p.get("boundary") else ""
+    decision=(f"点明行动「{p['action']}」。"+limit if p["role"]=="decision"
               else "本页只解释当前判断，不强加动作；沿用已定跨页问题。")
     role={"none":"不画场景、人物、装饰图或道具，版面由证据组织。",
           "context":"可保留次要场景帮助读者认出场合，不占用证据位置，可移除。",
@@ -166,8 +170,9 @@ def inspect_report(brief, review):
     for k in ("encoding","visual_role"):
         require(rec.get(k)==p[k],"render changed planned "+k+"; recompile or rework, do not waive")
     if p["role"]=="decision":
-        require(words(rec.get("action_anchor")) and words(rec.get("boundary_anchor")),
-                "locate actual visible decision and boundary")
+        require(words(rec.get("action_anchor")), "locate actual visible decision")
+        if p.get("boundary"):
+            require(words(rec.get("boundary_anchor")), "locate actual visible decision and boundary")
     require(words(rec.get("reading_observation")),"record how a reader reaches the decision or explanation")
     if p.get("scene_integration"):
         scene=rec.get("scene_integration_review")
@@ -220,8 +225,64 @@ def profile(brief, deck_style=None, *, style_only=False):
         require(hand.get("phase")=="anchor" and deck_style is None,"anchor must be generated without a derived deck-style file")
     return x,hand,style
 
+def _live_page(b, sections, audience=None, handoff=None, palette=None):
+    """Express the reading task and art direction once. Keep source geometry,
+    identity constraints and any specialist evidence modules intact."""
+    cast = b["jee_visual_preflight"]
+    refs, page, layout, mood = [], [], [], []
+    for section in sections:
+        tag, _, body = section.partition("\n")
+        if tag in ("【参考图分工】","【真实品牌身份】") or tag.startswith("Verified brand-reference plan"):
+            refs.append(section)
+        elif tag == "【整套画风】":
+            mood.append(body)
+        elif tag == "【构图、净区和证据预检】":
+            # Boxes still drive validation and measurement, not art direction.
+            layout.extend(row for row in body.splitlines() if not row.startswith(("净区在画幅内锁定","画面要讲清","主体动作：")))
+        elif tag in ("【构图与读序】","【本页视觉构成】"):
+            layout.append(body)
+        elif tag.startswith(("输出一张","【风格优先级","【本页要说","【内容到画面的交接","【全幅场景与可编辑前景",
+                             "【画面完成要求","【逐字上屏文字","【编辑式排版与整页审查")):
+            continue
+        else:
+            page.append(section)
+    view = ((audience["audience"]+"，"+audience["viewing_context"]) if audience else b.get("viewing_context","现场演示"))
+    subject = (audience["physical_subject"]+"，"+audience["visible_action"]+"。让观众看清"+audience["proof_relation"]
+               if audience else cast.get("action_object",cast["evidence_job"]))
+    shot = handoff["shot_description"] if handoff else cast.get("camera","正面读图")
+    focus = "输出一张 "+b.get("aspect","16:9")+" 满版演示页。"+view+"。"+b["takeaway"]
+    if palette:
+        mood = ["。".join(palette[k].rstrip("。") for k in STYLE_KEYS)+"。"]
+        layout.insert(0,audience["quiet_zone"])
+    page[:0]=[focus,shot+"。"+subject+"。","主画面与动作："+b["scene"]]
+    if cast.get("natural_seam"):
+        page.append(cast["natural_seam"])
+    ref = refs or ["本页从题材取景，按约定媒介原创。"]
+    # An action can be visible without explaining the decision it supports.
+    # Keep that relationship in the art direction, never in the printed copy.
+    evidence = cast["evidence_job"].strip()
+    if not audience and evidence not in (subject, b["takeaway"], b["scene"]):
+        page.append("用画面讲清（说明不上屏）：" + evidence)
+    roles = {region["role"] for region in cast.get("regions", [])}
+    if cast.get("quantitative") or b.get("chart") or "chart" in roles:
+        layout.append("让关键差异在主图内可见，名称与读数就近对应。数量和比例按已核准的图稿，不自行增补。")
+    elif "table" in roles:
+        layout.append("让对象名和比较项相接，对应项沿同一方向排齐。")
+    else:
+        layout.append("让物件、动作与字形共同解释主张。只呈现本页给出的关系。")
+    def text(rows):
+        return "\n".join(dict.fromkeys(rows)).replace("【","〔").replace("】","〕")
+    copy="只排以下文案，每条排一次。\n"+"\n".join(b["on_slide"])
+    items=[text(ref),text(mood),text(page),text(layout),copy,BASELINE.read_text(encoding="utf-8-sig").strip()]
+    # Existing lightweight consumers read literal copy through EOF.
+    order=(0,1,2,3,4,5) if audience else (0,1,2,3,5,4)
+    return "\n\n".join(f"【{TITLES[i]}】\n{items[i]}" for i in order)+"\n"
+
+
 def pack(brief, sections, deck_style=None, style_only=False):
     x,h,dna=profile(brief,deck_style,style_only=style_only)
+    if brief.get("visual_prompt_profile")==POLICY and x["scenario"]=="live" and brief.get("jee_visual_preflight"):
+        return _live_page(brief,sections,x,h,dna)
     pre=[]; refs=[]; layout=[]
     for t in sections:
         if t.startswith(("【构图与读序】","【画面完成要求】","【本页视觉构成】","【编辑式排版","【全幅场景")):
@@ -288,11 +349,28 @@ def verify_record(record, compiled_prompt, brief, page, pages, *, required=None,
     require(meta==metadata(brief,deck_style),"prompt profile changed after compilation")
     from jee_composition_policy import clause
     from jee_visual_preflight import clause as preflight_clause
+    live = declared==POLICY and brief["oil_brief"]["scenario"]=="live" and brief.get("jee_visual_preflight")
     if zones := preflight_clause(brief):
-        require(zones.replace('【','〔').replace('】','〕') in compiled_prompt, 'missing protected layout plan')
+        if live:
+            # Check exactly the public-facing projection. Geometry and the scene
+            # remain validated against the brief, never sent as removal instructions.
+            expected = _live_page(brief,[zones],brief["oil_brief"],brief["production_handoff"],profile(brief,deck_style)[2])
+            def blocks(text):
+                return dict(re.findall(r"^【([^】]+)】\n(.*?)(?=\n\n【|\Z)",text,re.M|re.S))
+            want,got=blocks(expected),blocks(compiled_prompt)
+            require(all(got[k]==want[k] for k in (TITLES[1], TITLES[4])), "live style or on-slide copy changed")
+            for k in (TITLES[2],TITLES[3]):
+                require(all(line in got[k].splitlines() for line in want[k].splitlines() if line),
+                        "missing live scene, reading cue or protected scale")
+            if "prompt_sha256" in record:
+                require(sha256(compiled_prompt.encode("utf8")).hexdigest()==record["prompt_sha256"],
+                        "changed live prompt after compilation")
+        else:
+            require(zones.replace('【','〔').replace('】','〕') in compiled_prompt, 'missing protected layout plan')
     if design := clause(brief):
         require(design.replace('【','〔').replace('】','〕') in compiled_prompt, 'missing Jee composition direction')
-    require(RELATION_RULE in compiled_prompt,"missing frozen visual relation guard")
+    if not live:
+        require(RELATION_RULE in compiled_prompt,"missing frozen visual relation guard")
     from visual_evidence_contract import direction as visual_evidence_direction
     if design := visual_evidence_direction(brief):
         require(design.replace("【","〔").replace("】","〕") in compiled_prompt,"compiled prompt omitted visual evidence contract")
@@ -300,9 +378,10 @@ def verify_record(record, compiled_prompt, brief, page, pages, *, required=None,
         require(proof in compiled_prompt,"actual prompt omitted the frozen report direction")
     x=brief["oil_brief"]; h=brief["production_handoff"]
     _,_,style=profile(brief,deck_style)
-    require("【整套风格】\n"+"；".join(style[k] for k in STYLE_KEYS) in compiled_prompt,"actual style wording is not the frozen set")
-    require("【逐字上屏文字】\n逐条原样排一次，不将制作说明排到页面。\n"+"\n".join(brief["on_slide"]) in compiled_prompt,
-            "prompt no longer matches frozen on-slide copy")
+    if not live:
+        require("【整套风格】\n"+"；".join(style[k] for k in STYLE_KEYS) in compiled_prompt,"actual style wording is not the frozen set")
+        require("【逐字上屏文字】\n逐条原样排一次，不将制作说明排到页面。\n"+"\n".join(brief["on_slide"]) in compiled_prompt,
+                "prompt no longer matches frozen on-slide copy")
     sid=page.get("slide_id")
     require(meta.get("slide_id")==sid==x["slide_id"] and meta.get("phase")==h["phase"] and
             meta.get("shot_kind")==h["shot_kind"] and meta.get("scenario")==x["scenario"],"prompt record does not describe this approved slide")

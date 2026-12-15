@@ -1,6 +1,6 @@
 # 安装 jee-ppt
 
-当前主分支为 jee-ppt v0.101.15。将仓库根目录装到 Agent 支持的 Skill 目录，目录名用 jee-ppt。
+当前为 [Jee PPT 0.119.2-public.1](PUBLIC-RELEASE.md) 公开发行版。将仓库根目录装到 Agent 支持的 Skill 目录，目录名用 jee-ppt。
 
     git clone https://github.com/jigongxian900-dotcom/jee-ppt-skill.git jee-ppt
 
@@ -31,3 +31,5 @@ python scripts/build.py examples/general-transfer/input.json --out output --pptx
 四页示例在 Windows 上验证。正式验收时在使用者的 PowerPoint 中复核字体、裁切和编辑效果。本地导出无需图片服务。若主动选择第三方图片服务，该服务接收图片提示词。
 
 早期版本可从 [v0.34.9 快照](https://github.com/jigongxian900-dotcom/jee-ppt-skill/releases/tag/v0.34.9-snapshot.20261113) 获取。
+
+可选的浏览器排版检查需要 Node.js、Playwright 和本地 Chromium。只对可信的本地文件运行。使用已有浏览器时，设置 CHROMIUM_PATH 为浏览器程序路径；未安装可选项不影响离线示例构建。

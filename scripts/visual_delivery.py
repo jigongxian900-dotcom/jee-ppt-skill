@@ -1,6 +1,7 @@
 """Bind review to the current generation and actual artifact bytes; not a taste judge."""
 import argparse,hashlib,json
 from pathlib import Path
+from zipfile import BadZipFile
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def inspect(root,evidence=None,*,current_source=None,current_workflow=None):
@@ -12,7 +13,7 @@ def inspect(root,evidence=None,*,current_source=None,current_workflow=None):
   except (ValueError, OSError, AttributeError):
    pass
  if not evidence:return {'status':'draft_unreviewed','errors':['Actual-image review is missing.'],'aesthetic_acceptance':'not_inferred'}
- root=Path(root);errors=[]
+ root=Path(root);errors=[];reconstruction=None
  try:
   e=json.loads(Path(evidence).read_text(encoding='utf-8-sig'))
   prod=json.loads((root/'production.json').read_text(encoding='utf-8-sig'))
@@ -47,8 +48,25 @@ def inspect(root,evidence=None,*,current_source=None,current_workflow=None):
     if not isinstance(r.get(k),str) or not r[k].strip():errors.append(f'Page {i}: {k} observation missing.')
    if r.get('unresolved_defects')!=[]:errors.append(f'Page {i}: unresolved defects or missing defect list.')
   if not isinstance(e.get('reviewer'),str) or not e['reviewer'].strip():errors.append('Reviewer identity missing.')
- except (OSError,ValueError,TypeError,AttributeError,KeyError) as exc:errors.append('Invalid or missing review artifact: '+str(exc))
- return {'status':'blocked' if errors else 'review_evidence_bound','errors':errors,'aesthetic_acceptance':'not_inferred','limits':['Checks current-generation artifact identity and review coverage, not truthful observations, taste, factual accuracy, or user acceptance.']}
+  if formal and current_workflow and not errors:
+   raw=Path(current_workflow).read_text(encoding='utf-8-sig')
+   # Older deliveries can carry an opaque workbench revision instead of a JSON project.
+   project=json.loads(raw) if raw.lstrip().startswith('{') else {}
+   if project.get('image_first_policy') or project.get('reconstruction_lock'):
+    from first_draft_review import _artifact
+    from reconstruction_evidence import experiment,verify_project_lock,load
+    from image_first_gate import validate_native_handoff
+    base=Path(current_workflow).resolve().parent
+    validate_native_handoff(project,base)
+    verify_project_lock(project,base,load(Path(current_source)))
+    check,_=_artifact(base,e.get('reconstruction_check'))
+    reconstruction=experiment(check,formal={
+      'lock':project['reconstruction_lock']['sha256'],'pptx':current,
+      'renders':[manifest['render_hashes'][str(i)] for i in range(1,n+1)]})
+    if reconstruction['aesthetic']['target_met'] is False:
+     errors.append('Separate aesthetic target unmet on one or more pages.')
+ except (OSError,ValueError,TypeError,AttributeError,KeyError,IndexError,BadZipFile) as exc:errors.append('Invalid or missing review artifact: '+str(exc))
+ return {'status':'blocked' if errors else 'review_evidence_bound','errors':errors,'reconstruction':reconstruction,'aesthetic_acceptance':'not_inferred','limits':['Checks current-generation artifact identity and review coverage, not truthful observations, taste, factual accuracy, or user acceptance.']}
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='Existing production directory.')
