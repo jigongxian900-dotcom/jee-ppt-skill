@@ -114,3 +114,4 @@ body.night{--ink:#0a1632;--hot:#3247c3;--paper:#f1f5f9;--rule:#c4cfdf;--muted:#3
 
 .family{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;width:min(92%,1480px);margin:auto;gap:17px 48px;padding:30px 0 45px;font-size:14px}.family b{font-family:Georgia,serif;font-size:17px}.family div{display:flex;align-items:center;gap:13px}.family a{color:var(--muted)}.family a:hover{color:var(--hot)}@media(max-width:420px){.family{font-size:12px}.family b{font-size:15px}}
 @media(max-width:510px){header nav a[href="../"]{display:none}}
+.license-links{width:min(92%,1480px);margin:auto;padding:19px 0 34px;border-top:1px solid var(--rule);display:flex;gap:6px 18px;align-items:baseline;flex-wrap:wrap;color:var(--muted);font:13px/1.7 Arial,"PingFang SC","Microsoft YaHei",sans-serif}.license-links a{color:var(--ink)}@media(max-width:540px){.license-links{gap:6px 14px}.license-links span{width:100%}}

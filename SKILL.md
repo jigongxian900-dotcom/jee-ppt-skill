@@ -1,5 +1,6 @@
 ---
 name: jee-ppt
+license: PolyForm-Noncommercial-1.0.0
 description: "当用户制作、修改、复刻、审阅或演练演示文稿、课件、图文，或要求用 Jee 制作可传阅的 HTML 报告时使用。核实证据、组织叙事、设计画面和图表，交付可编辑 PPTX、HTML、PDF 或图片。不要用于单独取数、单张图表、持续监控看板、论文审读或品牌全案。"
 metadata:
   keywords:
@@ -10,6 +11,8 @@ metadata:
 ---
 
 # jee-ppt
+
+[PolyForm Noncommercial 1.0.0](LICENSE) 仅适用于本版 Jee 有权授权的原创技能源码。[商业授权与适用范围](COMMERCIAL.md) · [上游与样例声明](THIRD-PARTY-NOTICES.md)
 
 **自主选稿。** 新稿和大改先从本题独立构思，再[打开同类原作](references/visual-study.md)校准最难页。让模型决定构图与取舍，保留最有辨识度且读得准的一版。个人票数不决定风格，用户明确设置的选稿点照办。
 

@@ -2,7 +2,7 @@
 
 **先把演示设计成一张完整的画面，再把需要修改的内容还给 PowerPoint。** Jee PPT 是给 AI Agent 的演示设计技能，用来策划新稿、还原参考图、修改旧稿和逐页排练。
 
-[**在线作品集 · 5 套 21 页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载《城市雨落之后》PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)　[定格课堂](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/)　[剧场经营](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/)　[能力目录](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)　[安装](INSTALL.md)　[English](README.en.md)
+[**在线作品集 · 5 套 21 页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载《城市雨落之后》PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)　[定格课堂](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/)　[剧场经营](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/)　[能力目录](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)　[安装](INSTALL.md)　[商业授权](COMMERCIAL.md)　[English](README.en.md)
 
 [![城市雨落之后。微缩花园的剖面露出土壤和蓄水槽，一把橙伞站在屋顶。点击打开原案。](docs/rain/master-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master)
 
@@ -148,7 +148,7 @@ python scripts/build.py examples/general-transfer/input.json --out output --pptx
 - [scripts/](scripts/) 负责构建、修订及核验；[examples/](examples/) 为示例输入；[assets/](assets/) 存放制作资源。
 - [docs/](docs/) 是独立作品站及本次五套作品源码；[历史参考图重建记录](showcase/field-notes/README.md) 单独保留。
 - PPTX 用于编辑，HTML 用于审阅或放映，PDF 和图片用于传阅与核对，交付格式按任务选择。图片或页面预览不等于可编辑文件。
-- 仓库未对全部材料声明统一的开源许可。使用或分发前请核对各项授权、原作者署名、字体及图像服务条款。
+- 本版中 Jee 有权授权的原创技能源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)。[商业授权与范围](COMMERCIAL.md) · [第三方与作品声明](THIRD-PARTY-NOTICES.md)。旧版已授予的权利不变。
 
 ## Jee 系列
 

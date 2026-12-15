@@ -2,7 +2,7 @@
 
 **Design a whole slide first. Rebuild the parts people need to change in PowerPoint.** Jee PPT gives an AI agent a workflow for new presentations, reference-based reconstruction, targeted revisions and rehearsal.
 
-[**Browse 5 decks · 21 slides ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)  ·  [Download After Rain ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)  ·  [Stop motion](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/) · [Box office](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) · [Explore by task](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)  ·  [Installation](INSTALL.md)  ·  [中文](README.md)
+[**Browse 5 decks · 21 slides ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)  ·  [Download After Rain ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)  ·  [Stop motion](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/) · [Box office](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) · [Explore by task](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)  ·  [Installation](INSTALL.md)  ·  [Commercial licensing](COMMERCIAL.md#english)  ·  [中文](README.md)
 
 [![After Rain. An orange umbrella stands above a miniature roof garden with exposed roots and a transparent reservoir.](docs/rain/master-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master)
 
@@ -148,7 +148,7 @@ This builds a four-slide HTML and PPTX example from [local input](examples/gener
 - [scripts/](scripts/) contains builders, revision and verification tools. See [examples/](examples/) for inputs and [assets/](assets/) for resources.
 - [docs/](docs/) contains the standalone gallery and all five studies. An [earlier reconstruction record](showcase/field-notes/README.md) is preserved separately.
 - Choose PPTX for editing, HTML for review or presentation, and PDF or images for distribution and inspection. A screenshot alone is not an editable deck.
-- No single open-source license is declared for all materials. Check permissions, attribution, font licensing and image-provider terms before reuse or redistribution.
+- Original skill source that Jee can license in this distribution is offered under [PolyForm Noncommercial 1.0.0](LICENSE). [Commercial licensing and scope](COMMERCIAL.md#english) · [Third-party and gallery terms](THIRD-PARTY-NOTICES.md). Previous grants are unaffected.
 
 ## The Jee collection
 
