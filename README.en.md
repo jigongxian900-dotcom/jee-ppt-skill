@@ -2,7 +2,7 @@
 
 **Design a whole slide first. Rebuild the parts people need to change in PowerPoint.** Jee PPT gives an AI agent a workflow for new presentations, reference-based reconstruction, targeted revisions and rehearsal.
 
-[**Browse 3 decks · 14 slides ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)  ·  [Download After Rain ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)  ·  [Explore by task](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)  ·  [Installation](INSTALL.md)  ·  [中文](README.md)
+[**Browse 5 decks · 21 slides ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)  ·  [Download After Rain ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)  ·  [Stop motion](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/) · [Box office](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) · [Explore by task](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)  ·  [Installation](INSTALL.md)  ·  [中文](README.md)
 
 [![After Rain. An orange umbrella stands above a miniature roof garden with exposed roots and a transparent reservoir.](docs/rain/master-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master)
 
@@ -15,6 +15,26 @@ Follow the orange umbrella through three views. Step back to see the reservoir b
 [Compare slide 2](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/pair) · [Inspect the text-free plate](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/plate) · [See the trial proposal](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/3/page) · [Source images and build code](docs/rain/)
 
 The project and data are fictional. At 30 mm of rainfall, a 1,000 m² roof receives roughly 30 tonnes of water. When the rain stops, the planting layer holds 15 tonnes, the reservoir holds 3 and 12 have drained away. **60% describes that moment**, not permanent capture or long-term water savings.
+
+## Two more settings: teaching a movement and explaining a shortfall
+
+[<img src="docs/pear/page-2.jpg" alt="Three poses of a walking felt pear" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#pear/2) [<img src="docs/stage/page-2.jpg" alt="Theatre seat counts and a native financial table" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/2)
+
+### Make a Pear Walk · Big-screen lesson / 3 slides
+
+Hold the camera still. Watch the yellow tape as the red shoes lift and step across it. [Play the three poses](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#lab), then ask which finishes first: 12 pictures at six frames per second or at twelve?
+
+All three original slides were generated with lettering, then rebuilt with text-free plates, 16 editable text boxes, three rules and speaker notes. The pear and set stay in replaceable images. Changing the question to 24 pictures requires two separate answers: four and two seconds. The browser’s frame viewer is not embedded in the deck.
+
+[Full lesson](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/) · [Download PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx) · [Generated slide](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#pear/2/master) · [Revised quiz](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#proof) · [Originals, plates and code](docs/pear/)
+
+### More Tickets, Less Surplus · Theatre operating review / 4 slides
+
+Tickets sold rose from 600 to 800. Receipts rose by ¥2,400, variable costs by ¥4,000. Where did the ¥1,600 shortfall come from? Compare the [seat counts and ledger](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/2), then [separate the volume and mix effects](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/3). The fictional case was built from native objects, including an editable table and a worksheet-backed line chart. Count marks and the surplus bridge are independent shapes.
+
+[Try the sales scenarios](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#lab). The current mix needs ten extra full-price and fifteen student tickets. With only student tickets, the gap closes at forty. These scenarios assume available seats, no extra shows, no displacement of existing buyers and no additional marketing spend. They do not forecast demand.
+
+[Full review](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) · [Download PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/stage.pptx) · [Native baseline test](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#proof) · [Figures, calculations and code](docs/stage/)
 
 ## Start with a task
 
@@ -57,7 +77,7 @@ python scripts/pptx_revision.py docs/rain/after-rain.pptx docs/rain/changes.json
 
 Related workflow: [trace a separate Jee Charts report back to its source values](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide). The two examples use independent data.
 
-## Two native-object studies
+## Exhibition planning and transit operations
 
 Both studies begin with PowerPoint shapes and charts rather than generated full-slide artwork. The previews are actual exports; all figures are simulated.
 
@@ -126,7 +146,7 @@ This builds a four-slide HTML and PPTX example from [local input](examples/gener
 
 - [SKILL.md](SKILL.md) is the agent entry point. [references/](references/) covers design, reconstruction, review and delivery.
 - [scripts/](scripts/) contains builders, revision and verification tools. See [examples/](examples/) for inputs and [assets/](assets/) for resources.
-- [docs/](docs/) contains the standalone gallery and all three studies. An [earlier reconstruction record](showcase/field-notes/README.md) is preserved separately.
+- [docs/](docs/) contains the standalone gallery and all five studies. An [earlier reconstruction record](showcase/field-notes/README.md) is preserved separately.
 - Choose PPTX for editing, HTML for review or presentation, and PDF or images for distribution and inspection. A screenshot alone is not an editable deck.
 - No single open-source license is declared for all materials. Check permissions, attribution, font licensing and image-provider terms before reuse or redistribution.
 

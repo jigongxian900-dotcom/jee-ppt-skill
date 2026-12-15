@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jee PPT · 多卖了票，为什么少赚？</title>
+<meta name="description" content="栖幕剧场，两轮演出各有 1,000 席。追踪售出的票、留下的结余，以及下一轮还差多少张。">
+<meta property="og:image" content="https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/page-1.jpg">
+<link rel="stylesheet" href="../editions.css"><link rel="stylesheet" href="../studies.css">
+<script src="../studies.js" defer></script>
+</head>
+<body class="boxoffice">
+<header class="bar"><a class="type" href="../">Jee<span>PPT</span></a><small>Presentation Editions</small><nav aria-label="导航"><a class="next-case" href="#lab">试算票数</a><a href="#proof">改稿测试</a><a href="https://github.com/jigongxian900-dotcom/jee-ppt-skill/tree/main/docs/stage">源码 ↗</a></nav></header>
+<main><nav class="browse" aria-label="按场景浏览"><a href="../">屋顶提案</a><a href="../pear/">动画课堂</a><a href="../stage/" aria-current="page">剧场经营</a><a href="../fold/">互动展览</a><a href="../night/">夜班调度</a></nav>
+<section class="viewer" id="stage" aria-label="多卖了票，为什么少赚？">
+<div class="meta"><span>栖幕剧场　/　经营决策</span><span>04 页 · 原生对象</span></div>
+<div class="stage"><button class="open" aria-label="大图放映"><img id="hero" width="1672" height="941" alt="酒红色幕布前是一张写着 800 的票根。" src="./page-1.jpg" fetchpriority="high"></button>
+<div class="controls"><span class="counter">01 / 04</span><button class="zoom" type="button">放大看 ⤢</button><button class="prev" type="button" aria-label="上一页">←</button><button class="next" type="button" aria-label="下一页">→</button></div></div>
+<div class="essay"><h1>多卖了票，<br>为什么少赚？</h1><p class="intro">栖幕剧场，两轮演出各有 1,000 席。追踪售出的票、留下的结余，以及下一轮还差多少张。</p>
+<div class="comment" aria-live="polite"><small id="chapter">01　/　票房</small><h2 id="point">多卖 200 张，少赚 1,600 元</h2><p id="notes">售票量从 600 张增至 800 张。票房多了 2,400 元，变动成本却多了 4,000 元。</p></div>
+<a class="primary" href="./stage.pptx" download>下载可编辑 PPTX <span>↓</span></a>
+<span class="facts">模拟账目　·　原生对象　·　含逐页备注</span><div class="quick"><a href="#lab">试算票数 ↓</a><a href="#proof">原生改数 ↓</a></div></div>
+<div class="rail" aria-label="选择页面"><a href="#stage/1"><img alt="01 票房" src="./page-1.jpg"><span>01　票房</span></a>
+<a href="#stage/2"><img alt="02 结构" src="./page-2.jpg"><span>02　结构</span></a>
+<a href="#stage/3"><img alt="03 拆解" src="./page-3.jpg"><span>03　拆解</span></a>
+<a href="#stage/4"><img alt="04 试销" src="./page-4.jpg"><span>04　试销</span></a></div>
+</section>
+<section id="lab" class="lab"><div><small>第 4 页　/　票种试算</small><h2>再卖几张，<br>能回到上轮？</h2><p>从本轮结余 11,200 元起算，目标是 12,800 元。只在有余座的场次试销，不加场、不挤掉原有购票者，也不增加营销费。每售一张票仍有 20 元成本。</p><p>这个网页用同一组假设试算，不会回写 PPTX。</p></div>
+<div class="score">
+<label for="extra">净增票数　/　每 5 张一组 <output id="volume" for="extra">25 张</output></label>
+<input id="extra" type="range" min="0" max="40" step="5" value="25">
+<div class="actions"><button data-extra="0">回到本轮</button><button data-extra="25">净增 25 张</button><button data-extra="40">净增 40 张</button></div>
+<div class="scoreboard" aria-live="polite">
+<div><span id="mix-count">全价 10 张，学生 15 张</span><strong id="mix">12,800 元</strong><span id="mix-delta">正好补回</span></div>
+<div><span>全部为学生票</span><strong id="student">12,200 元</strong><span id="student-delta">还差 600 元</span></div>
+</div><p>每张全价票贡献 100 元，学生票贡献 40 元。按本轮四成全价、六成学生的比例，平均每张贡献 64 元。</p>
+</div></section>
+<section class="evidence" id="proof"><div><small>原生对象　/　工作簿测试</small><h2>挪动一条基线。</h2>
+<p>原生图表测试只改第 4 页第三个系列，将九格基线从 12,800 改到 12,400。实线仍是原来的两种试销情景。两幅图均由 Windows PowerPoint 导出，右图为保存重开后的副本。</p>
+<p>注意：图外的标题、图例和结论故意不改。变化的是虚线，右图不是另一版经营建议。</p>
+<p><a href="./changes.json">九格修改 ↗</a>　<a href="./checks.json">核验记录 ↗</a></p></div>
+<div><div class="contact">
+<figure><a href="page-4.jpg"><img src="page-4.jpg" alt="基线 12,800 元" loading="lazy"></a><figcaption>原稿　/　12,800 元</figcaption></figure>
+<figure><a href="edit.jpg"><img src="edit.jpg" alt="副本虚线改到 12,400 元" loading="lazy"></a><figcaption>重开副本　/　12,400 元</figcaption></figure></div>
+<p style="margin-top:24px">这是从原生对象直接制作的演示，不是整页生图。第 2 页账目表可改单元格，座位标记和第 3 页的量价桥是独立形状，不会随第 4 页的表自动更新。座位表示票数，并非真实坐席。</p></div>
+</section>
+<a class="also" href="../pear/"><img alt="一只金色毛毡梨穿着红鞋站在蓝色布景里。" src="../pear/page-1.jpg" loading="lazy"><div><small>定格动画课　/　03 页</small><h2>让一只梨自己走</h2><p>三张关键姿势，一段走路动作。通过黄胶带的位置学逐格拍摄，再用两种播放速度做一道课堂题。</p><span>切换场景 →</span></div></a>
+</main>
+<footer class="bar"><a class="type" href="../">Jee<span>PPT</span></a><small>Presentation Editions</small><nav><a href="https://github.com/jigongxian900-dotcom/jee-ppt-skill/blob/main/INSTALL.md">安装 Skill ↗</a><a href="#">回到顶部 ↑</a></nav></footer>
+<dialog aria-label="大图阅读"><img class="large" alt=""><div class="controls"><span class="counter" aria-live="polite"></span><button class="prev" type="button" aria-label="上一页">←</button><button class="next" type="button" aria-label="下一页">→</button><button type="button" class="close" aria-label="关闭放映">关闭 ×</button></div></dialog>
+<nav class="family" aria-label="Jee 系列">
+<div><b>Jee PPT</b><a href="https://github.com/jigongxian900-dotcom/jee-ppt-skill">GitHub 仓库 ↗</a></div>
+<div><b>Jee Charts</b><a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/">图表作品集 ↗</a><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill">GitHub ↗</a></div>
+<div><b>Jee Brand</b><a href="https://jigongxian900-dotcom.github.io/jee-brand-skill/">品牌作品集 ↗</a><a href="https://github.com/jigongxian900-dotcom/jee-brand-skill">GitHub ↗</a></div>
+</nav></body>
+</html>

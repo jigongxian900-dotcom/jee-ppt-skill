@@ -1,0 +1,34 @@
+{
+  "id": "pear",
+  "pptx_sha256": "a6d12716dee1e5ef75395314b49af333e5dc7bb6b0be0db6385c38ab1ca294ce",
+  "tool": "Windows PowerPoint 16.0; exported from source and after scripted revision, SaveCopyAs, close, reopen",
+  "text_boxes": 16,
+  "pictures": 3,
+  "shapes": 3,
+  "tables": 0,
+  "charts": 0,
+  "notes": 3,
+  "changed_zip_entries_before_office_resave": [
+    "ppt/slides/slide3.xml"
+  ],
+  "generation_originals": {
+    "master-1.png": "b5266f0f9d5fe9a87f8a70b1bfae47e68861a590e1e3659ce42ed271d1fc1559",
+    "master-2.png": "76fa1c8013c6c0710cd3db5d2db520353b053cf36757482c074bee30a2ec2449",
+    "master-3.png": "61e723e6dc460d156fb3bed033d1628ae8a2b0e0f97ff7c893670765a73f0036"
+  },
+  "text_free_plates": {
+    "plate-1.png": "d9369efea154a477134a87687bfb6360ff4c88c50cdb2c5e529f07226a1e569c",
+    "plate-2.png": "0776fd4bfc34b787eb99c20f190045ffcc473ed56094b206b8e2d725f43f26c3",
+    "plate-3.png": "809cfba0bd3e1220889f107cb54d4027778c9110bf6159fdecc09a1516c78c6b"
+  },
+  "edited_text_after_reopen": [
+    "STOP MOTION  /  03",
+    "24 张照片，",
+    "能放几秒？",
+    "每秒 6 张",
+    "4 秒",
+    "每秒 12 张",
+    "2 秒"
+  ],
+  "limit": "Three explicit text replacements. Background and notes unchanged by the revision script. No linked calculations."
+}

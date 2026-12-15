@@ -2,7 +2,7 @@
 
 **先把演示设计成一张完整的画面，再把需要修改的内容还给 PowerPoint。** Jee PPT 是给 AI Agent 的演示设计技能，用来策划新稿、还原参考图、修改旧稿和逐页排练。
 
-[**在线作品集 · 3 套 14 页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载《城市雨落之后》PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)　[能力目录](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)　[安装](INSTALL.md)　[English](README.en.md)
+[**在线作品集 · 5 套 21 页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载《城市雨落之后》PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)　[定格课堂](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/)　[剧场经营](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/)　[能力目录](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)　[安装](INSTALL.md)　[English](README.en.md)
 
 [![城市雨落之后。微缩花园的剖面露出土壤和蓄水槽，一把橙伞站在屋顶。点击打开原案。](docs/rain/master-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master)
 
@@ -15,6 +15,26 @@
 [并排放大看第 2 页](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/pair) · [只看无字底板](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/plate) · [翻到试验方案](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/3/page) · [三张带字原图及制作代码](docs/rain/)
 
 这是虚构的青屿屋顶花园。模拟降雨 30 毫米，落在 1,000 平方米屋顶上约有 30 吨水。雨停时，种植层暂存 15 吨，蓄水层暂存 3 吨，排出 12 吨。**60% 是雨停那一刻还留在屋顶的比例**，不能当作永久消纳量或长期节水率。
+
+## 再看两种场合：一边教动作，一边算一笔账
+
+[<img src="docs/pear/page-2.jpg" alt="蓝色布景里的毛毡梨，站好、抬脚、落脚" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#pear/2) [<img src="docs/stage/page-2.jpg" alt="剧场的两轮票种构成与经营账目" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/2)
+
+### 让一只梨自己走 · 大屏微课 / 3 页
+
+固定镜头，让学生盯住黄胶带。红鞋从它右边出发，抬脚，踩到它的左边。[逐格试播这三个姿势](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#lab)，再问：同样 12 张照片，每秒放 6 张和 12 张，哪一种先放完？
+
+先生成三页完整带字画面，再提取无字底板。PPTX 里有 16 个文本框、3 条分隔线和逐页讲稿。毛毡梨和布景保留为可替换的图片。把题干改到 24 张时，要把两处答案分别改为 4 秒和 2 秒。网页的逐格演示不嵌入 PPTX。
+
+[完整课件](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/) · [下载 PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx) · [带字生图](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#pear/2/master) · [改题实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#proof) · [原图、底板与代码](docs/pear/)
+
+### 多卖了票，为什么少赚？ · 剧场经营例会 / 4 页
+
+卖出的票从 600 张到 800 张，票房多了 2,400 元，变动成本多了 4,000 元，结余反少 1,600 元。先看[座位标记和账目表](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/2)，再看[销量和票种分别影响多少](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/3)。这套从原生对象直接制作的虚构案例，保留一张可改单元格的表和一张带工作簿的折线图；计数标记和结余桥是独立形状。
+
+[试算新增票数](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#lab)：按本轮组合，净增 10 张全价票和 15 张学生票即可补回；若全是学生票，需要 40 张。仅适用于有余座、不加场、不挤占原有购票者、不增加营销费的情景，不是销量预测。
+
+[完整提案](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) · [下载 PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/stage.pptx) · [原生基线改数实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#proof) · [模拟数据、算式与代码](docs/stage/)
 
 ## 从想做的事出发
 
@@ -57,7 +77,7 @@ python scripts/pptx_revision.py docs/rain/after-rain.pptx docs/rain/changes.json
 
 相关工作流：[在 Jee Charts 另一份报告里追溯原始数值](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide)。两个案例的数据互相独立。
 
-## 两个原生对象专项
+## 展览策划与公交调度
 
 这里先从 PowerPoint 形状和图表出发，方便逐件改动。这两套不是整页生图案例，展示的都是实渲，数据均为模拟。
 
@@ -126,7 +146,7 @@ python scripts/build.py examples/general-transfer/input.json --out output --pptx
 
 - [SKILL.md](SKILL.md) 是 Agent 入口；[references/](references/) 说明制作、复刻、审阅和交付方式。
 - [scripts/](scripts/) 负责构建、修订及核验；[examples/](examples/) 为示例输入；[assets/](assets/) 存放制作资源。
-- [docs/](docs/) 是独立作品站及本次三套作品源码；[历史参考图重建记录](showcase/field-notes/README.md) 单独保留。
+- [docs/](docs/) 是独立作品站及本次五套作品源码；[历史参考图重建记录](showcase/field-notes/README.md) 单独保留。
 - PPTX 用于编辑，HTML 用于审阅或放映，PDF 和图片用于传阅与核对，交付格式按任务选择。图片或页面预览不等于可编辑文件。
 - 仓库未对全部材料声明统一的开源许可。使用或分发前请核对各项授权、原作者署名、字体及图像服务条款。
 

@@ -1,0 +1,35 @@
+{
+  "schema": "slide-master/pptx-revision/v1",
+  "operations": [
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-03",
+        "shape_name": "问题前半"
+      },
+      "find": "12 张照片，",
+      "replacement": "24 张照片，",
+      "expected_count": 1
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-03",
+        "shape_name": "时长 1"
+      },
+      "find": "2 秒",
+      "replacement": "4 秒",
+      "expected_count": 1
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-03",
+        "shape_name": "时长 2"
+      },
+      "find": "1 秒",
+      "replacement": "2 秒",
+      "expected_count": 1
+    }
+  ]
+}
