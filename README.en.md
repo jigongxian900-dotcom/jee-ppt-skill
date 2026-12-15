@@ -4,6 +4,14 @@
 
 [**Browse 5 decks · 21 slides ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)  ·  [Download After Rain ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)  ·  [Stop motion](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/) · [Box office](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) · [Explore by task](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)  ·  [Installation](INSTALL.md)  ·  [Commercial licensing](COMMERCIAL.md#english)  ·  [中文](README.md)
 
+### Watch an image become an editable slide
+
+<a href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/film/edit-proof.jpg"><img src="docs/film/edit-proof.gif" width="720" alt="The same PowerPoint slide before and after: 12 photos and two and one seconds become 24 photos and four and two seconds."></picture></a>
+
+[Watch the full 16-second film ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/) · [Download the editable lesson ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx) · [Compare the original, plate and exports ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#proof)
+
+Both frames are real PowerPoint exports. The question and two answers were edited separately and checked after reopening the copy. There is no automatic calculation.
+
 [![After Rain. An orange umbrella stands above a miniature roof garden with exposed roots and a transparent reservoir.](docs/rain/master-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master)
 
 ### How much of a storm can one roof hold?

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jee PPT · 从画面到文件</title>
+<meta name="description" content="用 16 秒看一页毛毡课堂从整页生图、无字底板到真正可改的 PowerPoint。">
+<meta property="og:image" content="https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/poster.jpg">
+<style>
+:root{color-scheme:light;--paper:#f4ecdb;--ink:#22231e;--rule:#c1b6a1;--blue:#1e2d82;--quiet:#514a3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--blue);text-underline-offset:.22em}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+main,.top,footer{max-width:1016px;margin:auto;padding:0 28px}
+.top>.line,footer>.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-block-end:1px solid var(--rule);padding:20px 0}
+.brand{text-decoration:none;font:700 26px/1 Georgia,serif;letter-spacing:-.03em;color:var(--ink)}
+.top nav,footer nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+header{padding:28px 0 20px;display:grid;grid-template-columns:1fr minmax(190px,275px);align-items:end;column-gap:32px}
+.eyebrow,.counts{color:var(--blue);font:700 13px/1.5 "Consolas",monospace;letter-spacing:.11em;margin:0}
+h1{font-size:clamp(36px,6vw,67px);letter-spacing:-.055em;line-height:1.07;margin:7px 0 0}
+.lead{font-size:16px;line-height:1.65;margin:0;color:var(--quiet)}
+video{display:block;width:100%;aspect-ratio:16 / 9;height:auto;background:#0b185c;border:1px solid var(--rule)}
+.media-line{display:flex;justify-content:space-between;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px 0 16px;border-block-end:1px solid var(--rule);font-size:14px}
+.film-info{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:28px 0 36px}
+h2{font-size:27px;line-height:1.2;margin:0 0 11px;letter-spacing:-.04em}
+.proof p,.transcript p{font-size:15px;line-height:1.72;margin:8px 0}
+.counts{font-size:13px;letter-spacing:.04em;color:var(--quiet)}
+.transcript ol{margin:0;padding:0;list-style:none}
+.transcript li{display:grid;grid-template-columns:44px 1fr;align-items:baseline;gap:12px;border-block-end:1px solid var(--rule);padding:9px 0;font-size:15px;line-height:1.58}
+.transcript span{font:600 13px "Consolas",monospace;color:var(--blue)}
+footer>.line{border-block-start:1px solid var(--rule);border-block-end:none}
+@media(max-width:650px){main,.top,footer{padding-inline:18px}header{display:block;padding:22px 0 16px}h1{margin:5px 0 8px}.lead{font-size:14px}.film-info{grid-template-columns:1fr;gap:20px;padding:20px 0 27px}.top>.line,footer>.line{padding:15px 0}.top nav,footer nav{gap:10px 13px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="line"><a class="brand" href="../">Jee PPT</a><nav aria-label="返回与素材"><a href="../">作品集</a><a href="../pear/">课件案例</a><a href="#english" lang="en">English</a></nav></div></div>
+<main>
+<header><div><div class="eyebrow">STUDIO NOTES / 01</div><h1>从画面到文件</h1></div><p class="lead">一只毛毡梨的定格课堂。看整页生图如何还原成真正能改的 PowerPoint。</p></header>
+<video controls playsinline preload="none" poster="poster.jpg" aria-label="Jee PPT 16 秒制作过程短片，静音，有文字稿"><source src="jee-ppt-film.mp4" type="video/mp4"><a href="jee-ppt-film.mp4">下载 MP4</a></video>
+<div class="media-line"><span class="counts">16.5 秒 · 静音 · 点击播放</span><span><a href="jee-ppt-film.mp4" download>下载影片 ↓</a>　<a href="../pear/pear.pptx" download>下载可编辑课件 ↓</a></span></div>
+<div class="film-info">
+<section class="transcript" aria-labelledby="transcript"><h2 id="transcript">短片里看得到什么</h2><ol>
+<li><span>00:00</span>真实带字生图原案：封面和毛毡梨的三个姿势。</li>
+<li><span>00:04</span>去字底板保留毛毡梨和布景，下一镜是 PowerPoint 实渲。</li>
+<li><span>00:09</span>12 张照片改到 24 张。每秒 6 张是 4 秒，每秒 12 张是 2 秒。</li>
+</ol></section>
+<section class="proof" aria-labelledby="proof"><h2 id="proof">演示改的是哪三处？</h2>
+<p>Windows PowerPoint 16.0 分别改写题干和两个时长文本框，另存副本后关闭、重开并导出。两张是不同状态的真实导出，不是对原画叠字；答案没有自动计算。布景和毛毡梨仍是可替换的图片。</p>
+<p><a href="../pear/#proof">原案、底板与改稿对照 ↗</a>　<a href="proof.json">本片核验记录 ↗</a></p>
+</section>
+</div>
+<section class="proof" id="english" lang="en"><h2>From image to editable slides</h2><p>Watch the original generated design, its text-free plate, and the reconstructed PowerPoint export. Both “12 photos” and “24 photos” frames are real exports; three native text boxes were edited separately in Windows PowerPoint, saved as a copy, and reopened. The felt set stays a replaceable image. The two answers do not calculate automatically.</p></section>
+</main>
+<footer><div class="line"><a class="brand" href="../">Jee PPT</a><nav aria-label="仓库与权利"><a href="https://github.com/jigongxian900-dotcom/jee-ppt-skill">GitHub ↗</a><a href="https://github.com/jigongxian900-dotcom/jee-ppt-skill/blob/main/LICENSE">授权 ↗</a></nav></div></footer>
+</body></html>

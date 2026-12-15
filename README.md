@@ -4,6 +4,14 @@
 
 [**在线作品集 · 5 套 21 页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载《城市雨落之后》PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)　[定格课堂](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/)　[剧场经营](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/)　[能力目录](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)　[安装](INSTALL.md)　[商业授权](COMMERCIAL.md)　[English](README.en.md)
 
+### 看一页怎样变成能改的 PPT
+
+<a href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/film/edit-proof.jpg"><img src="docs/film/edit-proof.gif" width="720" alt="同一页 PowerPoint 改前：12 张照片、2 秒和 1 秒。改后三处：24 张照片、4 秒和 2 秒。"></picture></a>
+
+[看 16 秒完整制作片 ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/) · [可编辑课件 ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx) · [核验原案、底板和实渲 ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#proof)
+
+动图截自 PowerPoint 实际导出。题干和两个答案分别改写，另存、重开后复核；答案不自动计算。
+
 [![城市雨落之后。微缩花园的剖面露出土壤和蓄水槽，一把橙伞站在屋顶。点击打开原案。](docs/rain/master-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master)
 
 ### 一座屋顶能留下多少雨水？

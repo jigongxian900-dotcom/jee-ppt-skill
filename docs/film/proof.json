@@ -1,0 +1,53 @@
+{
+  "product": "Jee PPT",
+  "video": {
+    "sha256": "921c274ba4f210b15491703288133387e22b61e7f3e2ebfec0e9c9d1ac0561e1",
+    "frame_count": 397,
+    "renderer": "huashu-motion 0.6.1, Chrome",
+    "height": 1080,
+    "runtime_seconds": 16.541667,
+    "width": 1920,
+    "fps": 24,
+    "audio_tracks": 0
+  },
+  "source": {
+    "unchanged": true,
+    "sha256": "a6d12716dee1e5ef75395314b49af333e5dc7bb6b0be0db6385c38ab1ca294ce",
+    "asset": "../pear/pear.pptx"
+  },
+  "generated_full_page": [
+    "../pear/master-1.png",
+    "../pear/master-2.png"
+  ],
+  "text_free_plate": "../pear/plate-2.png",
+  "proof": {
+    "native_shape_ids": [
+      4,
+      7,
+      9
+    ],
+    "no_live_gui_recording": true,
+    "after_reopen": [
+      "24 张照片，",
+      "4 秒",
+      "2 秒"
+    ],
+    "tool": "Windows PowerPoint 16.0",
+    "method": "Microsoft PowerPoint COM, TextRange.Characters, SaveCopyAs, close, reopen, Slide.Export; no GUI footage",
+    "native_shape_names": [
+      "问题前半",
+      "时长 1",
+      "时长 2"
+    ],
+    "before": [
+      "12 张照片，",
+      "2 秒",
+      "1 秒"
+    ],
+    "calculated_automatically": false,
+    "time_before": 9.75,
+    "time_after": 12.5,
+    "slide": 3,
+    "independent_text_replacements": 3
+  }
+}
