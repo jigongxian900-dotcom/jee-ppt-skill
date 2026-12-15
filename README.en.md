@@ -1,127 +1,45 @@
 # Jee PPT
 
-**Turn a slide image into a PowerPoint file you can edit.** This skill guides an AI agent from full-slide artwork to native text and charts. It can also revise selected slides in an existing deck.
+Design a whole deck first. Rebuild the titles, shapes and charts people need to change as native PowerPoint objects. Or start with native objects when the artwork does not need to be generated.
 
-[**Watch the 16-second film ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/) · [**Download this lesson ↓**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx) · [Gallery](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#collection) · [Install](INSTALL.md) · [Pro & licensing](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html) · [中文](README.md)
+[**Browse by scene ↗**](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#ppt) · [**Download a deck with editable data ↓**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx) · [16-second making-of](https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/) · [Install](INSTALL.md) · [Pro & licensing](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html) · [中文](README.md)
 
-[![Make a Pear Walk: a felt pear in red shoes steps over a piece of yellow tape. Play the film.](docs/pear/page-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/)
+[![Four exports from Jee PPT: an oat-crisp campaign, a weekly report with eight items accepted, the theatre seating plan and ledger, and four scatter plots with zero correlation. Open the gallery.](docs/readme/selected-slides.webp)](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#ppt)
 
-**Make a Pear Walk** · Cover exported from PowerPoint. Click the cover for a silent film made from the original artwork and real PowerPoint exports.
+## Four settings, four ways to present
 
-## Five decks, 21 slides
+- [**Brand proposal: Fold Grain**](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#proposal). Start with the cross-section of an oat crisp, then follow the idea into a poster and shelf tag. A concept for a fictional brand. [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/folios/proposal.pptx)
+- [**Weekly report: Support knowledge-base launch**](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#work-report). Eight of ten items passed acceptance. See the permissions issue and overnight escalation gap that still determine whether to launch. [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/folios/work.pptx)
+- [**Data analysis: More Tickets, Less Surplus**](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#analysis). Read the change in ticket mix in two seating plans, then find the ¥1,600 shortfall in the ledger. [Test a new mix](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#lab) · [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/stage.pptx)
+- [**Research brief: Does zero correlation mean no relationship?**](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#research). Four shapes share one correlation coefficient. The plots are teaching simulations, not data from the paper. [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/folios/research.pptx)
 
-Start with the lesson or the rooftop proposal for image-first design. To move individual seats, folds or a bus, try the other three decks. They start with native PowerPoint objects.
+## Change chart data in PowerPoint
 
-| Deck | Try one detail | Download |
-| :-- | :-- | :-- |
-| Lesson · [Make a Pear Walk](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/) | [Three poses and a quiz](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#lab) | [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx) · 3 slides |
-| Proposal · [After Rain](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master) | [Compare art and native chart](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/pair) | [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx) · 3 slides |
-| Finance · [More Tickets, Less Surplus](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) | [Try a ticket mix](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#lab) | [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/stage.pptx) · 4 slides |
-| Exhibit · [The Sound of Paper](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/) | [Count visitors with folds](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/4) | [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx) · 6 slides |
-| Transit · [Should the Last Bus Wait?](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/) | [Edit the chart](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof) | [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/night.pptx) · 5 slides |
+[<img src="docs/rain/page-2.jpg" width="49%" alt="Before: 15 tonnes in the planting layer, 3 in the reservoir, 60% held.">](docs/rain/page-2.jpg) [<img src="docs/rain/edit.jpg" width="49%" alt="After: 6 tonnes in the reservoir, 70% held and a larger turquoise slice.">](docs/rain/edit.jpg)
 
-The examples and figures are simulated. The slides are in Chinese. Frame playback, ticket scenarios and annotations are web features, not embedded in the PPTX. [Gallery terms](THIRD-PARTY-NOTICES.md)
+Slide 2 of *After Rain*. The total stays at 30 tonnes. The reservoir holds six rather than three; nine rather than twelve drain off. The turquoise slice follows the embedded workbook. The headline, center percentage and other surrounding copy are separate text boxes. The percentages describe **temporary storage when the simulated rain stops**, not long-term savings.
 
-## From a felt set to a classroom question
+[Download the original ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx) · [Compare artwork and export](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/pair) · [Before and after the revision](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#revision) · [Windows PowerPoint test record](docs/rain/checks.json)
 
-Before mentioning frame rates, ask students to watch the tape. Do the red shoes cross it? [Step through the poses ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#lab)
+Save a copy. Right-click the doughnut on slide 2, choose **Edit Data** and change B3 and B4 to 6 and 9. Check the wedge, then check the labels. Or [repeat the nine edits with the supplied script](docs/rain/).
 
-[![Slide two shows three phases of one step. Only the pear moves.](docs/pear/page-2.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#pear/2)
+## From artwork to editable slides
 
-### Slide three: change 12 pictures to 24
+[<img src="docs/pear/master-3.jpg" width="49%" alt="Generated lesson slide with the question and answers.">](docs/pear/master-3.png) [<img src="docs/pear/plate-3.png" width="49%" alt="Plate with the lettering removed, preserving the red shoes and yellow tape.">](docs/pear/plate-3.png)
 
-[<img src="docs/pear/master-3.jpg" width="49%" alt="Generated slide with question and answers">](docs/pear/master-3.png) [<img src="docs/pear/plate-3.png" width="49%" alt="The text-free plate without the question, answers or dividers">](docs/pear/plate-3.png)
+**Left: generated artwork. Right: text-free plate.** *Make a Pear Walk* shows a step in three poses, then asks a question on slide 3. The lesson has 16 text boxes, three rules and notes on all three slides. The felt pear, shoes and set are parts of a single replaceable image on each slide. Changing 12 pictures to 24 takes three separate edits: the question and the two answers. The answers do not recalculate.
 
-**Left: generated artwork. Right: the text-free plate.** Shoes and scenery stay in one replaceable image. Across three slides, the lesson has 16 text boxes, three rules and three sets of speaker notes.
+[Compare the four steps](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#workbench) · [Watch the making-of](https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/) · [Download the lesson ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx) · [Reopen check](docs/pear/checks.json)
 
-<a href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/film/edit-proof.jpg"><img src="docs/film/edit-proof.gif" width="720" alt="The same PowerPoint slide before and after: 12 photos and two and one seconds become 24 photos and four and two seconds."></picture></a>
+| Task | Start here |
+| :-- | :-- |
+| Design a new deck | [Generate the complete slide](references/image-first-release.md), then rebuild an [editable foreground over a text-free plate](references/visual-to-editable.md). |
+| Edit individual marks | [Count visitors with folds](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/4); each fold is a separate shape, not linked to data. [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx) |
+| Edit native chart data | [Move a night-bus chart point from 35 to 31](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof); the point and its data label move, not the surrounding callouts. [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/night.pptx) |
+| Revise selected slides | Use [targeted revisions](references/pptx-revision.md) instead of rebuilding the deck. |
+| Review and rehearse | [Try page review, speaker notes and exporting feedback](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rehearse). Browser features are not embedded in the PPTX. [Workflow](references/proposal-workflow.md) |
 
-The two frames are PowerPoint exports. Change the question to 24 pictures, then update the answers at 6 and 12 fps to four and two seconds. **These are three independent text edits, not linked calculations.** The copy was saved, closed, reopened and exported in Windows PowerPoint 16.0. Its notes still refer to the original question.
-
-[Compare four stages](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#workbench) · [Full lesson](https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/) · [Originals and code](docs/pear/) · [Three edits](docs/pear/changes.json) · [Reopen record](docs/pear/checks.json)
-
-## From artwork to a chart with editable data
-
-[![After Rain. An orange umbrella stands above a miniature roof garden with exposed roots and a transparent reservoir.](docs/rain/master-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master)
-
-### How much of a storm can one roof hold?
-
-Follow the orange umbrella through three views. Step back to see the reservoir beneath the garden, move close to trace the water, then look down on a proposed 100 m² trial. **Left: the generated slide, including its text. Right: the editable version rendered by Windows PowerPoint.**
-
-[<img alt="Generated evidence slide with embedded lettering" src="docs/rain/master-2.jpg" width="49%">](docs/rain/master-2.png) [<img alt="PowerPoint export of the reconstructed evidence slide" src="docs/rain/page-2.jpg" width="49%">](docs/rain/page-2.jpg)
-
-[Compare slide 2](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/pair) · [Inspect the text-free plate](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/plate) · [See the trial proposal](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/3/page) · [Source images and build code](docs/rain/)
-
-The project and data are fictional. At 30 mm of rainfall, a 1,000 m² roof receives roughly 30 tonnes of water. When the rain stops, the planting layer holds 15 tonnes, the reservoir holds 3 and 12 have drained away. **60% describes that moment**, not permanent capture or long-term water savings.
-
-## What can you change?
-
-For *After Rain*, each original was generated as one complete image. We then removed lettering and graphic marks with an image-editing pass and rebuilt the foreground from checked values. Only the three text-free plates are embedded as pictures. There is no hidden copy of the lettered original behind the text.
-
-| In the PPTX | Editable | Limits |
-| :-- | :-- | :-- |
-| 33 text boxes and 5 native shapes | Wording, numbers, color and position | Recheck long lines, wrapping and overlaps |
-| A native doughnut on slide 2 | Editing its embedded sheet changes the arcs | The headline, center percentage and legend are independent text boxes |
-| Three plates | Replace or crop a background without disturbing the foreground | The umbrella, roots and reservoir are not separate vectors. Generation can change textures |
-| Three sets of speaker notes | Revise the talk track and transitions | Editing notes does not change the slide text |
-
-### Repeat the edit test
-
-[<img alt="Before: 15, 3 and 12 tonnes; 60% held" src="docs/rain/page-2.jpg" width="49%">](docs/rain/page-2.jpg) [<img alt="Reopened copy: 15, 6 and 9 tonnes; 70% held" src="docs/rain/edit.jpg" width="49%">](docs/rain/edit.jpg)
-
-After installing, run this from the repository root:
-
-```sh
-python scripts/pptx_revision.py docs/rain/after-rain.pptx docs/rain/changes.json --out rain-test.pptx --report receipt.json
-```
-
-1. Two [revision operations](docs/rain/changes.json) change sheet cells B3 and B4 from 3 and 12 to 6 and 9 and update the chart cache. Seven others rewrite individual text boxes, including the headline and center number. **The arcs follow the data. The surrounding copy does not.**
-2. We saved a copy in Windows PowerPoint 16.0, closed it, reopened it and exported the slide. The series and workbook both read 15, 6, 9. The turquoise slice grew from 10% to 20%. Before the Office resave, the XML for slides 1 and 3 was unchanged. [Inspect the test record](docs/rain/checks.json).
-3. For a manual check, duplicate the original, right-click the doughnut on slide 2 and choose **Edit Data**. Change just B3 and B4. Look for the labels that have not moved. The recorded test used the script and Windows PowerPoint, not a manual Excel edit. Fonts, wrapping and chart layout may differ on Mac or WPS.
-
-Related workflow: [trace a separate Jee Charts report back to its source values](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide). The two examples use independent data.
-
-## Three decks drawn in PowerPoint
-
-### Why did 200 extra tickets bring in less surplus?
-
-[<img src="docs/stage/page-1.jpg" alt="A ticket stub against the theatre curtain" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) [<img src="docs/stage/page-2.jpg" alt="Seat counts by ticket type and the financial ledger" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/2)
-
-Tickets sold rose from 600 to 800. Receipts rose by ¥2,400, variable costs by ¥4,000. Where did the ¥1,600 shortfall come from? Compare the [seat counts and ledger](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/2), then [separate the volume and mix effects](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#stage/3). The fictional case was built from native objects, including an editable table and a worksheet-backed line chart. Count marks and the surplus bridge are independent shapes.
-
-[Try the sales scenarios](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#lab). The current mix needs ten extra full-price and fifteen student tickets. With only student tickets, the gap closes at forty. These scenarios assume available seats, no extra shows, no displacement of existing buyers and no additional marketing spend. They do not forecast demand.
-
-[Full review](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/) · [Download PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/stage.pptx) · [Native baseline test](https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/#proof) · [Figures, calculations and code](docs/stage/)
-
-### The Sound of Paper · Exhibition proposal / 6 slides
-
-[<img alt="Accordion folds open the exhibition" src="docs/fold/page-1.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/) [<img alt="Folded marks count visitors who finished on their own" src="docs/fold/page-4.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/4)
-
-Can a visitor make a rhythm score without help? A folded sheet becomes a [tabletop guide](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/3), then a [counting unit](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/4). Of 48 participants, 29 finished independently. [Where the other 19 stopped](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/5) tells the curators what to try next. The folds are editable shapes, not worksheet-linked marks.
-
-[Read all six slides](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/) · [Download PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx) · [Doughnut edit test](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#proof) · [Data and code](docs/fold/)
-
-### Should the Last Bus Wait? · Operations decision / 5 slides
-
-[<img alt="The night bus and a proposed departure" src="docs/night/page-1.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/) [<img alt="Transfer arrivals by departure time" src="docs/night/page-2.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/2)
-
-[19 extra riders](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/2) arrive in four minutes, then just five more in six. Compare the [remaining seats](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/3) with the [additional wait](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/4). The two intervals cost at least 84 and 240 passenger-minutes, respectively. These lower bounds count only people already present at the start of each interval.
-
-[Read all five slides](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/) · [Download PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/night.pptx) · [Native label edit test](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof) · [Data and code](docs/night/)
-
-## Start with a task
-
-| Goal | Try it in the gallery | Implementation |
-| :-- | :-- | :-- |
-| Design a new deck | [Follow the umbrella across three compositions](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master) | [Image-first workflow](references/image-first-release.md) |
-| Rebuild a reference | [Compare the original, plate and PowerPoint render](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/pair) | [Reconstruction](references/visual-to-editable.md) |
-| Revise a single page | [Change the amount held from 18 to 21 tonnes](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#revision) | [Targeted edits](references/pptx-revision.md) |
-| Present a decision | [For five more riders, who waits another six minutes?](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/4) | [Proposal workflow](references/proposal-workflow.md) |
-| Make a chart editable | [Watch a point and its label move from 35 to 31](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof) | [Native charts](references/native-story-charts.md) |
-| Build a pictogram | [One fold per visitor, one row per trial](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/4) | [Shape construction](docs/fold/make.py) |
-| Review and rehearse | [Edit notes, leave feedback, export and present](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rehearse) | [Local review and dual-window rehearsal](references/proposal-workflow.md) |
-
-The gallery and the sample decks are in Chinese. The browser demo holds edits in memory. Export your notes as Markdown before refreshing. No PPTX is uploaded or changed. Use the local workbench for manuscript review, page approvals and revisions.
+[Original gallery: five decks, 21 slides](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#collection) · [Jee gallery: more work by setting](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#ppt)
 
 ## Four prompts to adapt
 
