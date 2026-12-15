@@ -1,0 +1,97 @@
+{
+  "case": "AFTER RAIN",
+  "data": "Synthetic single-storm scenario, not a field measurement",
+  "masters": [
+    {
+      "file": "master-1.png",
+      "sha256": "363e5a49651fd973c67063b6759ef652ae9548f390e2182724b47473ce05e19c"
+    },
+    {
+      "file": "master-2.png",
+      "sha256": "53db7fb88719bbef28c3fb1aca375ca03bd5fc12048e0386917dd8c880cec49d"
+    },
+    {
+      "file": "master-3.png",
+      "sha256": "d15eb57f9d2b86e94fcc3d763d947d1f42f89d0e7fe62a25d6f086b545e7f113"
+    }
+  ],
+  "plates": [
+    {
+      "file": "plate-1.png",
+      "sha256": "738cb8aa553b7492e282dfa4f304942605dc89547613660473e870b1f1dbe720"
+    },
+    {
+      "file": "plate-2.png",
+      "sha256": "9cbf14b453ad8b427d3be03cfd1840510bbf2a4ced305cde21cc4db37fe4c35b"
+    },
+    {
+      "file": "plate-3.png",
+      "sha256": "9fd272be5adc28ae118be44bdd373ec3439c1c51011eb2cbacd5577ededa94e5"
+    }
+  ],
+  "pptx_sha256": "673bd2386daf2478a8dd2920ff0cc23a08cc14d24696ba3d5bc1d3f32b523d5f",
+  "layers": [
+    {
+      "page": 1,
+      "text_boxes": 5,
+      "native_shapes": 0,
+      "background_pictures": 1,
+      "charts": 0
+    },
+    {
+      "page": 2,
+      "text_boxes": 16,
+      "native_shapes": 5,
+      "background_pictures": 1,
+      "charts": 1
+    },
+    {
+      "page": 3,
+      "text_boxes": 12,
+      "native_shapes": 0,
+      "background_pictures": 1,
+      "charts": 0
+    }
+  ],
+  "embedded_images": "Exactly the three text-free plates. The generated full-page artwork is not embedded.",
+  "revision": {
+    "method": "scripts/pptx_revision.py with changes.json; Office SaveCopyAs; close and reopen in Windows PowerPoint 16.0",
+    "changed_parts": [
+      "ppt/charts/chart1.xml",
+      "ppt/embeddings/Microsoft_Excel_Sheet1.xlsx",
+      "ppt/slides/slide2.xml"
+    ],
+    "unchanged_slides_before_office_resave": [
+      1,
+      3
+    ],
+    "workbook_cells": [
+      "Sheet1!B3",
+      "Sheet1!B4"
+    ],
+    "source": [
+      15,
+      3,
+      12
+    ],
+    "after_office_reopen": [
+      15,
+      6,
+      9
+    ],
+    "workbook_and_cache_match": true,
+    "external_text_replacements": 7,
+    "automatic_text_binding": false,
+    "source_image": "page-2.jpg",
+    "reopened_image": "edit.jpg",
+    "render_size": [
+      1672,
+      941
+    ],
+    "turquoise_pixels_in_ring": [
+      6205,
+      12473
+    ],
+    "pixel_test": "Crop [79,334,470,730]; R<95, G>140, B>130. A segment visibly expands. This is not a judgment of visual quality."
+  }
+}

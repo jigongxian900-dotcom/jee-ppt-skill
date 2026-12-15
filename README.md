@@ -1,65 +1,139 @@
 # Jee PPT
 
-[**在线翻页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载展览提案 ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx)　[下载末班车方案 ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/night.pptx)　[安装](INSTALL.md)　[English](README.en.md)
+**先把演示设计成一张完整的画面，再把需要修改的内容还给 PowerPoint。** Jee PPT 是给 AI Agent 的演示设计技能，用来策划新稿、还原参考图、修改旧稿和逐页排练。
 
-[![一张纸的音量｜一条橘红色的风琴折纸像声波一样升起。打开六页作品。](docs/fold/page-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)
+[**在线作品集 · 3 套 14 页 ↗**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　[下载《城市雨落之后》PPTX ↓](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx)　[能力目录](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#abilities)　[安装](INSTALL.md)　[English](README.en.md)
 
-**给 AI Agent 用的演示设计技能。** 从提案主线、关键一页到整套 PowerPoint，交付之后，你还能改字、改图、改数据。
+[![城市雨落之后。微缩花园的剖面露出土壤和蓄水槽，一把橙伞站在屋顶。点击打开原案。](docs/rain/master-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master)
 
-## 作品集
+### 一座屋顶能留下多少雨水？
 
-[01　一张纸的音量 ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/)　互动展览 · 六页　　[02　末班车该等几分钟？ ↗](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/)　运营决策 · 五页
+同一把橙伞，三个距离。先站远一点，看到花园下面的蓄水槽；再靠近根系，算清这一场雨的去向；最后从上方划出一块 100 平方米的试验区。**左图是整页生图原案，右图是可编辑稿在 Windows PowerPoint 中的实际导出。**
 
-### 01　 一张纸的音量  /  互动展览提案
+[<img alt="水量分配页，含字生图原案" src="docs/rain/master-2.jpg" width="49%">](docs/rain/master-2.png) [<img alt="同一页，PowerPoint 实渲" src="docs/rain/page-2.jpg" width="49%">](docs/rain/page-2.jpg)
 
-一支笔划过平纸，只有摩擦声。把纸折起来，就有了节奏。策展团队要回答一个问题：第一次到场的人，能不能自己做完一张节奏谱？
+[并排放大看第 2 页](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/pair) · [只看无字底板](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/plate) · [翻到试验方案](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/3/page) · [三张带字原图及制作代码](docs/rain/)
 
-[![六米展桌的听、试、留三个体验段。](docs/fold/page-3.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#fold/3)
+这是虚构的青屿屋顶花园。模拟降雨 30 毫米，落在 1,000 平方米屋顶上约有 30 吨水。雨停时，种植层暂存 15 吨，蓄水层暂存 3 吨，排出 12 吨。**60% 是雨停那一刻还留在屋顶的比例**，不能当作永久消纳量或长期节水率。
 
-同一组折面贯穿整份提案：先是纸的结构，再是长桌上的操作示意。到了试展记录，**每一折代表一个人**。三组人数相同，先看哪一组做完得多，再追问没做完的人停在哪一步。
+## 从想做的事出发
 
-[<img alt="第 4 页，三行折纸计数图" src="docs/fold/page-4.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#fold/4) [<img alt="第 5 页，19 位没有完成的观众停在何处" src="docs/fold/page-5.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#fold/5)
-
-[完整六页](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [改数前后实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#proof) · [PowerPoint 原稿](docs/fold/fold.pptx) · [可复现源码](docs/fold/)
-
-虚构展览，数据为模拟试展记录。六页均由 Windows PowerPoint 实渲。文件含 **79 个文本框、382 个原生形状、1 张带嵌入工作簿的原生图表**及逐页演讲备注，不含整页图片。
-
-### 02　 末班车该等几分钟？  /  运营决策
-
-[![N8 夜间接驳巴士，原定 23:00，提议 23:04 发车。](docs/night/page-1.jpg)](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/)
-
-40 人从地铁口走到公交站。前四分钟，多接上 19 人；后六分钟，只多接上 5 人。有人刚刚赶上车，也有人已经等了很久。要不要让末班车再等一会儿？
-
-[<img alt="23:04 累计到站 35 人，前四分钟新到 19 人。" src="docs/night/page-2.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/2) [<img alt="每格是一座，45 座车在候选发车时间还剩 5 个座位。" src="docs/night/page-3.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/3)
-
-[完整五页](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/) · [原生标签改数实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof) · [PowerPoint 原稿](docs/night/night.pptx) · [可复现源码](docs/night/)
-
-虚构线路，数据为模拟记录。第 2 页折线保留原生标签，把 23:04 的累计人数由 35 改为 31，**点和数字一起移动**。图外文案与其他页需要另算。第 4 页只算每一段开始时已经在场的乘客，等候时间是下限，不是总成本。
-
-## 拿到《一张纸的音量》，先试这三处
-
-| 在哪里 | 试一试 | 哪些要自己改 |
+| 任务 | 先看一个实际例子 | 再看怎么做 |
 | :-- | :-- | :-- |
-| 封面 | 选中一道折面，更改渐变色 | 每道折面独立，其他折面不变 |
-| 第 4 页 | 给一个浅色符号上色 | 这是手工计数图，人数和比例要一起更新 |
-| 第 5 页 | 右击圆环 → 编辑数据，将前两项从 9、6 改为 6、9 | 圆环跟随数据变化。图外数字、标题和结论须另改 |
+| 设计整套新稿 | [看橙伞如何串起三种构图](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/1/master) | [整页生图](references/image-first-release.md) |
+| 还原一张参考图 | [切换原案、无字底板和 PPT 实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rain/2/pair) | [重建视觉层](references/visual-to-editable.md) |
+| 只修指定页面 | [把暂存量从 18 吨修订到 21 吨](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#revision) | [旧稿修订](references/pptx-revision.md) |
+| 用数据讲清一个选择 | [多接 5 人，要让多少人再等六分钟？](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/4) | [提案与章序](references/proposal-workflow.md) |
+| 做能改数的图表 | [把折线上的 35 改为 31，观察点和标签](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof) | [原生折线和圆环](references/native-story-charts.md) |
+| 设计信息图 | [一折代表一人，三排看懂试展结果](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/4) | [计数图的构建代码](docs/fold/make.py) |
+| 审稿与排练 | [逐页试写讲稿、留意见、导出和放映](https://jigongxian900-dotcom.github.io/jee-ppt-skill/#rehearse) | [本地工作台与双窗口演练](references/proposal-workflow.md) |
 
-照片和纹理可作为独立图片保留。图形能否拆开、图表能否编辑数据，取决于实际交付形式。[查看参考图重建记录](showcase/field-notes/README.md)
+网页试讲只保留当前页面会话的改动，刷新前请导出 Markdown。它不会修改或上传你的 PPTX。需对照母稿、逐页确认和修订时，使用本地工作台。
 
-## 安装
+## 一份可编辑稿，哪些东西能改？
 
-适用于支持 SKILL.md 的 Agent。下面以 `.agents/skills` 为例；构建 PPTX 需要 Python 3.10+。
+《城市雨落之后》先按页生成带字原案，再用每页原案生成同构图的无字底板，最后按已核对的数字重建前景。三页中只有三张无字底板作为图片嵌入；没有把带字原图垫在文字下面。
+
+| 交付内容 | 可以修改 | 需要留意 |
+| :-- | :-- | :-- |
+| 33 个文本框、5 个原生形状 | 改标题、数字、颜色和位置 | 文字变长后应检查换行和遮挡 |
+| 第 2 页原生圆环 | 在 PowerPoint 里编辑内嵌工作簿，扇区会随数据变化 | 标题、环心百分比、图例是独立文本框 |
+| 3 张无字底板 | 整张替换、裁切，保留上方文字和图表 | 橙伞、根系和水槽不能逐件拆开编辑；底板重绘会有纹理差异 |
+| 3 页演讲者备注 | 在备注区修改讲稿和转场 | 备注不等于图中可见文字 |
+
+### 做一次可复核的改稿
+
+[<img alt="原稿 15、3、12 吨，暂存占比 60%" src="docs/rain/page-2.jpg" width="49%">](docs/rain/page-2.jpg) [<img alt="副本 15、6、9 吨，暂存占比 70%" src="docs/rain/edit.jpg" width="49%">](docs/rain/edit.jpg)
+
+在本地安装之后，从仓库根目录运行：
 
 ```sh
-git clone --depth 1 https://github.com/jigongxian900-dotcom/jee-ppt-skill.git .agents/skills/jee-ppt
+python scripts/pptx_revision.py docs/rain/after-rain.pptx docs/rain/changes.json --out rain-test.pptx --report receipt.json
 ```
 
-按[安装说明](INSTALL.md)在隔离环境配置依赖。打开新会话，给出材料、受众和希望听众做的决定：
+1. [九项改动](docs/rain/changes.json)中的两项把工作簿 B3、B4 从 3、12 改为 6、9，并保持图表缓存一致。另七项单独改写标题、环心数字等文本框。**圆环会自动跟随数据，图外文字不会。**
+2. 用 Windows PowerPoint 16.0 另存副本、关闭并重开。核对图表系列和工作簿均为 15、6、9，青绿色扇区从 10% 增到 20%。脚本修订后、Office 另存前，第 1、3 页的页面 XML 未变。[查看本次核验记录](docs/rain/checks.json)
+3. 想自己试？另存一份原稿，右击第 2 页圆环 → **编辑数据**。只改 B3、B4，再看哪些数还需要手工更新。不同字体和软件可能改变字距、换行与图表排版，本次实测不代表 Mac 或 WPS 上完全一致。
 
-> 用 $jee-ppt 把试展记录做成六页提案，给要决定是否增设展桌的馆长看。先给我看封面和数据最多的一页，再做完整 PPTX。保留可编辑图表和讲稿，说明哪些数字需要手工同步。
+相关工作流：[在 Jee Charts 另一份报告里追溯原始数值](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide)。两个案例的数据互相独立。
 
-## 版本与资料
+## 两个原生对象专项
 
-[0.119.2-public.1 公开范围](PUBLIC-RELEASE.md) · [技能说明](SKILL.md) · [版本记录](CHANGELOG.md) · [早期示例](showcase/jee-ppt/README.md)
+这里先从 PowerPoint 形状和图表出发，方便逐件改动。这两套不是整页生图案例，展示的都是实渲，数据均为模拟。
 
-页面为实际导出效果，字体与渲染依赖打开文件的设备。若使用第三方生图服务，提示词及上传的参考素材会交由该服务处理。历史素材和上游资料的署名、许可见各自说明。
+[<img alt="一张纸的音量，朱红色风琴折纸" src="docs/fold/page-1.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/) [<img alt="末班车该等几分钟，深蓝色夜班巴士" src="docs/night/page-1.jpg" width="49%">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/)
+
+### 一张纸的音量 · 互动展览提案 / 6 页
+
+把一张纸折成节奏，观众能否独立做完？同一组折面既是[展桌上的动线](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/3)，也是[试展中的人数](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/4)。48 人中 29 人独立完成；[余下 19 人停在哪一步](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#fold/5)，决定下一次试展应先改哪里。计数符号是可改形状，不绑定工作簿。
+
+[在线翻页](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/) · [下载 PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/fold.pptx) · [圆环改数实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/#proof) · [数据与源代码](docs/fold/)
+
+### 末班车该等几分钟？ · 运营决策 / 5 页
+
+前四分钟[多赶上了 19 人](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/2)，接下来六分钟只多 5 人。看完[剩余座位](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/3)，再看[乘客要多等多久](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#night/4)。两段分别至少 84、240 人·分钟，只计每段开始时已在场的人，不是总等候成本。
+
+[在线翻页](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/) · [下载 PPTX](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/night.pptx) · [折线及标签改数实渲](https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/#proof) · [数据与源代码](docs/night/)
+
+## 给 Agent 的四个任务
+
+**新提案。** 给出原始材料、听众和必须做的决定。
+
+> 用 $jee-ppt 把附件做成给馆长的展览提案，最后要决定是否再设一张体验桌。先给我整页生图的封面和数据最密的一页。确认方向后完成全套，保留原图、可编辑 PPTX 和逐页讲稿。
+
+**复刻。** 先划清样式和可编辑对象的边界。
+
+> 用 $jee-ppt 按这三张已授权参考图的顺序重建。保留视角、留白和字阶，照片可整张换，标题要能直接改，图表用附表数字。列出无法拆分的部分，给我原图和 PowerPoint 实渲对照。
+
+**改旧稿。** 指明要动的地方，也指明不能动的地方。
+
+> 用 $jee-ppt 只改第 2 页，用新表更新图表、标题和说明。其他页先别动；若有跨页矛盾，另列出来。保存副本后重开，给我改前和改后的同页实渲。
+
+**准备上台。** 把讲稿和画面分开做。
+
+> 用 $jee-ppt 把现有提案收成 8 分钟演讲。按原页序写每页讲法、预计时间和转场。先发逐页审阅稿，确认后给离线放映版和演讲者备注。
+
+## 安装与首跑
+
+适用于支持 `SKILL.md` 的 Agent。把整个仓库安装到它的技能目录下，文件夹名为 `jee-ppt`，不要只复制一个 Markdown。已有安装请先备份。以下使用 Python 3.10+。
+
+```sh
+git clone --depth 1 https://github.com/jigongxian900-dotcom/jee-ppt-skill.git jee-ppt
+cd jee-ppt
+python -m venv .venv
+```
+
+在 PowerShell 运行 `.\.venv\Scripts\Activate.ps1`；在 macOS / Linux 运行 `source .venv/bin/activate`。然后执行：
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/preflight.py
+python scripts/build.py examples/general-transfer/input.json --out output --pptx
+```
+
+最后一行用[随附材料](examples/general-transfer/input.json)生成四页 HTML 和 PPTX，验证本地构建，**不会调用生图服务**。
+
+| 要完成的工作 | 另需准备 |
+| :-- | :-- |
+| 新稿逐页生图、从原案移除文字 | Agent 可用的图像生成和编辑工具。安装仓库不会附送模型或密钥。选外部服务时，只发送获准提交的素材和文案 |
+| 已有底板、原生图表、本地导出或修订 | 上述 Python 环境即可运行所附脚本。没有生图工具也能用已有底板复建，不能把构建预览当作生图原案 |
+| 浏览器排版检查 | 可选 Node.js、Playwright、本机 Chromium，仅在可信内容上运行 |
+| 交付前验收 | 在目标设备上打开 PPTX，改字、改数、保存重开并导图。该案例使用华文中宋、Times New Roman 和 Courier New，不嵌入字体 |
+
+[完整安装说明](INSTALL.md) · [公开版 0.119.2-public.1 覆盖范围](PUBLIC-RELEASE.md) · [版本记录](CHANGELOG.md)
+
+## 仓库导览与使用边界
+
+- [SKILL.md](SKILL.md) 是 Agent 入口；[references/](references/) 说明制作、复刻、审阅和交付方式。
+- [scripts/](scripts/) 负责构建、修订及核验；[examples/](examples/) 为示例输入；[assets/](assets/) 存放制作资源。
+- [docs/](docs/) 是独立作品站及本次三套作品源码；[历史参考图重建记录](showcase/field-notes/README.md) 单独保留。
+- PPTX 用于编辑，HTML 用于审阅或放映，PDF 和图片用于传阅与核对，交付格式按任务选择。图片或页面预览不等于可编辑文件。
+- 仓库未对全部材料声明统一的开源许可。使用或分发前请核对各项授权、原作者署名、字体及图像服务条款。
+
+## Jee 系列
+
+| 技能 | 作品集 | 仓库 |
+| :-- | :-- | :-- |
+| Jee PPT · 演示设计 | [整页生图与可编辑稿](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) | [GitHub](https://github.com/jigongxian900-dotcom/jee-ppt-skill) |
+| Jee Charts · 数据可视化 | [图表与分析报告](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/) | [GitHub](https://github.com/jigongxian900-dotcom/jee-charts-skill) |
+| Jee Brand · 品牌设计 | [品牌作品](https://jigongxian900-dotcom.github.io/jee-brand-skill/) | [GitHub](https://github.com/jigongxian900-dotcom/jee-brand-skill) |

@@ -1,0 +1,95 @@
+{
+  "schema": "slide-master/pptx-revision/v1",
+  "operations": [
+    {
+      "op": "set_chart_point",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "雨停时的水量分配（吨）"
+      },
+      "series_index": 0,
+      "category_index": 1,
+      "value": 6
+    },
+    {
+      "op": "set_chart_point",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "雨停时的水量分配（吨）"
+      },
+      "series_index": 0,
+      "category_index": 2,
+      "value": 9
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "主判断"
+      },
+      "find": "18",
+      "replacement": "21",
+      "expected_count": 1
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "暂存占比"
+      },
+      "find": "60%",
+      "replacement": "70%",
+      "expected_count": 1
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "吨数1"
+      },
+      "find": "3 吨",
+      "replacement": "6 吨",
+      "expected_count": 1
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "百分比1"
+      },
+      "find": "10%",
+      "replacement": "20%",
+      "expected_count": 1
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "吨数2"
+      },
+      "find": "12 吨",
+      "replacement": "9 吨",
+      "expected_count": 1
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "百分比2"
+      },
+      "find": "40%",
+      "replacement": "30%",
+      "expected_count": 1
+    },
+    {
+      "op": "replace_text",
+      "target": {
+        "page_id": "page-02",
+        "shape_name": "下一步"
+      },
+      "find": "蓄水层只接住了 3 吨，下一步先查剩余容量。",
+      "replacement": "蓄水层接住了 6 吨，下一步再查剩余容量。",
+      "expected_count": 1
+    }
+  ]
+}

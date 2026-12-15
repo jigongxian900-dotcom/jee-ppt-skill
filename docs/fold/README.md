@@ -1,6 +1,6 @@
 # 一张纸的音量 · FOLD 01
 
-[完整放映](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [下载 PPTX](fold.pptx) · [中文首页](../../README.md) · [English overview](../../README.en.md)
+[完整放映](https://jigongxian900-dotcom.github.io/jee-ppt-skill/fold/) · [下载 PPTX](fold.pptx) · [中文首页](../../README.md) · [English overview](../../README.en.md)
 
 展览、展桌与数据均为原创演示设定。折纸以参数化几何构建，保留为 PowerPoint 矢量形状；无外部图片、字体文件、客户材料或第三方案例复用。字体使用华文中宋、微软雅黑、Times New Roman 和 Consolas，未嵌入文件。
 
