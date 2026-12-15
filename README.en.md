@@ -1,6 +1,12 @@
 # jee-ppt · Jee吉吉
 
-## v0.101.32-rc.50
+[**Jee · Selected works ↗**](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/#ppt)　Brand / Presentations / Interactive charts
+
+## 0.119.2-public.1 · Selected public edition
+
+Based on 0.119.2. Preserve the approved reference, make trial edits in a copy, and compare the result with the original render. Line and doughnut charts remain editable PowerPoint objects. [Public edition and verification notes](PUBLIC-RELEASE.md).
+
+### Earlier release: v0.101.32-rc.50
 
 The final RC50 build adds first-draft visual preflight, exact chart evidence, and scene asset checks. See the [changelog](CHANGELOG.md).
 
@@ -15,4 +21,4 @@ Field Notes is an original slide with synthetic data. Its chart has an embedded 
 
 Download the entire case directory and open `index.html` to compare the authored reference, browser rendering and PowerPoint rendering. This showcases one verified workflow, not a quality score or performance guarantee.
 
-The main branch contains jee-ppt v0.101.15. Oil Slide's full-slide prompts guide composition before reconstruction. The optional SlideMuse route rebuilds dense tables and text as native PowerPoint objects. Decorative lettering that relies on brushwork or texture can be a separate, replaceable transparent asset. Body text stays editable. See [reference reconstruction](references/visual-to-editable.md) and [installation](INSTALL.md).
+Decorative lettering that relies on brushwork or texture can be a separate, replaceable transparent asset. Body text stays editable. See [reference reconstruction](references/visual-to-editable.md) and [installation](INSTALL.md).

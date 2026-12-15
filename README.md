@@ -1,16 +1,22 @@
 # jee-ppt · Jee吉吉
 
+[**Jee 作品选集 ↗**](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/#ppt)　品牌视觉 · 演示文稿 · 交互图表
+
 **把内容做成一整套有主见的演示。拿到 PowerPoint，仍然能编辑。**
 
 ![jee-ppt 精选作品](showcase/portfolio/selected-works.jpg)
 
 [看完整作品](#作品集) · [安装](#安装) · [第一次使用](#第一次使用) · [English](README.en.md)
 
-## v0.101.32-rc.50
+## 0.119.2-public.1 · 精选公开版
 
-RC50 最终版加入首稿视觉预检、精确图表和场景素材核验。详见[版本记录](CHANGELOG.md)。
+基于 0.119.2。先锁定原稿，再在副本上试改标题与数据。折线图和圆环图保留 PowerPoint 原生编辑能力，交付前对照试改前后的渲染结果。[查看公开范围与核验方式](PUBLIC-RELEASE.md)
 
-## v0.101.15
+### 历史版本
+
+v0.101.32-rc.50 加入首稿视觉预检、精确图表和场景素材核验。详见[版本记录](CHANGELOG.md)。
+
+#### v0.101.15
 
 从逐页构思、整页生图与三版选稿，到可编辑 HTML 和原生 PowerPoint。新增浏览器看稿、画面批注、讲稿和双窗口彩排，支持旧稿重构、模板翻新及原生图表和表格核对。
 
@@ -102,8 +108,8 @@ Claude Code 安装到 `.claude/skills/jee-ppt`。打开新会话，使用 `$jee-
 
 ## 依赖与兼容性
 
-Python 3.10+ 用于构建。Windows PowerPoint 可用于导出实渲和检查保存重开后的效果。需要从含纹理和密表的图片恢复原生对象时，按 [还原说明](references/visual-to-editable.md) 指定已安装的 SlideMuse。
+Python 3.10+ 用于构建。Windows PowerPoint 可用于导出实渲和检查保存重开后的效果。图表以外的说明文字需单独检查，工作簿变更不会自动改写正文。
 
 ## 适用边界
 
-主分支提供 jee-ppt v0.100.4 的公开工作流。交付前用实际读者的 PowerPoint 核对字体、裁切和可编辑对象。旧快照可按 [安装指南](INSTALL.md) 取得。封面、示例及上游资料的署名和许可见各自的说明。
+主分支提供 [0.119.2-public.1 精选公开版](PUBLIC-RELEASE.md)。交付前用实际读者的 PowerPoint 核对字体、裁切和可编辑对象。旧快照可按 [安装指南](INSTALL.md) 取得。封面、示例及上游资料的署名和许可见各自的说明。
