@@ -13,7 +13,7 @@ from decision_scene import check_render as check_decision_scene
 from evidence_display import inspect as inspect_displays
 from oil_brief_profile import inspect_relations, inspect_report
 from jee_composition_policy import inspect as inspect_composition
-from jee_visual_preflight import inspect as inspect_visual_regions
+from jee_visual_preflight import inspect as inspect_visual_regions, check_signatures
 from visual_evidence_contract import inspect as inspect_visual_evidence
 
 POLICY = "actual_render_v1"
@@ -84,6 +84,7 @@ def review_errors(project, phase, root, page_ids):
     author, owner = project.get("author"), project.get("owner")
     pages = {p["slide_id"]: p for p in project.get("pages", []) if isinstance(p, dict) and p.get("slide_id") in page_ids}
     seen = {}
+    checked_series = {}
     for pid, page in pages.items():
         selected = page.get("selected_visual") or {}
         review = selected.get("first_draft_review")
@@ -96,6 +97,7 @@ def review_errors(project, phase, root, page_ids):
             prompt_path, prompt_bytes = _input(root, receipt.get("prompt_file"), receipt.get("prompt_sha256"), receipt_path.parent)
             _, raw_brief = _input(root, receipt.get("brief_file"), receipt.get("brief_sha256"), receipt_path.parent)
             checked_brief = json.loads(raw_brief.decode("utf-8-sig"))
+            checked_series[pid] = checked_brief
             brand_rec = (project.get("visual_intake") or {}).get("brand_audit")
             brand_checked = brand_rec is not None
             if brand_checked:
@@ -231,6 +233,11 @@ def review_errors(project, phase, root, page_ids):
         seen[pid] = img
 
     if project.get("task_mode") == "full_deck":
+        if all(pid in checked_series for pid in pages) and (phase not in ("design", "production") or len(pages) == len(project.get("pages", []))):
+            try:
+                check_signatures([checked_series[pid] for pid in pages])
+            except (ValueError, TypeError, AttributeError) as exc:
+                fail("visual_signature_sequence_not_verified", "project", str(exc))
         design = project.get("design") or {}
         compare = ((design.get("calibration") or {}).get("first_draft_series_review")
                    if phase in ("design", "production") else design.get("first_draft_series_review"))

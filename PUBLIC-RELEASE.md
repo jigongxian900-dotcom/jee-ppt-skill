@@ -1,8 +1,10 @@
-# Jee PPT 0.119.2-public.1
+# Jee PPT 0.124.0
 
-本次仅调整授权说明，未改变产品版本号。以所收副本和提交为准：本版自有技能源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，[商业授权与范围](COMMERCIAL.md)另列。历史快照、样例和[第三方许可](THIRD-PARTY-NOTICES.md)不追溯变更。
+本版同步现行 0.124.0 的制作入口和工具改动。以所收副本和提交为准：本版自有技能源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，[商业授权与范围](COMMERCIAL.md)另列。历史快照、样例和[第三方许可](THIRD-PARTY-NOTICES.md)不追溯变更。
 
-这是一份基于 0.119.2 的精选公开发行版。可以在当前仓库独立构建 HTML 和可编辑 PPTX；不包含工作区历史、个人学习记录或非公开项目素材。示例沿用仓库中标注的模拟数据与虚构品牌。
+这是一份基于 0.124.0 的精选公开发行版。可以在当前仓库独立构建 HTML 和可编辑 PPTX；不包含工作区历史、个人学习记录或非公开项目素材。示例沿用仓库中标注的模拟数据与虚构品牌。
+
+[本期作品与研究档案](docs/studio/) · [六类验证任务](evals/README.md) · [生产路线](references/production-lookup.md)
 
 ## 先做，再验
 

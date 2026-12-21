@@ -1,0 +1,25 @@
+{
+  "source_sha256": "fd345feb2a343c3bb7130e227722ba3e1dc6d56d5dfc58e8788917bcd9ccc809",
+  "application": "Microsoft PowerPoint 16.0",
+  "pages": [
+    {
+      "i": 1,
+      "confirmed": true,
+      "textboxes": 3,
+      "pictures": 1,
+      "boundWarnings": [
+        "凸处着墨",
+        "凹处留白"
+      ]
+    },
+    {
+      "i": 2,
+      "confirmed": true,
+      "textboxes": 4,
+      "pictures": 1,
+      "boundWarnings": [
+        "揭开纸，左右换了边"
+      ]
+    }
+  ]
+}

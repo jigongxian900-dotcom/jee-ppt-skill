@@ -27,7 +27,7 @@ Python、python-pptx、Pillow、浏览器、PowerPoint/Office 和 ImageGen 是�
 
 ## 版本沿革
 
-完整版本记录以 [CHANGELOG.md](../CHANGELOG.md) 为准；下表为早期迁移历史快照，不能用于判断当前最新版本。
+公开版本记录以仓库 [CHANGELOG](../CHANGELOG.md) 为准；下表为早期迁移历史快照，不能用于判断当前最新版本。
 
 版本号写在 `SKILL.md` frontmatter 的 `metadata.version`。每次结构性改动在此登记，历史不删。
 

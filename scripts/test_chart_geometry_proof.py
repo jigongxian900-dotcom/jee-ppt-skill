@@ -109,6 +109,29 @@ class GeometryTest(unittest.TestCase):
             Image.fromarray(pixels).save(self.path(0, j))
         self.check(0, x_limits=(250,550))
 
+    def test_narrow_sector_needs_alternative_proof(self):
+        from chart_geometry_proof import _angles
+        for counts in ([99, 1], [89, 1]):
+            with self.subTest(counts=counts), self.assertRaisesRegex(ValueError, "Sector too narrow"):
+                _angles(None, (None, INK[:2], 0, .55), counts, None)
+
+    def test_sector_change_and_color_are_independent_limits(self):
+        from chart_geometry_proof import _style
+        for j, row in enumerate(([25]*4, [26,24,25,25], [30,20,25,25])):
+            n = min(j, 1)
+            shape = self.edit.slides[1].shapes[0]
+            shape.chart.replace_data(source(row))
+            self.edit.save(self.files[n])
+            Image.fromarray(calculate_pixels(1, row)).save(self.path(1, n))
+            if j == 1:
+                with self.assertRaisesRegex(ValueError, "inconclusive"):
+                    self.check(1, ring=(400, 250, 190))
+        self.check(1, ring=(400, 250, 190))
+        for i, ink in enumerate(["778899", "7788AB"]):
+            shape.chart.series[0].points[i].format.fill.fore_color.rgb = RGBColor.from_string(ink)
+        with self.assertRaisesRegex(ValueError, "too similar"):
+            _style(shape, 4)
+
     def test_rotated_ring_sector_widths(self):
         report = self.check(1, ring=(400, 250, 190))
         for v, row in zip(report["geometry"]["degrees"], PAIRS[1]):

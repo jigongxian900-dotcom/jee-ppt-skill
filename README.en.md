@@ -6,6 +6,14 @@ Design a whole deck first. Rebuild the titles, shapes and charts people need to 
 
 [![Four exports from Jee PPT: an oat-crisp campaign, a weekly report with eight items accepted, the theatre seating plan and ledger, and four scatter plots with zero correlation. Open the gallery.](docs/readme/selected-slides.webp)](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#ppt)
 
+## Current edition | 0.124.0
+
+[**Mountain Mail**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#mountain-mail) follows a timed mountain route; [**Two Sides of a Sheet**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#two-sides) shows how a woodblock reverses a printed image. Each two-slide study pairs the generated design with its text-free plate and Windows PowerPoint render. Download the actual decks: the text is editable; the illustrations are pictures.
+
+[Seven studies, 22 rendered slides →](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/)
+
+[<img src="docs/studio/mountain-mail/slide-1.jpg" width="49%" alt="山间邮班 · PowerPoint">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#mountain-mail) [<img src="docs/studio/two-sides/slide-2.jpg" width="49%" alt="一张纸的两面 · PowerPoint">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#two-sides)
+
 ## Four settings, four ways to present
 
 - [**Brand proposal: Fold Grain**](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#proposal). Start with the cross-section of an oat crisp, then follow the idea into a poster and shelf tag. A concept for a fictional brand. [PPTX ↓](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/folios/proposal.pptx)
@@ -86,7 +94,7 @@ This builds a four-slide HTML and PPTX example from [local input](examples/gener
 | Inspect layout in a browser | Optional Node.js, Playwright and local Chromium. Run only on trusted content |
 | Final verification | Open the file, edit a label and value, save, reopen and export in the target software. *After Rain* uses STZhongsong, Times New Roman and Courier New. Fonts are not embedded |
 
-[Installation guide](INSTALL.md) · [Public build 0.119.2-public.1](PUBLIC-RELEASE.md) · [Changelog](CHANGELOG.md)
+[Installation guide](INSTALL.md) · [Public build 0.124.0](PUBLIC-RELEASE.md) · [Changelog](CHANGELOG.md)
 
 ## Repository and reuse
 

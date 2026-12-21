@@ -73,6 +73,70 @@ class RevisionTests(unittest.TestCase):
     def run_changes(self, changes=None):
         return revise_pptx(self.source, changes or self.changes, self.out)
 
+    def test_log_scale_refuses_nonpositive_values_before_writing(self):
+        part = 'ppt/charts/chart1.xml'
+        tree = _xml(self.before[part])
+        scale = tree.find('.//c:valAx/c:scaling', NS)
+        ET.SubElement(scale,'{'+NS['c']+'}logBase',val='10')
+        with zipfile.ZipFile(self.source,'w') as out:
+            for key,blob in self.before.items():
+                out.writestr(key,_bytes(tree) if key==part else blob)
+        plan=json.loads(self.changes.read_text(encoding='utf8'))
+        plan['operations']=plan['operations'][-1:]
+        for value in [0,-10]:
+            plan['operations'][0]['value']=value
+            self.changes.write_text(json.dumps(plan),encoding='utf8')
+            with self.assertRaisesRegex(RevisionError,'Logarithmic'):
+                self.run_changes()
+            self.assertFalse(self.out.exists())
+
+    def test_stack_edit_checks_signed_total_not_just_one_value(self):
+        part = 'ppt/charts/chart1.xml'
+        tree = _xml(self.before[part])
+        tree.find('.//c:barChart/c:grouping', NS).set('val','stacked')
+        scale = tree.find('.//c:valAx/c:scaling', NS)
+        ET.SubElement(scale,'{'+NS['c']+'}max',val='100')
+        ET.SubElement(scale,'{'+NS['c']+'}min',val='-100')
+        with zipfile.ZipFile(self.source,'w') as out:
+            for key,blob in self.before.items():
+                out.writestr(key,_bytes(tree) if key==part else blob)
+        plan=json.loads(self.changes.read_text(encoding='utf8'))
+        plan['operations']=plan['operations'][-1:]
+        # Target at B is 25. 90+25 is clipped, 75+25 stays on the upper bound.
+        for value in [90,75]:
+            plan['operations'][0]['value']=value
+            self.changes.write_text(json.dumps(plan),encoding='utf8')
+            if value==90:
+                with self.assertRaisesRegex(RevisionError,'Stack total'):
+                    self.run_changes()
+            else:
+                self.run_changes()
+                self.assertTrue(self.out.exists())
+
+    def test_bound_axis_rejects_only_its_own_overflow(self):
+        part = 'ppt/charts/chart1.xml'
+        tree = _xml(self.before[part])
+        axis = tree.find('.//c:valAx', NS)
+        other = copy.deepcopy(axis)
+        other.find('c:axId', NS).set('val','987654')
+        axis.getparent().append(other)
+        for a,upper in [(axis,'1000'),(other,'1')]:
+            ET.SubElement(a.find('c:scaling', NS), '{'+NS['c']+'}max', val=upper)
+        with zipfile.ZipFile(self.source,'w') as out:
+            for key,blob in self.before.items():
+                out.writestr(key,_bytes(tree) if key==part else blob)
+        plan=json.loads(self.changes.read_text(encoding='utf8'))
+        plan['operations']=plan['operations'][-1:]
+        for value in [1001,200]:
+            plan['operations'][0]['value']=value
+            self.changes.write_text(json.dumps(plan),encoding='utf8')
+            if value>1000:
+                with self.assertRaisesRegex(RevisionError,'exceeds fixed'):
+                    self.run_changes()
+            else:
+                self.run_changes()
+                self.assertTrue(self.out.exists())
+
     def test_mixed_runs_shared_image_workbook_cache_and_other_parts(self):
         receipt = self.run_changes()
         after = package(self.out)

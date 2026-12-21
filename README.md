@@ -6,6 +6,14 @@
 
 [![Jee PPT 四张真实导出：双层燕麦脆片品牌提案、8 项已验收的工作汇报、剧场座次与收支、相关系数皆为零的四张散点图。前往完整作品展。](docs/readme/selected-slides.webp)](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#ppt)
 
+## 当期作品｜0.124.0
+
+[**山间邮班**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#mountain-mail)把步行、等船和骑车画进同一条路线；[**一张纸的两面**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#two-sides)用版面和印纸的方向讲清镜印。两套各 2 页，均附整页原案、无字底板、Windows PowerPoint 实渲和可下载的 PPTX。文字可改，画作整体替换。
+
+[看本期及往期七套作品、22 页实渲 →](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/)
+
+[<img src="docs/studio/mountain-mail/slide-1.jpg" width="49%" alt="山间邮班 · PowerPoint">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#mountain-mail) [<img src="docs/studio/two-sides/slide-2.jpg" width="49%" alt="一张纸的两面 · PowerPoint">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#two-sides)
+
 ## 四种场合，四种讲法
 
 - [**品牌提案：折麦**](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#proposal)。先看两层燕麦脆片的切面，再看卖点如何落到海报和货架签。为虚构品牌制作的概念稿。[PPTX ↓](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/folios/proposal.pptx)
@@ -86,7 +94,7 @@ python scripts/build.py examples/general-transfer/input.json --out output --pptx
 | 浏览器排版检查 | 可选 Node.js、Playwright、本机 Chromium，仅在可信内容上运行 |
 | 交付前验收 | 在目标设备上打开 PPTX，改字、改数、保存重开并导图。该案例使用华文中宋、Times New Roman 和 Courier New，不嵌入字体 |
 
-[完整安装说明](INSTALL.md) · [公开版 0.119.2-public.1 覆盖范围](PUBLIC-RELEASE.md) · [版本记录](CHANGELOG.md)
+[完整安装说明](INSTALL.md) · [公开版 0.124.0 覆盖范围](PUBLIC-RELEASE.md) · [版本记录](CHANGELOG.md)
 
 ## 仓库导览与使用边界
 

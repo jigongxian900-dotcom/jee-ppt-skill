@@ -1,0 +1,27 @@
+{
+  "source_sha256": "db2e8dfd0ec567c580f49d61c69724a6847097570d78c9f8e580c0d0e4789ba8",
+  "application": "Microsoft PowerPoint 16.0",
+  "pages": [
+    {
+      "i": 1,
+      "confirmed": true,
+      "textboxes": 13,
+      "pictures": 1,
+      "boundWarnings": [
+        "山间邮班",
+        "8:00 开船"
+      ]
+    },
+    {
+      "i": 2,
+      "confirmed": true,
+      "textboxes": 12,
+      "pictures": 1,
+      "boundWarnings": [
+        "晚出门 15 分钟，少等 15 分钟",
+        "8:00 开船",
+        "赶上同一班船，仍在 8:40 到白塔镇"
+      ]
+    }
+  ]
+}

@@ -41,6 +41,49 @@ RELATIONS = {
     "composition": "先看清整体及分母，再沿共同基线比较重点部分。分组完整且互斥时才拼成整体。",
 }
 
+LAYOUT_FAMILIES = {
+    'hero_statement': '主图和一句主张',
+    'detail_read': '特写与就近标注',
+    'scene_sequence': '动作或镜头顺序',
+    'comparison_grid': '同尺比较',
+    'evidence_map': '数据、关系或证据展开',
+    'decision_surface': '决定与下一步',
+    'reader_reference': '自读查证',
+}
+
+
+def signature(c):
+    if 'visual_signature' not in c:
+        return None
+    v = c['visual_signature']
+    need(isinstance(v, dict), 'visual_signature must be an object')
+    need(all(words(v.get(k)) for k in ('id', 'invariant', 'appearance', 'visual_job')),
+         'Give the invariant, how this page expresses it and what that expression does')
+    need(v.get('layout_family') in LAYOUT_FAMILIES, 'name the page layout family by its reading task')
+    if 'comparison_repeat' in v:
+        r = v['comparison_repeat']
+        need(isinstance(r, dict) and set(r) == {'group', 'shared_feature'}
+             and all(words(x) for x in r.values()),
+             'Repeat requires a named comparison group and specific common scale or original grid')
+    return v
+
+
+def check_signatures(briefs):
+    values = [signature(b.get('jee_visual_preflight') or {}) for b in briefs]
+    if not any(values):
+        return False
+    need(all(values), 'Carry the same declared visual signature across the complete series')
+    need(len({(v['id'].strip(), v['invariant'].strip()) for v in values}) == 1,
+         'The series changed its locked visual invariant')
+    for prev, cur in zip(values, values[1:]):
+        if prev['layout_family'] != cur['layout_family']:
+            continue
+        repeated = prev.get('comparison_repeat')
+        need(prev['layout_family'] != 'hero_statement' and repeated and repeated == cur.get('comparison_repeat'),
+             'Adjacent pages reused the same layout family without a matched same-layout comparison justification')
+    return True
+
+
 def spec(b):
     c=b.get("jee_visual_preflight")
     if c is None:
@@ -65,6 +108,7 @@ def spec(b):
              "name the evidence relationship before choosing chart")
         need(all(words(d.get(k)) for k in ("primary","highlight","scale_policy")),"chart needs primary mark, focus and scale")
     if (c.get("asset_routes_required") is True or "asset_routes" in c): route_cards(c.get("asset_routes"))
+    signature(c)
     return c
 def clause(b):
     c=spec(b)
@@ -99,6 +143,10 @@ def clause(b):
     if roles & {"action","threshold"} or any(
             token in line for line in b.get("on_slide", []) for token in ("达到","达标","才","若","否则","至少","超过")):
         out.append("条件与行动连读，多个门槛同级近排，保留且或关系。用字重和行距让条件与背景说明分层。")
+    if v := signature(c):
+        out.append(f"沿用整套可识别的设计特征「{v['invariant']}」，"
+                   f"本页让它表现为「{v['appearance']}」，实际负责「{v['visual_job']}」。"
+                   f"这页按「{LAYOUT_FAMILIES[v['layout_family']]}」组织读序。让本页关系决定主体轮廓、位置或连接。把关键标注落在变化处，遮住结论仍能读出关系。")
     if c["handoff_type"]=="precision_restore":out.append("还原时保留构图和相对体量，用源值重绘几何并去除底图残字。")
     return "\n".join(out)
 
@@ -106,6 +154,7 @@ def clause(b):
 def sequence_clause(briefs, current):
     """Use narrative order even when a middle page was generated as the visual anchor."""
     need(len(briefs) >= 2, "Provide the complete sequence in reading order")
+    check_signatures(briefs)
     ids, claims, shots, identities = [], [], [], []
     for b in briefs:
         c = spec(b)
@@ -195,6 +244,13 @@ def inspect(b,r):
     if (b.get("production_handoff") or {}).get("phase")=="derived":
         need(words(w.get("observable_new_view")) and w.get("same_framing") is False,
              "derived page lacks a new observable view")
+    if v := signature(c):
+        actual = w.get("visual_signature")
+        need(isinstance(actual, dict) and actual.get("id") == v["id"]
+             and actual.get("layout_family") == v["layout_family"]
+             and words(actual.get("observed_feature")) and words(actual.get("observed_reading")),
+             "Record the observed invariant and changed layout on the actual rendering")
+        rect(actual.get("anchor_box"))
     if c["handoff_type"]=="precision_restore":
         need(w.get("background_has_no_old_ink") is True and w.get("source_changed_and_reopened") is True,
              "precision handoff needs a clean plate and an actual saved/reopened edited copy")

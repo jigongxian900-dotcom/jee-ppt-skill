@@ -22,7 +22,7 @@ from waterfall_geometry import waterfall_direction
 from production_handoff import contract as production_direction, verify_anchor, chapter
 from evidence_display import direction as display_direction
 from jee_composition_policy import clause as jee_composition
-from jee_visual_preflight import clause as jee_preflight, compare_directions, sequence_clause
+from jee_visual_preflight import clause as jee_preflight, compare_directions, sequence_clause, check_signatures
 from visual_evidence_contract import direction as visual_evidence_direction
 
 
@@ -358,7 +358,11 @@ def main():
                 ids=[d.get("oil_brief",{}).get("slide_id") for d in documents]
                 if any(not isinstance(z,str) or not z for z in ids) or len(set(ids))!=len(ids):
                     raise ValueError("Formal series needs unique slide IDs.")
+            check_signatures(documents)
             chapter(documents)
+        elif (not args.backdrop_from and
+                'visual_signature' in (brief.get('jee_visual_preflight') or {})):
+            raise ValueError("A visual signature requires all ordered first-draft briefs in --sequence.")
         elif brief.get("decision_scene") is not None or brief.get("decision_scene_required") is True:
             raise ValueError("A decision scene requires the ordered diagnosis and test briefs.")
         brand = brand_identity(brief)

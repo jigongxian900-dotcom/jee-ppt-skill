@@ -67,8 +67,12 @@ def _prepare(slide, box, kind, data, name):
     return obj
 
 
-def trend(slide, box, labels, values, *, name, bounds, ink, point, stroke=5, dot=14):
+def trend(slide, box, labels, values, *, name, bounds, ink, point, stroke=5, dot=14, expected_periods=None):
     """Consecutive, equally spaced periods. Place readable labels after rendering."""
+    if expected_periods is not None:
+        labels = list(labels)
+        if isinstance(expected_periods, str) or labels != list(expected_periods):
+            raise ValueError("Labels must match the complete ordered periods")
     line, center = _rgb(ink), _rgb(point)
     if not (0 < stroke <= 24 and type(dot) is int and 2 <= dot <= 72):
         raise ValueError('Check line and marker sizes in points.')

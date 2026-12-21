@@ -283,7 +283,23 @@ def _chart(parts, slide, shape, operation):
     if ci >= len(cells):
         raise RevisionError('category_index is outside source range')
     value = _number(operation.get('value'), 'replacement chart value')
-    for ax in root.xpath('.//c:valAx/c:scaling', namespaces=NS):
+    axes = root.xpath('.//c:valAx', namespaces=NS)
+    plot = series[si].getparent()
+    ids = set(plot.xpath('./c:axId/@val', namespaces=NS))
+    if axes and (ids or len(axes) > 1):
+        axes = [a for a in axes if ids.intersection(a.xpath('./c:axId/@val', namespaces=NS))]
+        if len(axes) != 1:
+            raise RevisionError('Cannot uniquely bind chart series to a value axis')
+    grouping = plot.find('c:grouping', NS)
+    group = grouping.get('val') if grouping is not None else None
+    if group == 'percentStacked':
+        raise RevisionError('Percent-stacked chart requires normalized scale review')
+    for axis in axes:
+        ax = axis.find('c:scaling', NS)
+        if ax is None:
+            raise RevisionError('Missing value axis scale')
+        if ax.find('c:logBase', NS) is not None and value <= 0:
+            raise RevisionError('Logarithmic chart axis requires positive data')
         low, high = ax.find('c:min', NS), ax.find('c:max', NS)
         if low is not None and value < float(low.get('val')) or high is not None and value > float(high.get('val')):
             raise RevisionError('Replacement exceeds fixed chart axis; explicit design review required')
@@ -297,6 +313,22 @@ def _chart(parts, slide, shape, operation):
     wf = load_workbook(io.BytesIO(book_blob), data_only=False)
     wv = load_workbook(io.BytesIO(book_blob), data_only=True)
     values = _range(wf.active, wv.active, formula)
+    if group == 'stacked' and axes:
+        if plot.tag.rsplit('}', 1)[-1] not in ('barChart','bar3DChart'):
+            raise RevisionError('Review non-bar stacked geometry before editing')
+        total_pos = total_neg = 0
+        for item in plot.findall('c:ser', NS):
+            link = item.find('c:val/c:numRef/c:f', NS)
+            if link is None or not link.text:
+                raise RevisionError('Missing stacked series cell range')
+            seq = _range(wf.active, wv.active, link.text)
+            if len(seq) != len(cells):
+                raise RevisionError('Stacked category ranges differ')
+            amount = value if item is series[si] else _number(seq[ci], 'stacked chart component')
+            total_pos += max(amount, 0)
+            total_neg += min(amount, 0)
+        if (high is not None and total_pos > float(high.get('val'))) or (low is not None and total_neg < float(low.get('val'))):
+            raise RevisionError('Stack total exceeds fixed chart axis')
     if len(values) != len(cells):
         raise RevisionError('Workbook range and selected chart series differ')
     if wf[sheet][cells[ci]].data_type == 'f':

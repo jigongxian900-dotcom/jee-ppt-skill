@@ -54,6 +54,14 @@ class StoryCharts(unittest.TestCase):
         self.assertEqual([c.label for c in chart.plots[0].categories], self.labels)
         return mark
 
+    def test_independent_periods_before_drawing(self):
+        months = ["Jan", "Feb", "Mar"]
+        for labels in (["Jan","Feb","Apr"], ["Feb","Jan","Mar"]):
+            with self.assertRaisesRegex(ValueError, "ordered periods"):
+                self.line(labels=labels, expected_periods=months)
+        self.assertEqual(len(self.slide.shapes), 0)
+        self.line(labels=months, expected_periods=months)
+
     def test_real_trend_and_value_edit_keep_geometry_and_ink(self):
         obj = self.line()
         for edit, values in enumerate(([-1, 6, 3.5], [7, -2, 4])):
