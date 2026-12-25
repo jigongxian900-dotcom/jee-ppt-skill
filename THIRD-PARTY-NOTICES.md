@@ -10,8 +10,7 @@ The root license is limited to [Jee’s own covered skill source](COMMERCIAL.md#
 | CyberPPT consulting · CyberPPT contributors | [MIT](assets/cyberppt-consulting/LICENSE) |
 | HTML editing runtime · LI ZHENG | [MIT](assets/html-editable/LICENSE-source.txt) · [来源 / provenance](assets/html-editable/provenance.json) |
 | Directing Presentation Visuals · BinZHang-C | [MIT](references/sources/directing-presentation-visuals.LICENSE.txt) |
-| Artisan style library · akhil / design-language skill authors | [Source](references/styles/artisan-style-library/LICENSE-source.txt) · [Design language](references/styles/artisan-style-library/LICENSE-design-language.txt) |
-| Claude Artisan · akhil / design-language skill authors | [Source](references/styles/claude-artisan/LICENSE-source.txt) · [Design language](references/styles/claude-artisan/LICENSE-design-language.txt) |
+| Claude Artisan style library · akhil / design-language skill authors | [Source](references/styles/artisan-style-library/LICENSE-source.txt) · [Design language](references/styles/artisan-style-library/LICENSE-design-language.txt) |
 | Oil Slide · bundled snapshot / 收录快照 | [MIT · Oil Slide Contributors](references/styles/oil-slide-upstream/LICENSE) |
 
 - [来源记录](references/source-register.md)区分了收录、适配和方法研究。已有上游的 MIT 等许可及版权声明原样保留，不能把它们解释为整个 Jee PPT 的许可，或用根许可取代它们。

@@ -2,15 +2,17 @@
 
 先把一套演示设计成完整画面，再把需要改的标题、形状和数据图表重建成 PowerPoint 对象。也能从原生对象直接制作，不必先做一张图。
 
+**Jee PPT 0.125.0**　先看听众需要亲眼看见什么。需要核实实物时，查原件或搜索真实图片。需要新的意象和空间时，可直接生成画面试构图。原生排印、可编辑图表和整页图像仍可按任务选用。
+
 [**按场景看作品 ↗**](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#ppt) · [**下载可改数的样稿 ↓**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx) · [16 秒制作片](https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/) · [安装](INSTALL.md) · [Pro 与商用](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html) · [English](README.en.md)
 
 [![Jee PPT 四张真实导出：双层燕麦脆片品牌提案、8 项已验收的工作汇报、剧场座次与收支、相关系数皆为零的四张散点图。前往完整作品展。](docs/readme/selected-slides.webp)](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#ppt)
 
-## 当期作品｜0.124.0
+## 作品回顾｜0.124.0
 
 [**山间邮班**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#mountain-mail)把步行、等船和骑车画进同一条路线；[**一张纸的两面**](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#two-sides)用版面和印纸的方向讲清镜印。两套各 2 页，均附整页原案、无字底板、Windows PowerPoint 实渲和可下载的 PPTX。文字可改，画作整体替换。
 
-[看本期及往期七套作品、22 页实渲 →](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/)
+[看七套既有作品、22 页实渲 →](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/)
 
 [<img src="docs/studio/mountain-mail/slide-1.jpg" width="49%" alt="山间邮班 · PowerPoint">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#mountain-mail) [<img src="docs/studio/two-sides/slide-2.jpg" width="49%" alt="一张纸的两面 · PowerPoint">](https://jigongxian900-dotcom.github.io/jee-ppt-skill/studio/#two-sides)
 
@@ -69,6 +71,14 @@
 
 ## 安装与首跑
 
+本地构建按[安装与配置](INSTALL.md)准备 Python 依赖，无需配置生图密钥。
+
+可直接对助手说「请从 https://github.com/jigongxian900-dotcom/jee-ppt-skill 安装 jee-ppt」。已安装 Node.js 时也可选用以下命令。
+
+```sh
+npx skills add jigongxian900-dotcom/jee-ppt-skill --skill jee-ppt
+```
+
 适用于支持 `SKILL.md` 的 Agent。把整个仓库安装到它的技能目录下，文件夹名为 `jee-ppt`，不要只复制一个 Markdown。已有安装请先备份。以下使用 Python 3.10+。
 
 ```sh
@@ -94,7 +104,7 @@ python scripts/build.py examples/general-transfer/input.json --out output --pptx
 | 浏览器排版检查 | 可选 Node.js、Playwright、本机 Chromium，仅在可信内容上运行 |
 | 交付前验收 | 在目标设备上打开 PPTX，改字、改数、保存重开并导图。该案例使用华文中宋、Times New Roman 和 Courier New，不嵌入字体 |
 
-[完整安装说明](INSTALL.md) · [公开版 0.124.0 覆盖范围](PUBLIC-RELEASE.md) · [版本记录](CHANGELOG.md)
+[完整安装说明](INSTALL.md) · [公开版 0.125.0 覆盖范围](PUBLIC-RELEASE.md) · [版本记录](CHANGELOG.md)
 
 ## 仓库导览与使用边界
 

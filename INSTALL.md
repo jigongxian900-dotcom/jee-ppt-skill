@@ -2,7 +2,7 @@
 
 安装或更新前请核对[自有技能源码许可](LICENSE)与[商业使用范围](COMMERCIAL.md)。请保留仓库随附的许可和[上游声明](THIRD-PARTY-NOTICES.md)。
 
-当前为 [Jee PPT 0.124.0](PUBLIC-RELEASE.md) 公开发行版。将仓库根目录装到 Agent 支持的 Skill 目录，目录名用 jee-ppt。
+当前为 [Jee PPT 0.125.0](PUBLIC-RELEASE.md) 公开发行版。将仓库根目录装到 Agent 支持的 Skill 目录，目录名用 jee-ppt。
 
     git clone https://github.com/jigongxian900-dotcom/jee-ppt-skill.git jee-ppt
 

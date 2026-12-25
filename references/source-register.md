@@ -15,11 +15,11 @@
 
 ## 2026-12-04 花叔 Design 3.4.2
 
-| 本机原文 | 迁移做法与验收 |
+| 外部参考（另行安装花叔 Design 后查阅） | 迁移做法与验收 |
 | --- | --- |
-| [三方向](../../huashu-design/references/directions.md)、[Deck](../../huashu-design/references/modules/deck.md) | 先用多条构思分别确定题材主角、参考机制和读序，再挑真实候选。多页用开场与证据内页一起验风格与容量。[Jee PPT 选稿](autonomous-style-choice.md#同题三方向首稿) |
-| [打磨](../../huashu-design/references/polish-loop.md)、[从 HTML 渲染到 PPTX](../../huashu-design/references/pptx-from-rendered-html.md) | 从实际画面找主要损失，改后同尺寸重看。在实际 PowerPoint 复核，直接核对可读文字和关键对象。 |
-| [动效](../../huashu-design/references/modules/motion.md)、[视频导出](../../huashu-design/references/video-export.md) | 起始、变化与终止按同一时间线验收。既有素材和录屏用[媒体嵌入](slide-media.md)，长镜头或复杂 HTML 动画按需渲染。 |
+| 三方向（references/directions.md）、Deck（references/modules/deck.md） | 先用多条构思分别确定题材主角、参考机制和读序，再挑真实候选。多页用开场与证据内页一起验风格与容量。[Jee PPT 选稿](autonomous-style-choice.md#同题三方向首稿) |
+| 打磨（references/polish-loop.md）、从 HTML 渲染到 PPTX（references/pptx-from-rendered-html.md） | 从实际画面找主要损失，改后同尺寸重看。在实际 PowerPoint 复核，直接核对可读文字和关键对象。 |
+| 动效（references/modules/motion.md）、视频导出（references/video-export.md） | 起始、变化与终止按同一时间线验收。既有素材和录屏用[媒体嵌入](slide-media.md)，长镜头或复杂 HTML 动画按需渲染。 |
 
 ## 2026-12-01 设计手册的一手资料
 
@@ -207,9 +207,9 @@ Visual Explainer 的实际渲染会引用外部字体；Open Slide 的 HTML 导�
 
 来源：[ara-mkr/claude-artisan](https://github.com/ara-mkr/claude-artisan/tree/ae6d3add319e7be885f8b02fc0feec8085b0bfc1)，固定提交 ae6d3add319e7be885f8b02fc0feec8085b0bfc1。实际 Skill 名为 design-language，原始 catalog 含 224 项、9 类，实际 deep-spec 文件亦为 224；README 与主 Skill 的部分“199”计数滞后，按实际文件与数据登记。
 
-已读主 Skill、决策树、catalog 结构及包豪斯、粗野主义、新粗野主义、瑞士、杂志编辑、动态排印的代表规格，并检查动态排印 HTML 示例。整库采用同一提取规则保留原始 catalog 和每条的风格机制、辨识差异、参数候选、纠偏与来源；其余条目为结构化提取，未逐条独立制作演示。省略上游执行脚本、重复 Tailwind、十类控件清单和源工作流。当前入口见 [风格与品牌适配](style-library.md)，资料及哈希见 [索引](styles/claude-artisan/index.md) 与 [manifest](styles/claude-artisan/manifest.json)。
+已读主 Skill、决策树、catalog 结构及包豪斯、粗野主义、新粗野主义、瑞士、杂志编辑、动态排印的代表规格，并检查动态排印 HTML 示例。整库采用同一提取规则保留原始 catalog 和每条的风格机制、辨识差异、参数候选、纠偏与来源；其余条目为结构化提取，未逐条独立制作演示。省略上游执行脚本、重复 Tailwind、十类控件清单和源工作流。当前入口见 [风格与品牌适配](style-library.md)，资料及哈希见 [索引](styles/artisan-style-library/index.md) 与 [manifest](styles/artisan-style-library/manifest.json)。
 
-MIT 许可完整保留：[仓库许可](styles/claude-artisan/LICENSE-source.txt)，Copyright (c) 2026 akhil；[design-language 许可与商标说明](styles/claude-artisan/LICENSE-design-language.txt)，Copyright (c) 2026 design-language skill authors。第三方品牌资产、字体和外部参考作品未随资料卡复制。
+MIT 许可完整保留：[仓库许可](styles/artisan-style-library/LICENSE-source.txt)，Copyright (c) 2026 akhil；[design-language 许可与商标说明](styles/artisan-style-library/LICENSE-design-language.txt)，Copyright (c) 2026 design-language skill authors。第三方品牌资产、字体和外部参考作品未随资料卡复制。
 
 既有 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/8147538b4226ae41e2487a9179e3bcc1f68e8554) 保持原目录与原内容，实际本地 74 份 DESIGN.md。新增 [直达索引](styles/brand-index.md) 连接现有文档，不重复安装。抽读 Apple、Linear 与 Stripe 条目的角色参数；Stripe 目录里的文件自称 inspired interpretation。按第三方分析、实测、推定和迁移建议分清来源身份，不当作官方品牌授权或中文投演参数。
 

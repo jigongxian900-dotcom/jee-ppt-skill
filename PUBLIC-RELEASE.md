@@ -1,10 +1,16 @@
-# Jee PPT 0.124.0
+# Jee PPT 0.125.0
 
-本版同步现行 0.124.0 的制作入口和工具改动。以所收副本和提交为准：本版自有技能源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，[商业授权与范围](COMMERCIAL.md)另列。历史快照、样例和[第三方许可](THIRD-PARTY-NOTICES.md)不追溯变更。
+先看听众需要亲眼看见什么。需要核实实物时，查原件或搜索真实图片。需要新的意象和空间时，可直接生成画面试构图。原生排印、可编辑图表和整页图像仍可按任务选用。
 
-这是一份基于 0.124.0 的精选公开发行版。可以在当前仓库独立构建 HTML 和可编辑 PPTX；不包含工作区历史、个人学习记录或非公开项目素材。示例沿用仓库中标注的模拟数据与虚构品牌。
+外部搜图和生图取决于宿主能力及已有授权。仅向外部工具提供获准发送的描述或素材。敏感数据、真实数字和受限原件可留在本地完成合成。
 
-[本期作品与研究档案](docs/studio/) · [六类验证任务](evals/README.md) · [生产路线](references/production-lookup.md)
+Choose original imagery, verified photographs or native layout according to the story. Titles and data can remain editable in PowerPoint. Image search and generation are optional and depend on the host and permissions. Share only approved material with external services. Keep private data and restricted originals local.
+
+以所收副本和提交为准：本版自有技能源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，[商业授权与范围](COMMERCIAL.md)另列。历史快照、样例和[第三方许可](THIRD-PARTY-NOTICES.md)不追溯变更。
+
+这是一份基于 0.125.0 的精选公开发行版。可以在当前仓库独立构建 HTML 和可编辑 PPTX；不包含工作区历史、个人学习记录或非公开项目素材。示例沿用仓库中标注的模拟数据与虚构品牌。
+
+[作品与研究档案](docs/studio/) · [六类验证任务](evals/README.md) · [生产路线](references/production-lookup.md)
 
 ## 先做，再验
 

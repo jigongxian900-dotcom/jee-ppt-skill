@@ -99,8 +99,8 @@ metadata:
 | --- | --- |
 | [brand_ref.py](scripts/brand_ref.py) | 生成透明 Logo（深浅双版）与 `1280×720` 品牌参考卡 |
 | [extract_pptx.py](scripts/extract_pptx.py) | 拆解已有 `.pptx` 的文字、表格、演讲备注与去重嵌入图到 `assets/media/` |
-| [oiloil-image.mjs](scripts/oiloil-image.mjs) | 可选生图 CLI（Node 22+ 零依赖，支持 `--size`/`--ref`/`--background transparent`） |
-| [oiloil-connect.mjs](scripts/oiloil-connect.mjs) | 工作区文件夹连接器与本地 MCP stdio 服务（Node 22+ 零依赖，支持 `connect <folder>` 与 `--mcp-stdio`） |
+| oiloil-image.mjs（外部可选工具，需另装 Oil Slide） | 可选生图 CLI（Node 22+ 零依赖，支持 `--size`/`--ref`/`--background transparent`） |
+| oiloil-connect.mjs（外部可选工具，需另装 Oil Slide） | 工作区文件夹连接器与本地 MCP stdio 服务（Node 22+ 零依赖，支持 `connect <folder>` 与 `--mcp-stdio`） |
 | [asset_sheet.py](scripts/asset_sheet.py) | 图生图素材：生成一页物件的网格提示词（`prompt`），并把透明网格图切成单个素材（`slice`） |
 | [crop_asset.py](scripts/crop_asset.py) | 本地坐标裁切（**仅限照片、截图、地图等原样像素**；绘制插画/图标/立体物件改用 `asset_sheet.py`） |
 | [prepare_plate.py](scripts/prepare_plate.py) | 压缩 >2 MiB 参考图（`prepare-ref`）、提取无构图色卡（`style-swatch`）与拼总览图（`stitch`） |
